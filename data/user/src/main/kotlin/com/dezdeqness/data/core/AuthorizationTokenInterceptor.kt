@@ -32,4 +32,4 @@ class AccessTokenEmptyException : Throwable()
 private fun <T : Annotation> Request.getCustomAnnotation(annotationClass: Class<T>): T? =
     this.tag(Invocation::class.java)?.method()?.getAnnotation(annotationClass)
 
-private fun Request.isNeedAuthorization() = this.getCustomAnnotation(NeedAuthorization::class.java) != null
+internal fun Request.isNeedAuthorization() = this.getCustomAnnotation(NeedAuthorization::class.java) != null

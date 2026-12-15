@@ -1,5 +1,6 @@
 package com.dezdeqness.data.repository
 
+import com.dezdeqness.contract.auth.SessionExpiredException
 import com.dezdeqness.contract.auth.model.TokenEntity
 import com.dezdeqness.contract.auth.repository.AuthRepository
 import com.dezdeqness.contract.history.model.HistoryEntity
@@ -42,8 +43,12 @@ class UserRepositoryImpl @Inject constructor(
     override fun login(code: String) = accountRemoteDataSource.login(code)
 
     override fun refresh(): Result<TokenEntity> {
-        val tokenData = tokenManager.getTokenData()
-        return accountRemoteDataSource.refresh(tokenData.refreshToken)
+        val refreshToken = tokenManager.getTokenData().refreshToken
+        if (refreshToken.isEmpty()) {
+            return Result.failure(SessionExpiredException())
+        }
+
+        return accountRemoteDataSource.refresh(refreshToken)
     }
 
     override fun logout(): Result<Boolean> {

@@ -1,5 +1,6 @@
 package com.dezdeqness.data.datasource
 
+import com.dezdeqness.contract.auth.SessionExpiredException
 import com.dezdeqness.contract.auth.model.TokenEntity
 import com.dezdeqness.data.AccountApiService
 import com.dezdeqness.data.AuthorizationApiService
@@ -129,6 +130,8 @@ class AccountRemoteDataSourceImpl @Inject constructor(
                     expiresIn = responseBody.expiresIn,
                 ),
             )
+        } else if (response.code() in REFRESH_REJECTED_CODES) {
+            Result.failure(SessionExpiredException())
         } else {
             throw response.createApiException()
         }
@@ -137,5 +140,6 @@ class AccountRemoteDataSourceImpl @Inject constructor(
     companion object {
         private const val RESPONSE_TYPE = "code"
         private const val SCOPE = "user_rates"
+        private val REFRESH_REJECTED_CODES = setOf(400, 401)
     }
 }

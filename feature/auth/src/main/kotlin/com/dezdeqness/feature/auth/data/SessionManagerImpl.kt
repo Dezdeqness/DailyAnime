@@ -1,5 +1,6 @@
 package com.dezdeqness.feature.auth.data
 
+import com.dezdeqness.contract.auth.SessionExpiredException
 import com.dezdeqness.contract.auth.SessionManager
 import com.dezdeqness.contract.auth.model.AccountType
 import com.dezdeqness.contract.auth.model.SessionState
@@ -89,9 +90,7 @@ internal class SessionManagerImpl @Inject constructor(
 
         if (authRepository.isSessionExpired()) {
             val refreshResult = getValidToken()
-            if (refreshResult.isFailure) {
-                accountSessionDao.deactivateAccount(activeAccount.id)
-                _sessionState.value = SessionState.Unauthenticated
+            if (refreshResult.exceptionOrNull() is SessionExpiredException) {
                 return
             }
         }
@@ -108,14 +107,21 @@ internal class SessionManagerImpl @Inject constructor(
                         _sessionState.value = state
                     }
                 }
-                .onFailure {
-                    val activeAccount = accountSessionDao.getActiveAccount(accountType.name)
-                    if (activeAccount != null) {
-                        accountSessionDao.deactivateAccount(activeAccount.id)
+                .onFailure { error ->
+                    if (error is SessionExpiredException) {
+                        clearExpiredSession()
                     }
-                    _sessionState.value = SessionState.Unauthenticated
                 }
         }
+    }
+
+    private suspend fun clearExpiredSession() {
+        authRepository.clearToken()
+        userRepository.deleteAccountLocal()
+        userRepository.clearUserCookie()
+        favouriteRepository.clearCache()
+        accountSessionDao.deactivateAll(accountType.name)
+        _sessionState.value = SessionState.Unauthenticated
     }
 
     private fun resolveAuthenticatedState(): SessionState {
