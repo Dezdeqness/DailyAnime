@@ -2,26 +2,29 @@ package com.dezdeqness.data
 
 import com.dezdeqness.data.model.TokenRemote
 import retrofit2.Call
+import retrofit2.http.Field
+import retrofit2.http.FormUrlEncoded
 import retrofit2.http.POST
-import retrofit2.http.Query
 
 interface AuthorizationApiService {
 
+    @FormUrlEncoded
     @POST("oauth/token")
     fun login(
-        @Query(value = "grant_type") type: String = "authorization_code",
-        @Query(value = "redirect_uri") uri: String,
-        @Query(value = "code") code: String,
-        @Query(value = "client_secret") secret: String,
-        @Query(value = "client_id") id: String,
+        @Field(value = "grant_type") type: String = "authorization_code",
+        @Field(value = "redirect_uri") uri: String,
+        @Field(value = "code") code: String,
+        @Field(value = "client_secret") secret: String,
+        @Field(value = "client_id") id: String,
     ): Call<TokenRemote>
 
+    @FormUrlEncoded
     @POST("oauth/token")
     fun refresh(
-        @Query(value = "grant_type") type: String = "refresh_token",
-        @Query(value = "redirect_uri") uri: String,
-        @Query(value = "refresh_token") token: String,
-        @Query(value = "client_secret") secret: String,
-        @Query(value = "client_id") id: String,
+        @Field(value = "grant_type") type: String = "refresh_token",
+        @Field(value = "redirect_uri") uri: String,
+        @Field(value = "refresh_token") token: String,
+        @Field(value = "client_secret") secret: String,
+        @Field(value = "client_id") id: String,
     ): Call<TokenRemote>
 }
