@@ -4,4 +4,7 @@
     <string name="home_title_authorized">Welcome back,\n%s</string>
     <string name="home_calendar_title">New this week</string>
     <string name="section_history_title">Latest history</string>
+    <string name="home_empty_title">Find something to watch</string>
+    <string name="home_empty_description">There is nothing to show here yet. Look for anime by title, genre or season.</string>
+    <string name="home_empty_search">Go to search</string>
 </resources>

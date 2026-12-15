@@ -15,7 +15,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.dezdeqness.foundation.ui.theme.AppTheme
@@ -50,7 +49,7 @@ fun PersonalRibbon(
             }
 
             val textColor = if (isSelected) {
-                Color.White
+                AppTheme.colors.onPrimary
             } else {
                 AppTheme.colors.textPrimary
             }

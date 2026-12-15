@@ -215,6 +215,33 @@ class AchievementsViewModelTest {
         }
     }
 
+    @Test
+    fun `WHEN retry clicked after failure SHOULD load achievements again`() = runTest {
+        val achievementConfig = mockk<AchievementConfigDataEntity>()
+
+        every { achievementConfigRepository.getConfig() } returns achievementConfig
+        every { achievementConfig.common } returns mapOf()
+        every { achievementConfig.genres } returns mapOf()
+        coEvery { achievementRepository.fetchAchievementsByUserId(USER_ID) } returnsMany listOf(
+            Result.failure(Exception("Network error")),
+            Result.success(emptyList()),
+        )
+        every { achievementsComposer.compose(any(), any()) } returns emptyList()
+
+        viewModel.achievementsState.test {
+            assertEquals(Status.Initial, awaitItem().status)
+            assertEquals(Status.Loading, awaitItem().status)
+            assertEquals(Status.Error, awaitItem().status)
+
+            viewModel.onRetryClicked()
+
+            assertEquals(Status.Loading, awaitItem().status)
+            assertEquals(Status.Empty, awaitItem().status)
+
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
     companion object {
         private const val USER_ID = 213L
     }

@@ -7,10 +7,11 @@
     <string name="personal_list_select_order_score">Оценка</string>
     <string name="personal_list_select_order_episodes">Эпизоды</string>
 
-    <string name="personal_list_empty_state">Категория не имеет элементов</string>
+    <string name="personal_list_empty_state">В этой категории пока пусто</string>
 
     <string name="ribbon_empty_state_title">Ваш список пуст</string>
     <string name="ribbon_empty_state_description">Перейдите на экран поиска, чтобы увидеть доступные для отслеживания аниме.</string>
+    <string name="ribbon_empty_state_search">Перейти к поиску</string>
 
     <string name="anime_personal_list_ribbon_status_all">Все</string>
     <string name="anime_personal_list_ribbon_status_planned">Запланировано</string>

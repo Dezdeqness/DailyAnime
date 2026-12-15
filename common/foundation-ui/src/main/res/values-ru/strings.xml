@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="search_empty_state_title">По запросу ничего не найдено</string>
-    <string name="error_state_title">Отсутствует интернет или произошла ошибка</string>
+    <string name="empty_state_title">Здесь пока пусто</string>
+    <string name="not_found_state_title">Ничего не найдено</string>
+    <string name="not_found_state_description">Попробуйте изменить запрос</string>
+    <string name="error_state_title">Не удалось загрузить</string>
+    <string name="error_state_description">Проверьте интернет и попробуйте ещё раз</string>
     <string name="error_state_retry">Повторить</string>
 
     <string name="timepicker_save_title">Сохранить</string>

@@ -39,26 +39,26 @@ fun FilterFab(
         ) {
             SmallFloatingActionButton(
                 containerColor = AppTheme.colors.primary,
-                contentColor = AppTheme.colors.white,
+                contentColor = AppTheme.colors.onPrimary,
                 onClick = { onClearClick() },
             ) {
                 Icon(
                     imageVector = Icons.Default.Close,
                     contentDescription = null,
-                    tint = AppTheme.colors.white,
+                    tint = AppTheme.colors.onPrimary,
                 )
             }
         }
 
         FloatingActionButton(
             containerColor = AppTheme.colors.primary,
-            contentColor = AppTheme.colors.white,
+            contentColor = AppTheme.colors.onPrimary,
             onClick = { onFilterClick() },
         ) {
             Icon(
                 painter = painterResource(id = R.drawable.filter_list),
                 contentDescription = null,
-                tint = AppTheme.colors.white,
+                tint = AppTheme.colors.onPrimary,
             )
         }
     }

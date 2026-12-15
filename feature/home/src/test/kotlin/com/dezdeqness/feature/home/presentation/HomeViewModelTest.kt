@@ -1,5 +1,6 @@
 ﻿package com.dezdeqness.feature.home.presentation
 
+import app.cash.turbine.Event
 import app.cash.turbine.test
 import com.dezdeqness.contract.anime.model.AnimeBriefEntity
 import com.dezdeqness.contract.auth.SessionManager
@@ -181,6 +182,45 @@ class HomeViewModelTest {
             assertEquals(SectionStatus.Error, state.sectionsState.latestHistoryItem.status)
 
             cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `WHEN retry after failure SHOULD emit loading and then loaded sections`() = runTest {
+        val animeEntity = mockk<AnimeBriefEntity>()
+        val sectionItem = SectionAnimeUiModel(id = 1L, title = "Fullmetal Alchemist", logoUrl = "")
+        coEvery { homeRepository.getHomeSections(listOf(GENRE_ID)) } returnsMany listOf(
+            Result.failure(Exception("Network error")),
+            Result.success(
+                HomeEntity(
+                    calendarSection = emptyList(),
+                    genreSections = mapOf(GENRE_ID to listOf(animeEntity)),
+                ),
+            ),
+        )
+        every { homeUiMapper.mapSectionAnimeModel(animeEntity) } returns sectionItem
+        every { configManager.isCalendarEnabled } returns true
+        every { getLatestHistoryItemUseCase.invoke() } returns Result.success(null)
+
+        val viewModel = createViewModel()
+        advanceUntilIdle()
+        viewModel.onInitialLoad()
+        advanceUntilIdle()
+
+        viewModel.homeStateFlow.test {
+            assertEquals(SectionStatus.Error, awaitItem().sectionsState.calendarSection.status)
+
+            viewModel.onInitialLoad()
+            advanceUntilIdle()
+
+            val statuses = cancelAndConsumeRemainingEvents()
+                .filterIsInstance<Event.Item<HomeState>>()
+                .map { it.value.sectionsState.calendarSection.status }
+                .distinct()
+            assertEquals(
+                listOf(SectionStatus.Error, SectionStatus.Loading, SectionStatus.Loaded),
+                statuses,
+            )
         }
     }
 

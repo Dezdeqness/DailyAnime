@@ -1,5 +1,6 @@
 package com.dezdeqness.feature.details.common.presentation.composables
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,7 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import com.dezdeqness.feature.details.common.presentation.store.DetailsStatus
 import com.dezdeqness.foundation.ui.theme.AppTheme
-import com.dezdeqness.foundation.ui.views.RetryError
+import com.dezdeqness.foundation.ui.views.GeneralError
 
 @Composable
 fun DetailsScaffold(
@@ -44,7 +45,10 @@ fun DetailsScaffold(
             }
 
             DetailsStatus.Error -> {
-                RetryError(onRetryClick = onRetryClick)
+                GeneralError(
+                    modifier = Modifier.background(AppTheme.colors.onPrimary),
+                    onRetryClick = onRetryClick,
+                )
             }
         }
 

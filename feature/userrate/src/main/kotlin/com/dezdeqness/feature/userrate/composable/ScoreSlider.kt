@@ -14,7 +14,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -116,7 +115,7 @@ private fun Label(
         data,
         style = AppTheme.typography.titleSmall.copy(fontWeight = FontWeight.Normal),
         textAlign = TextAlign.Center,
-        color = Color.White,
+        color = AppTheme.colors.onPrimary,
         modifier = modifier
             .defaultMinSize(minWidth = 25.dp, minHeight = 25.dp)
             .clip(CircleShape)

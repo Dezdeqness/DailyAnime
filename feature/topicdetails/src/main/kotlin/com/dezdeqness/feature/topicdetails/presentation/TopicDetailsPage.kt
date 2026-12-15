@@ -62,7 +62,7 @@ fun TopicDetailsPage(
                 }
 
                 TopicDetailsStatus.Error -> {
-                    GeneralError()
+                    GeneralError(onRetryClick = actions::onPullDownRefreshed)
                 }
 
                 TopicDetailsStatus.Loaded -> {

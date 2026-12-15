@@ -16,7 +16,10 @@ data class SectionsState(
     val genreSections: List<SectionUiModel> = listOf(),
     val calendarSection: HomeCalendarSectionUiModel = HomeCalendarSectionUiModel(),
     val latestHistoryItem: LatestHistoryItemSection = LatestHistoryItemSection(),
-)
+) {
+    val hasContent: Boolean
+        get() = calendarSection.items.isNotEmpty() || genreSections.any { it.items.isNotEmpty() }
+}
 
 data class AuthorizedState(
     val isAuthorized: Boolean = false,

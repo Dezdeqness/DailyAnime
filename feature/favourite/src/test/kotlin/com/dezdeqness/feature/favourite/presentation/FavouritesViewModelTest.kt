@@ -9,6 +9,7 @@ import com.dezdeqness.foundation.Logger
 import com.dezdeqness.feature.favourite.presentation.models.FavouritesUiModel
 import io.mockk.MockKAnnotations
 import io.mockk.coEvery
+import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.impl.annotations.MockK
 import io.mockk.mockk
@@ -127,6 +128,20 @@ class FavouritesViewModelTest {
             favouritesFlow.value = FavouritesCacheState.Error(error)
             advanceUntilIdle()
             assertEquals(FavouritesUiState(status = Status.Error), awaitItem())
+
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
+    fun `WHEN retry clicked SHOULD fetch favourites again`() = runTest {
+        viewModel.favouritesState.test {
+            advanceUntilIdle()
+
+            viewModel.onRetryClicked()
+            advanceUntilIdle()
+
+            coVerify(exactly = 2) { favouriteRepository.fetchFavourites(USER_ID, any()) }
 
             cancelAndIgnoreRemainingEvents()
         }

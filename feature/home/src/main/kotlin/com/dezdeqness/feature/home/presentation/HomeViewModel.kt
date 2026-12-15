@@ -112,7 +112,7 @@ class HomeViewModel @Inject constructor(
                 }
             }
 
-            if (_homeStateFlow.value.sectionsState.genreSections.isEmpty()) {
+            if (_homeStateFlow.value.sectionsState.hasContent.not()) {
                 updateSectionStatuses(SectionStatus.Loading)
             }
 
@@ -156,7 +156,9 @@ class HomeViewModel @Inject constructor(
                     }
                 }
                 .onFailure { throwable ->
-                    updateSectionStatuses(SectionStatus.Error)
+                    if (_homeStateFlow.value.sectionsState.hasContent.not()) {
+                        updateSectionStatuses(SectionStatus.Error)
+                    }
 
                     logInfo("Error during load home page", throwable)
                 }

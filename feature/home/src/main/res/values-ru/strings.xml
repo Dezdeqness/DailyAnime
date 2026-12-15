@@ -2,6 +2,9 @@
 <resources>
     <string name="home_title">Добро пожаловать</string>
     <string name="home_title_authorized">Добро пожаловать,\n%s</string>
-    <string name="home_calendar_title">Новое на этой недели</string>
+    <string name="home_calendar_title">Новое на этой неделе</string>
     <string name="section_history_title">Последнее в истории</string>
+    <string name="home_empty_title">Найдите, что посмотреть</string>
+    <string name="home_empty_description">Здесь пока нечего показать. Поищите аниме по названию, жанру или сезону.</string>
+    <string name="home_empty_search">Перейти к поиску</string>
 </resources>
