@@ -38,8 +38,8 @@ import com.dezdeqness.feature.search.presentation.composables.ShimmerSearchLoadi
 import com.dezdeqness.feature.search.presentation.history.SearchHistory
 import com.dezdeqness.feature.search.presentation.preview.AnimeSearchPreviewData
 import com.dezdeqness.foundation.ui.theme.AppTheme
-import com.dezdeqness.foundation.ui.views.GeneralEmpty
 import com.dezdeqness.foundation.ui.views.GeneralError
+import com.dezdeqness.foundation.ui.views.GeneralErrorNotFound
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -127,11 +127,11 @@ fun AnimeSearchPage(
                 }
 
                 PagedContent.Error -> {
-                    GeneralError(modifier = Modifier.align(Alignment.Center))
+                    GeneralError(onRetryClick = actions::onPullDownRefreshed)
                 }
 
                 PagedContent.Empty -> {
-                    GeneralEmpty(modifier = Modifier.align(Alignment.Center))
+                    GeneralErrorNotFound()
                 }
 
                 is PagedContent.Items -> {

@@ -48,12 +48,8 @@ fun PersonalListPage(
             .pullRefresh(pullRefreshState),
     ) {
         when (state.dataStatus) {
-            PersonalListStatus.Error -> GeneralError(modifier = Modifier.fillMaxSize())
-            PersonalListStatus.Empty -> GeneralEmpty(
-                modifier = Modifier.fillMaxSize(),
-                title = stringResource(R.string.personal_list_empty_state),
-                showAnimation = false,
-            )
+            PersonalListStatus.Error -> GeneralError(onRetryClick = actions::onPullDownRefreshed)
+            PersonalListStatus.Empty -> GeneralEmpty(title = stringResource(R.string.personal_list_empty_state))
             PersonalListStatus.Loading -> ShimmerPersonalLoading(
                 modifier = Modifier
                     .fillMaxSize()

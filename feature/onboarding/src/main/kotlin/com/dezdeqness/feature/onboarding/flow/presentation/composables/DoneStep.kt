@@ -54,7 +54,7 @@ fun DoneStep(
             Icon(
                 imageVector = Icons.Filled.Check,
                 contentDescription = null,
-                tint = Color.White,
+                tint = AppTheme.colors.onPrimary,
                 modifier = Modifier.size(48.dp),
             )
         }

@@ -47,6 +47,7 @@ import kotlinx.coroutines.launch
 fun PersonalListStandalonePage(
     modifier: Modifier = Modifier,
     navController: NavHostController,
+    onSearchClicked: () -> Unit,
 ) {
     val context = LocalContext.current
     val personalListComponent = remember {
@@ -139,12 +140,12 @@ fun PersonalListStandalonePage(
                             .padding(horizontal = 16.dp, vertical = 4.dp),
                     )
 
-                    DataStatus.Error -> GeneralError(modifier = Modifier.fillMaxSize())
+                    DataStatus.Error -> GeneralError()
                     DataStatus.Empty -> GeneralEmpty(
-                        modifier = Modifier.fillMaxSize(),
                         title = stringResource(PersonalListR.string.ribbon_empty_state_title),
                         description = stringResource(PersonalListR.string.ribbon_empty_state_description),
-                        showAnimation = false,
+                        actionTitle = stringResource(PersonalListR.string.ribbon_empty_state_search),
+                        onActionClick = onSearchClicked,
                     )
                     else -> {
                         if (ribbon.isNotEmpty()) {

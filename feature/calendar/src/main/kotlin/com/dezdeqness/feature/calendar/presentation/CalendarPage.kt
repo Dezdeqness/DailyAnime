@@ -25,8 +25,8 @@ import com.dezdeqness.feature.calendar.presentation.composables.CalendarSearch
 import com.dezdeqness.feature.calendar.presentation.composables.ShimmerCalendarLoading
 import com.dezdeqness.feature.calendar.presentation.preview.CalendarPreviewData
 import com.dezdeqness.foundation.ui.theme.AppTheme
-import com.dezdeqness.foundation.ui.views.GeneralEmpty
 import com.dezdeqness.foundation.ui.views.GeneralError
+import com.dezdeqness.foundation.ui.views.GeneralErrorNotFound
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -80,11 +80,11 @@ fun CalendarPage(
                 }
 
                 CalendarStatus.Error -> {
-                    GeneralError(modifier = Modifier.align(Alignment.Center))
+                    GeneralError(onRetryClick = actions::onPullDownRefreshed)
                 }
 
                 CalendarStatus.Empty -> {
-                    GeneralEmpty(modifier = Modifier.align(Alignment.Center))
+                    GeneralErrorNotFound()
                 }
 
                 CalendarStatus.Loaded -> {

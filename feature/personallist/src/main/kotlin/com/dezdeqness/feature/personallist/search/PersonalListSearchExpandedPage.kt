@@ -20,8 +20,8 @@ import com.dezdeqness.contract.anime.model.UserRateStatusEntity
 import com.dezdeqness.feature.personallist.search.composables.PersonalListTabs
 import com.dezdeqness.feature.personallist.search.composables.PersonalSearchList
 import com.dezdeqness.feature.personallist.search.model.SearchUserRateUiModel
-import com.dezdeqness.foundation.ui.views.GeneralEmpty
 import com.dezdeqness.foundation.ui.views.GeneralError
+import com.dezdeqness.foundation.ui.views.GeneralErrorNotFound
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -105,11 +105,11 @@ fun PersonalListSearchExpandedPage(
             }
 
             PersonalListSearchStatus.Empty -> {
-                GeneralEmpty(modifier = Modifier.align(Alignment.Center))
+                GeneralErrorNotFound()
             }
 
             PersonalListSearchStatus.Error -> {
-                GeneralError(modifier = Modifier.align(Alignment.Center))
+                GeneralError()
             }
 
             PersonalListSearchStatus.Initial -> {

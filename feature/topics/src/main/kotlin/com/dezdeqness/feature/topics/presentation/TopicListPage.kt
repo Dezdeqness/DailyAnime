@@ -79,7 +79,7 @@ fun TopicListPage(
                 }
 
                 TopicListStatus.Error -> {
-                    GeneralError()
+                    GeneralError(onRetryClick = actions::onPullDownRefreshed)
                 }
 
                 TopicListStatus.Empty -> {

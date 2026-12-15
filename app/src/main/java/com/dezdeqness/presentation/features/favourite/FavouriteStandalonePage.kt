@@ -46,6 +46,10 @@ fun FavouriteStandalonePage(
                 navController.popBackStack()
             }
 
+            override fun onRetryClicked() {
+                viewModel.onRetryClicked()
+            }
+
             override fun onItemClicked(id: Long, type: FavouriteType) {
                 val destination: Any = when (type) {
                     FavouriteType.ANIME -> AnimeDetails(id)

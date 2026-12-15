@@ -73,7 +73,7 @@ fun ForumPage(
                 }
 
                 ForumStatus.Error -> {
-                    GeneralError()
+                    GeneralError(onRetryClick = actions::onPullDownRefreshed)
                 }
 
                 ForumStatus.Empty -> {

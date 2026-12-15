@@ -51,7 +51,7 @@ fun PersonalListTabs(
             }
 
             val textColor = if (isSelected) {
-                Color.White
+                AppTheme.colors.onPrimary
             } else {
                 AppTheme.colors.textPrimary
             }

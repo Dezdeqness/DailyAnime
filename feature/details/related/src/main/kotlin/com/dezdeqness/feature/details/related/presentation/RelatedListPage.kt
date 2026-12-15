@@ -20,7 +20,7 @@ import com.dezdeqness.feature.details.related.presentation.composables.RelatedLi
 import com.dezdeqness.feature.details.related.presentation.preview.RelatedPreviewData
 import com.dezdeqness.foundation.ui.theme.AppTheme
 import com.dezdeqness.foundation.ui.views.GeneralEmpty
-import com.dezdeqness.foundation.ui.views.RetryError
+import com.dezdeqness.foundation.ui.views.GeneralError
 import com.dezdeqness.foundation.ui.views.toolbar.AppToolbar
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -90,11 +90,11 @@ internal fun RelatedListPage(
                 }
 
                 RelatedListStatus.Empty -> {
-                    GeneralEmpty(title = stringResource(R.string.related_empty_state))
+                    GeneralEmpty()
                 }
 
                 RelatedListStatus.Error -> {
-                    RetryError(onRetryClick = actions::onRetryClicked)
+                    GeneralError(onRetryClick = actions::onRetryClicked)
                 }
             }
         }

@@ -81,10 +81,23 @@ object HomePreviewData {
         ),
     )
 
+    val errorState = stateWithoutContent(SectionStatus.Error)
+
+    val emptyState = stateWithoutContent(SectionStatus.Loaded)
+
+    private fun stateWithoutContent(status: SectionStatus) = HomeState(
+        authorizedState = loadedState.authorizedState,
+        sectionsState = SectionsState(
+            calendarSection = HomeCalendarSectionUiModel(status = status),
+        ),
+    )
+
     val emptyActions = object : HomeActions {
         override fun onInitialLoad() = Unit
+        override fun onRetryClicked() = Unit
         override fun onAnimeClicked(animeId: Long, title: String) = Unit
         override fun onCalendarHeaderClicked() = Unit
         override fun onHistoryHeaderClicked() = Unit
+        override fun onSearchClicked() = Unit
     }
 }

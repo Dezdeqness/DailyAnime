@@ -26,7 +26,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -99,7 +98,7 @@ fun NotificationsStep(
                         checked = notificationsEnabled,
                         onCheckedChange = onToggle,
                         colors = SwitchDefaults.colors(
-                            checkedThumbColor = Color.White,
+                            checkedThumbColor = AppTheme.colors.onPrimary,
                             checkedTrackColor = AppTheme.colors.primary,
                         ),
                     )
@@ -163,7 +162,7 @@ private fun NotificationPreviewCard(modifier: Modifier = Modifier) {
             Icon(
                 imageVector = Icons.Filled.Notifications,
                 contentDescription = null,
-                tint = Color.White,
+                tint = AppTheme.colors.onPrimary,
                 modifier = Modifier.size(22.dp),
             )
         }

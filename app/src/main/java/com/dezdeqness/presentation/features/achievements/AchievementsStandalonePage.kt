@@ -31,7 +31,8 @@ fun AchievementsStandalonePage(
 
     val actions = remember {
         object : AchievementsActions {
-            override fun onPullDownRefreshed() {
+            override fun onRetryClicked() {
+                viewModel.onRetryClicked()
             }
 
             override fun onBackPressed() {

@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="search_empty_state_title">Nothing found matching your request</string>
-    <string name="error_state_title">Internet connection is absent or error is present</string>
+    <string name="empty_state_title">Nothing here yet</string>
+    <string name="not_found_state_title">Nothing found</string>
+    <string name="not_found_state_description">Try changing your request</string>
+    <string name="error_state_title">Failed to load</string>
+    <string name="error_state_description">Check your internet connection and try again</string>
     <string name="error_state_retry">Try again</string>
 
     <string name="timepicker_save_title">Save</string>

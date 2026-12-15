@@ -55,7 +55,7 @@ fun AchievementsPage(
                 }
 
                 Status.Error -> {
-                    GeneralError()
+                    GeneralError(onRetryClick = actions::onRetryClicked)
                 }
 
                 Status.Empty -> {

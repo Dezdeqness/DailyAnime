@@ -29,12 +29,7 @@ class FavouritesViewModel @Inject constructor(
 
     val favouritesState: StateFlow<FavouritesUiState> =
         favouriteRepository.favourites
-            .onStart {
-                launchOnIo {
-                    favouriteRepository.fetchFavourites(userId)
-                        .onFailure { logInfo("Error fetching favourites", it) }
-                }
-            }
+            .onStart { fetchFavourites() }
             .map(::toUiState)
             .catch { throwable ->
                 logInfo("Error in favourites flow", throwable)
@@ -47,6 +42,17 @@ class FavouritesViewModel @Inject constructor(
                 started = SharingStarted.Lazily,
                 initialValue = FavouritesUiState(status = Status.Initial),
             )
+
+    fun onRetryClicked() {
+        fetchFavourites()
+    }
+
+    private fun fetchFavourites() {
+        launchOnIo {
+            favouriteRepository.fetchFavourites(userId)
+                .onFailure { logInfo("Error fetching favourites", it) }
+        }
+    }
 
     private fun toUiState(cache: FavouritesCacheState): FavouritesUiState = when (cache) {
         FavouritesCacheState.Empty -> FavouritesUiState(status = Status.Initial)

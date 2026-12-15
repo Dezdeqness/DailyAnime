@@ -7,12 +7,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import com.dezdeqness.presentation.BottomBarNav
 import com.dezdeqness.presentation.features.unauthorized.UnauthorizedActions
 import com.dezdeqness.presentation.features.unauthorized.UnauthorizedScreen
 import com.dezdeqness.presentation.features.unauthorized.host.PersonalListHostViewModel
+import com.dezdeqness.presentation.routing.navigateToTab
 import com.dezdeqness.shared.presentation.model.AuthorizedUiState
 import com.dezdeqness.sourceComponent
 
@@ -39,6 +39,7 @@ fun PersonalHostStandalonePage(
             PersonalListStandalonePage(
                 modifier = modifier,
                 navController = rootController,
+                onSearchClicked = { navController.navigateToTab(BottomBarNav.Search) },
             )
         }
 
@@ -47,13 +48,7 @@ fun PersonalHostStandalonePage(
                 modifier = modifier,
                 actions = object : UnauthorizedActions {
                     override fun onNavigateProfileClicked() {
-                        navController.navigate(BottomBarNav.Profile) {
-                            popUpTo(navController.graph.findStartDestination().id) {
-                                saveState = true
-                            }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
+                        navController.navigateToTab(BottomBarNav.Profile)
                     }
                 },
             )

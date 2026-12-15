@@ -7,10 +7,11 @@
     <string name="personal_list_select_order_score">Score</string>
     <string name="personal_list_select_order_episodes">Episodes</string>
 
-    <string name="personal_list_empty_state">Category has no elements</string>
+    <string name="personal_list_empty_state">This category is empty</string>
 
     <string name="ribbon_empty_state_title">You have no anime to track</string>
     <string name="ribbon_empty_state_description">Navigate to search screen to see available animes for tracking</string>
+    <string name="ribbon_empty_state_search">Go to search</string>
 
     <string name="anime_personal_list_ribbon_status_all">All</string>
     <string name="anime_personal_list_ribbon_status_planned">Planned</string>
