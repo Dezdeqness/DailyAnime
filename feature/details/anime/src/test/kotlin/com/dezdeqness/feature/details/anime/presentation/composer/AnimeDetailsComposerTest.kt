@@ -8,10 +8,13 @@ import com.dezdeqness.contract.anime.model.AnimeKind
 import com.dezdeqness.contract.anime.model.AnimeStatus
 import com.dezdeqness.contract.anime.model.CharacterEntity
 import com.dezdeqness.contract.anime.model.CharacterRoleKind
+import com.dezdeqness.contract.anime.model.GenreEntity
+import com.dezdeqness.contract.anime.model.GenreKindEntity
 import com.dezdeqness.contract.anime.model.ImageEntity
 import com.dezdeqness.contract.anime.model.RelatedItemEntity
 import com.dezdeqness.contract.anime.model.RelationKind
 import com.dezdeqness.contract.anime.model.RoleEntity
+import com.dezdeqness.contract.anime.model.TypeEntity
 import com.dezdeqness.contract.anime.model.VideoEntity
 import com.dezdeqness.contract.anime.model.VideoKind
 import com.dezdeqness.contract.source.SourceAnimeStats
@@ -19,6 +22,7 @@ import com.dezdeqness.contract.source.SourceCharacterDetails
 import com.dezdeqness.contract.source.SourceChronology
 import com.dezdeqness.contract.source.SourceConfig
 import com.dezdeqness.contract.source.SourceFeature
+import com.dezdeqness.contract.source.SourceSearchFilter
 import com.dezdeqness.contract.source.SourceSimilar
 import com.dezdeqness.contract.source.SourceType
 import com.dezdeqness.feature.details.anime.R
@@ -99,6 +103,20 @@ class AnimeDetailsComposerTest {
         val sections = composer(features = setOf(CharacterDetails)).compose(details())
 
         assertEquals(true, sections.filterIsInstance<AnimeDetailsSection.Characters>().single().isClickable)
+    }
+
+    @Test
+    fun `WHEN source has no search filter SHOULD make genres not clickable`() {
+        val sections = composer(features = emptySet()).compose(details())
+
+        assertEquals(false, sections.filterIsInstance<AnimeDetailsSection.Genres>().single().isClickable)
+    }
+
+    @Test
+    fun `WHEN source has search filter SHOULD make genres clickable`() {
+        val sections = composer(features = setOf(SearchFilter)).compose(details())
+
+        assertEquals(true, sections.filterIsInstance<AnimeDetailsSection.Genres>().single().isClickable)
     }
 
     @Test
@@ -203,7 +221,15 @@ class AnimeDetailsComposerTest {
             description = null,
             descriptionHTML = "",
             studioList = emptyList(),
-            genreList = emptyList(),
+            genreList = listOf(
+                GenreEntity(
+                    numericId = "8",
+                    id = "8-Drama",
+                    name = "Драма",
+                    type = TypeEntity.ANIME,
+                    kind = GenreKindEntity.GENRE,
+                ),
+            ),
             videoList = videos,
             nextEpisodeAtTimestamp = 0L,
             userRate = null,
@@ -225,6 +251,8 @@ class AnimeDetailsComposerTest {
     }
 
     private object Stats : SourceAnimeStats
+
+    private object SearchFilter : SourceSearchFilter
 
     private object Similar : SourceSimilar
 

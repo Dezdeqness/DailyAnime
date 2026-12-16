@@ -3,7 +3,10 @@ package com.dezdeqness.feature.details.anime.presentation.models
 import com.dezdeqness.feature.details.common.presentation.DetailsSection
 
 sealed interface AnimeDetailsSection : DetailsSection {
-    data class Genres(val items: List<GenreChip>) : AnimeDetailsSection {
+    data class Genres(
+        val items: List<GenreChip>,
+        val isClickable: Boolean,
+    ) : AnimeDetailsSection {
         override val rendererType: String = TYPE
 
         companion object {

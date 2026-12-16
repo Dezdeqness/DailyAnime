@@ -43,6 +43,7 @@ interface AnimeDetailsNamespace {
         data object OnUserRateSaveError : Event
 
         data object StatsClicked : Event
+        data class GenreClicked(val id: String, val name: String) : Event
         data object SimilarClicked : Event
         data object ChronologyClicked : Event
         data class RelatedClicked(val animeId: Long) : Event
@@ -58,6 +59,7 @@ interface AnimeDetailsNamespace {
         data class EditRateUpdated(val rate: UserRateEntity) : Effect
         data class NavigateToAnime(val animeId: Long) : Effect
         data class NavigateToCharacter(val characterId: Long) : Effect
+        data class NavigateToGenreSearch(val id: String, val name: String) : Effect
         data class NavigateToSimilar(val animeId: Long) : Effect
         data class NavigateToChronology(val animeId: Long) : Effect
         data class NavigateToStats(

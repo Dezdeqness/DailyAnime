@@ -430,6 +430,22 @@ class AnimeDetailsReducerTest {
     }
 
     @Test
+    fun `WHEN GenreClicked SHOULD emit NavigateToGenreSearch`() = runTest {
+        val store = newStore(AnimeDetailsNamespace.State(id = 1L))
+
+        store.effects.test {
+            store.accept(AnimeDetailsNamespace.Event.GenreClicked(id = "8-Drama", name = "Drama"))
+
+            assertEquals(
+                AnimeDetailsNamespace.Effect.NavigateToGenreSearch(id = "8-Drama", name = "Drama"),
+                awaitItem(),
+            )
+
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
     fun `WHEN CharacterClicked SHOULD emit NavigateToCharacter`() = runTest {
         val store = newStore(AnimeDetailsNamespace.State(id = 1L))
 

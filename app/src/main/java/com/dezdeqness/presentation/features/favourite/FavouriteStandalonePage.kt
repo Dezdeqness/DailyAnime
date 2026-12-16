@@ -11,6 +11,7 @@ import com.dezdeqness.di.subcomponents.FavouriteArgsModule
 import com.dezdeqness.feature.favourite.presentation.FavouritesActions
 import com.dezdeqness.feature.favourite.presentation.FavouritesPage
 import com.dezdeqness.feature.favourite.presentation.FavouritesViewModel
+import com.dezdeqness.feature.favourite.presentation.models.FavouriteGroup
 import com.dezdeqness.presentation.AnimeDetails
 import com.dezdeqness.presentation.CharacterDetails
 import com.dezdeqness.presentation.PersonDetails
@@ -48,6 +49,10 @@ fun FavouriteStandalonePage(
 
             override fun onRetryClicked() {
                 viewModel.onRetryClicked()
+            }
+
+            override fun onGroupSelected(group: FavouriteGroup?) {
+                viewModel.onGroupSelected(group)
             }
 
             override fun onItemClicked(id: Long, type: FavouriteType) {

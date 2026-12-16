@@ -88,12 +88,12 @@ fun Section(
                         Box(
                             modifier = Modifier
                                 .size(28.dp)
-                                .background(AppTheme.colors.accent, CircleShape),
+                                .background(AppTheme.colors.primary, CircleShape),
                         )
 
                         Text(
                             selectedCounter.toString(),
-                            color = AppTheme.colors.white,
+                            color = AppTheme.colors.onPrimary,
                             textAlign = TextAlign.Center,
                         )
                     }

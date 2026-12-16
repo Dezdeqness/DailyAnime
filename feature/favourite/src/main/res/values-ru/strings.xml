@@ -3,4 +3,10 @@
     <string name="toolbar_favourite_title">Избранное</string>
     <string name="title_empty_state">На данный момент список избранного пуст</string>
     <string name="title_error_state">Произошла ошибка</string>
+    <string name="favourite_group_all">Все</string>
+    <string name="favourite_group_anime">Аниме</string>
+    <string name="favourite_group_manga">Манга</string>
+    <string name="favourite_group_ranobe">Ранобэ</string>
+    <string name="favourite_group_characters">Персонажи</string>
+    <string name="favourite_group_people">Люди</string>
 </resources>

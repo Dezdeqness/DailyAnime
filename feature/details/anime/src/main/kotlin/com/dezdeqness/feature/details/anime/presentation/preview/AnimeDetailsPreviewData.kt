@@ -59,7 +59,7 @@ object AnimeDetailsPreviewData {
         HeaderSection(imageUrl = "", rating = 8.7f),
         TitleSection(text = "Клинок, рассекающий демонов"),
         BriefInfoSection(items = briefInfo),
-        AnimeDetailsSection.Genres(items = genres),
+        AnimeDetailsSection.Genres(items = genres, isClickable = true),
         DescriptionSection(html = "Япония эпохи Тайсё. Тандзиро Камадо живёт с семьёй высоко в горах."),
         AnimeDetailsSection.MoreInfo(
             isSimilarVisible = true,
@@ -91,6 +91,7 @@ object AnimeDetailsPreviewData {
                 GenreChip(id = "Drama", name = "Drama"),
                 GenreChip(id = "Fantasy", name = "Fantasy"),
             ),
+            isClickable = false,
         ),
         DescriptionSection(
             html = "It is the Taisho Period in Japan. Tanjiro, a kindhearted boy, sells charcoal for a living.",
