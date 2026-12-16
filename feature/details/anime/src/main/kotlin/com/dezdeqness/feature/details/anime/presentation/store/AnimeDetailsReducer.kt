@@ -134,6 +134,10 @@ val animeDetailsReducer = object : BaseDetailsReducer<
                 }
             }
 
+            is AnimeDetailsNamespace.Event.GenreClicked -> {
+                effects { +AnimeDetailsNamespace.Effect.NavigateToGenreSearch(id = event.id, name = event.name) }
+            }
+
             is AnimeDetailsNamespace.Event.SimilarClicked -> {
                 val animeId = state.details?.animeDetailsEntity?.id ?: return
                 effects { +AnimeDetailsNamespace.Effect.NavigateToSimilar(animeId) }

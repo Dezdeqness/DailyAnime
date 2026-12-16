@@ -17,6 +17,7 @@ import com.dezdeqness.foundation.ui.views.chips.AppChip
 fun GenresSection(
     modifier: Modifier = Modifier,
     items: List<GenreChip>,
+    onGenreClick: ((GenreChip) -> Unit)?,
 ) {
     LazyRow(
         modifier = modifier,
@@ -24,7 +25,11 @@ fun GenresSection(
         contentPadding = PaddingValues(horizontal = 16.dp),
     ) {
         items(items.size) { index ->
-            AppChip(title = items[index].name)
+            val genre = items[index]
+            AppChip(
+                title = genre.name,
+                onClick = onGenreClick?.let { { it(genre) } },
+            )
         }
     }
 }
@@ -34,7 +39,10 @@ fun GenresSection(
 fun GenresSectionPreview() {
     AppTheme {
         Surface(color = AppTheme.colors.background) {
-            GenresSection(items = AnimeDetailsPreviewData.genres)
+            GenresSection(
+                items = AnimeDetailsPreviewData.genres,
+                onGenreClick = {},
+            )
         }
     }
 }

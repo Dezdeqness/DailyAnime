@@ -33,6 +33,7 @@ import com.dezdeqness.presentation.AnimeDetails
 import com.dezdeqness.presentation.CharacterDetails
 import com.dezdeqness.presentation.Chronology
 import com.dezdeqness.presentation.DetailsStats
+import com.dezdeqness.presentation.GenreSearch
 import com.dezdeqness.presentation.Screenshots
 import com.dezdeqness.presentation.Similar
 import com.dezdeqness.presentation.features.userrate.UserRateDialogStandalone
@@ -137,6 +138,9 @@ fun AnimeDetailsStandalonePage(
             }
             is AnimeDetailsNamespace.Effect.NavigateToCharacter -> {
                 navController.navigate(CharacterDetails(effect.characterId))
+            }
+            is AnimeDetailsNamespace.Effect.NavigateToGenreSearch -> {
+                navController.navigate(GenreSearch(id = effect.id, name = effect.name))
             }
             is AnimeDetailsNamespace.Effect.NavigateToSimilar -> {
                 navController.navigate(Similar(effect.animeId))

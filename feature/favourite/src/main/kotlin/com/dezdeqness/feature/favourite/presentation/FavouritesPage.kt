@@ -18,8 +18,9 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dezdeqness.feature.favourite.R
-import com.dezdeqness.feature.favourite.presentation.composables.FavouritesGrid
+import com.dezdeqness.feature.favourite.presentation.composables.FavouritesContent
 import com.dezdeqness.feature.favourite.presentation.composables.FavouritesLoading
+import com.dezdeqness.feature.favourite.presentation.models.FavouriteGroup
 import com.dezdeqness.feature.favourite.presentation.preview.FavouritesPreviewData
 import com.dezdeqness.foundation.ui.theme.AppTheme
 import com.dezdeqness.foundation.ui.views.GeneralEmpty
@@ -77,8 +78,9 @@ fun FavouritesPage(
                 }
 
                 Status.Loaded -> {
-                    FavouritesGrid(
-                        items = state.items,
+                    FavouritesContent(
+                        state = state,
+                        onGroupSelected = actions::onGroupSelected,
                         onItemClicked = { actions.onItemClicked(it.id, it.type) },
                     )
                 }
@@ -101,6 +103,19 @@ fun FavouritesPageErrorPreview() {
     AppTheme {
         FavouritesPage(
             stateFlow = MutableStateFlow(FavouritesPreviewData.errorState),
+            actions = FavouritesPreviewData.emptyActions,
+        )
+    }
+}
+
+@PreviewLightDark
+@Composable
+fun FavouritesPageGroupPreview() {
+    AppTheme {
+        FavouritesPage(
+            stateFlow = MutableStateFlow(
+                FavouritesPreviewData.loadedState.copy(selectedGroup = FavouriteGroup.CHARACTERS),
+            ),
             actions = FavouritesPreviewData.emptyActions,
         )
     }

@@ -24,12 +24,12 @@ fun SearchFilterChip(
         label = {
             Text(
                 displayName,
-                color = if (isSelected) AppTheme.colors.white else AppTheme.colors.textPrimary,
+                color = if (isSelected) AppTheme.colors.onPrimary else AppTheme.colors.textPrimary,
             )
         },
         colors = FilterChipDefaults.filterChipColors().copy(
             containerColor = AppTheme.colors.surfaceVariant,
-            selectedContainerColor = AppTheme.colors.accent,
+            selectedContainerColor = AppTheme.colors.primary,
         ),
         shape = RoundedCornerShape(50),
         elevation = null,

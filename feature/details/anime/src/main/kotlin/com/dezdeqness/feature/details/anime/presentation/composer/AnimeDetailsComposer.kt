@@ -8,6 +8,7 @@ import com.dezdeqness.contract.source.SourceAnimeStats
 import com.dezdeqness.contract.source.SourceCharacterDetails
 import com.dezdeqness.contract.source.SourceChronology
 import com.dezdeqness.contract.source.SourceConfig
+import com.dezdeqness.contract.source.SourceSearchFilter
 import com.dezdeqness.contract.source.SourceSimilar
 import com.dezdeqness.contract.source.hasFeature
 import com.dezdeqness.feature.details.anime.R
@@ -66,6 +67,7 @@ class AnimeDetailsComposer @Inject constructor(
                 items = details.genreList
                     .map { GenreChip(id = it.id, name = it.name) }
                     .sortedBy { it.name },
+                isClickable = sourceConfig.hasFeature<SourceSearchFilter>(),
             )
         }
 

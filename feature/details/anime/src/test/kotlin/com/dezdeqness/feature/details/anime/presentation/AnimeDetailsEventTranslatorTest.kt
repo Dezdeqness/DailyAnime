@@ -55,6 +55,12 @@ class AnimeDetailsEventTranslatorTest {
     }
 
     @Test
+    fun `WHEN GenreClicked SHOULD translate to GenreClicked event`() {
+        val event = translator.translate(AnimeDetailsUiEvent.GenreClicked(id = "8-Drama", name = "Drama"))
+        assertEquals(AnimeDetailsNamespace.Event.GenreClicked(id = "8-Drama", name = "Drama"), event)
+    }
+
+    @Test
     fun `WHEN SimilarClicked SHOULD translate to SimilarClicked event`() {
         val event = translator.translate(AnimeDetailsUiEvent.SimilarClicked)
         assertEquals(AnimeDetailsNamespace.Event.SimilarClicked, event)

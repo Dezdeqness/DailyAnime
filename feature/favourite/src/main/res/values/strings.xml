@@ -5,4 +5,10 @@
     <string name="title_empty_state">Your list of favourites is empty</string>
     <string name="title_error_state">Something went wrong</string>
 
+    <string name="favourite_group_all">All</string>
+    <string name="favourite_group_anime">Anime</string>
+    <string name="favourite_group_manga">Manga</string>
+    <string name="favourite_group_ranobe">Ranobe</string>
+    <string name="favourite_group_characters">Characters</string>
+    <string name="favourite_group_people">People</string>
 </resources>

@@ -92,7 +92,7 @@ fun HorizontalChart(
                             .fillMaxHeight()
                             .fillMaxWidth(fraction = animatedProgress.value)
                             .clip(RoundedCornerShape(4.dp))
-                            .background(AppTheme.colors.accent),
+                            .background(AppTheme.colors.primary),
                     )
                 }
             }

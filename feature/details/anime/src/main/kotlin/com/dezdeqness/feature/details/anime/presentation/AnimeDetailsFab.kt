@@ -27,8 +27,8 @@ fun BoxScope.AnimeDetailsFab(
     if (state.isAuthorized && state.status == DetailsStatus.Loaded) {
         FloatingActionButton(
             onClick = { onEvent(AnimeDetailsUiEvent.EditRateClicked) },
-            containerColor = AppTheme.colors.accent,
-            contentColor = AppTheme.colors.white,
+            containerColor = AppTheme.colors.primary,
+            contentColor = AppTheme.colors.onPrimary,
             modifier = Modifier
                 .align(Alignment.BottomEnd)
                 .padding(16.dp)
@@ -37,7 +37,7 @@ fun BoxScope.AnimeDetailsFab(
             Icon(
                 imageVector = Icons.Filled.Edit,
                 contentDescription = stringResource(R.string.anime_details_fab_edit_rate),
-                tint = AppTheme.colors.white,
+                tint = AppTheme.colors.onPrimary,
             )
         }
     }

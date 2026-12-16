@@ -15,6 +15,13 @@ object GenresSectionRenderer :
         section: AnimeDetailsSection.Genres,
         onEvent: (AnimeDetailsUiEvent) -> Unit,
     ) {
-        GenresSection(items = section.items)
+        GenresSection(
+            items = section.items,
+            onGenreClick = if (section.isClickable) {
+                { genre -> onEvent(AnimeDetailsUiEvent.GenreClicked(id = genre.id, name = genre.name)) }
+            } else {
+                null
+            },
+        )
     }
 }
