@@ -89,6 +89,19 @@ class PersonalListActor @Inject constructor(
                 }
         }
 
+        is PersonalListNamespace.Command.DeleteUserRate -> flow {
+            userRatesRepository.deleteUserRate(command.userRateId)
+                .onSuccess {
+                    emit(PersonalListNamespace.Event.DeleteUserRateSuccess)
+                    emit(PersonalListNamespace.Event.ItemRemovedLocally(command.userRateId))
+                }
+                .onFailure { throwable ->
+                    logger.logInfo(TAG, "Error during user rate removal from personal list", throwable)
+
+                    emit(PersonalListNamespace.Event.EditUserRateError)
+                }
+        }
+
         is PersonalListNamespace.Command.UpdateUserRate -> flow {
             val userRate = command.userRate
             userRatesRepository.updateUserRate(
@@ -97,6 +110,7 @@ class PersonalListActor @Inject constructor(
                 episodes = userRate.episodes,
                 score = userRate.score,
                 comment = userRate.comment,
+                rewatches = userRate.rewatches,
             )
                 .onSuccess {
                     emit(PersonalListNamespace.Event.EditUserRateSuccess)

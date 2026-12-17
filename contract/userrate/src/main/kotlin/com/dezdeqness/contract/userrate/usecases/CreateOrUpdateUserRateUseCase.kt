@@ -11,5 +11,6 @@ interface CreateOrUpdateUserRateUseCase {
         episodes: Long,
         score: Float,
         comment: String,
+        rewatches: Long,
     ): Result<UserRateEntity>
 }

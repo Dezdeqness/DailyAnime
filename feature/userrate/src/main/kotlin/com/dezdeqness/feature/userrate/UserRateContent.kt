@@ -7,7 +7,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -32,18 +31,20 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.dezdeqness.feature.userrate.composable.CommentTextField
+import com.dezdeqness.feature.userrate.composable.CounterRow
+import com.dezdeqness.feature.userrate.composable.DeleteUserRateDialog
 import com.dezdeqness.feature.userrate.composable.ScoreSlider
 import com.dezdeqness.feature.userrate.composable.SelectStatusDialog
 import com.dezdeqness.feature.userrate.composable.SelectStatusItem
 import com.dezdeqness.feature.userrate.composable.rememberCommentState
+import com.dezdeqness.feature.userrate.preview.UserRatePreviewData
 import com.dezdeqness.foundation.ui.theme.AppTheme
 import com.dezdeqness.foundation.ui.views.header.Header
 import com.dezdeqness.foundation.ui.views.toolbar.AppToolbar
@@ -193,48 +194,28 @@ fun UserRateContent(
             verticalPadding = 4.dp,
         )
 
-        Row(
-            modifier = Modifier
-                .padding(horizontal = 16.dp)
-                .fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                text = stringResource(id = R.string.userrate_edit_rate_episodes_title),
-                style = AppTheme.typography.titleMedium.copy(
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 14.sp,
-                ),
-                color = AppTheme.colors.textPrimary,
-            )
+        CounterRow(
+            title = stringResource(id = R.string.userrate_edit_rate_episodes_title),
+            value = state.episode,
+            onDecrementClick = actions::onDecrementEpisode,
+            onIncrementClick = actions::onIncrementEpisode,
+        )
 
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = actions::onDecrementEpisode) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.ic_minus),
-                        contentDescription = null,
-                        tint = AppTheme.colors.primary,
-                    )
-                }
+        Header(
+            title = stringResource(id = R.string.userrate_edit_rate_rewatches_header),
+            titleStyle = AppTheme.typography.titleMedium.copy(
+                fontWeight = FontWeight.Bold,
+                fontSize = 16.sp,
+            ),
+            verticalPadding = 4.dp,
+        )
 
-                Text(
-                    state.episode.toString(),
-                    style = AppTheme.typography.titleMedium.copy(
-                        color = AppTheme.colors.textPrimary,
-                    ),
-                    maxLines = 1,
-                    modifier = Modifier.padding(horizontal = 12.dp),
-                )
-
-                IconButton(onClick = actions::onIncrementEpisode) {
-                    Icon(
-                        painter = painterResource(id = R.drawable.ic_plus),
-                        contentDescription = null,
-                        tint = AppTheme.colors.primary,
-                    )
-                }
-            }
-        }
+        CounterRow(
+            title = stringResource(id = R.string.userrate_edit_rate_rewatches_title),
+            value = state.rewatches,
+            onDecrementClick = actions::onDecrementRewatches,
+            onIncrementClick = actions::onIncrementRewatches,
+        )
 
         Header(
             title = stringResource(id = R.string.userrate_edit_rate_comment_header),
@@ -269,6 +250,30 @@ fun UserRateContent(
             },
         )
 
+        if (state.isEditMode) {
+            TextButton(
+                shape = AppTheme.shapes.medium,
+                onClick = actions::onDeleteClicked,
+                colors = ButtonDefaults.textButtonColors(contentColor = AppTheme.colors.error),
+                modifier = Modifier
+                    .align(Alignment.CenterHorizontally)
+                    .padding(bottom = 16.dp),
+            ) {
+                Text(
+                    text = stringResource(id = R.string.userrate_edit_rate_delete_title),
+                    style = AppTheme.typography.titleMedium,
+                )
+            }
+        }
+
+        if (state.isDeleteDialogShowed) {
+            DeleteUserRateDialog(
+                title = state.title,
+                onConfirmClick = actions::onDeleteConfirmed,
+                onDismissClick = actions::onDeleteDismissed,
+            )
+        }
+
         if (state.isSelectStatusDialogShowed) {
             SelectStatusDialog(
                 selectedId = state.selectedStatus,
@@ -287,28 +292,24 @@ fun UserRateContent(
     }
 }
 
-@Preview(showBackground = true)
+@PreviewLightDark
 @Composable
 fun UserRatePagePreview() {
+    UserRateContentPreview(state = UserRatePreviewData.newRate)
+}
+
+@PreviewLightDark
+@Composable
+fun UserRatePageEditPreview() {
+    UserRateContentPreview(state = UserRatePreviewData.existingRate)
+}
+
+@Composable
+private fun UserRateContentPreview(state: UserRateState) {
     AppTheme {
         UserRateContent(
-            stateFlow = MutableStateFlow(
-                UserRateState(
-                    title = "Восстание Лелуша",
-                ),
-            ),
-            actions = object : UserRateActions {
-                override fun onStatusChanged(id: String) = Unit
-                override fun onScoreChanged(score: Long) = Unit
-                override fun onSelectStatusClicked() = Unit
-                override fun onCloseSelectStatusClicked() = Unit
-                override fun onResetClicked() = Unit
-                override fun onChangeRateClicked() = Unit
-                override fun onBackPressed() = Unit
-                override fun onIncrementEpisode() = Unit
-                override fun onDecrementEpisode() = Unit
-                override fun onCommentChanged(comment: String) = Unit
-            },
+            stateFlow = MutableStateFlow(state),
+            actions = UserRatePreviewData.actions,
         )
     }
 }

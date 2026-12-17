@@ -46,6 +46,7 @@ internal class UserRatesLocalDataSourceImpl @Inject constructor(
             status = userRateEntity.status,
             episodes = userRateEntity.episodes.toInt(),
             text = userRateEntity.text,
+            rewatches = userRateEntity.rewatches,
         )
     }
 

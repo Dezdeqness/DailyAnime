@@ -190,6 +190,10 @@ fun PersonalListStandalonePage(
                 viewModel.onUserRateBottomDialogClosed()
                 tabViewModel.onUserRateChanged(userRate)
             },
+            onDeleteClicked = { userRateId ->
+                viewModel.onUserRateBottomDialogClosed()
+                tabViewModel.onUserRateDeleted(userRateId)
+            },
         )
     }
 }

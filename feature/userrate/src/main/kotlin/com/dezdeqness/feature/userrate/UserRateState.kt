@@ -8,8 +8,10 @@ data class UserRateState(
     val selectedStatus: String = UserRateStatusEntity.NONE.status,
     val score: Long = 0,
     val episode: Long = 0,
+    val rewatches: Long = 0,
     val isEditMode: Boolean = false,
     val isContentChanged: Boolean = false,
     val isSelectStatusDialogShowed: Boolean = false,
+    val isDeleteDialogShowed: Boolean = false,
     val comment: String = "",
 )

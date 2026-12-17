@@ -365,7 +365,7 @@ class UserRateViewModelTest {
 
             advanceUntilIdle()
 
-            val event = awaitItem()
+            val event = (awaitItem() as UserRateEvent.Save).userRate
             assertEquals(RATE_ID, event.rateId)
             assertEquals("completed", event.status)
             assertEquals(8f, event.score)
@@ -437,6 +437,51 @@ class UserRateViewModelTest {
 
             cancelAndIgnoreRemainingEvents()
         }
+    }
+
+    @Test
+    fun `WHEN rewatches changed SHOULD update counter and never go below zero`() = runTest {
+        coEvery { userRatesRepository.getLocalUserRate(RATE_ID) } returns defaultUserRateEntity()
+        viewModel.onUserRateUpdated(RATE_ID, RATE_NAME)
+        advanceUntilIdle()
+
+        viewModel.onRewatchesMinusClicked()
+        assertEquals(0L, viewModel.userRateStateFlow.value.rewatches)
+        assertEquals(false, viewModel.userRateStateFlow.value.isContentChanged)
+
+        viewModel.onRewatchesPlusClicked()
+        assertEquals(1L, viewModel.userRateStateFlow.value.rewatches)
+        assertEquals(true, viewModel.userRateStateFlow.value.isContentChanged)
+    }
+
+    @Test
+    fun `WHEN delete confirmed SHOULD hide dialog and emit Delete`() = runTest {
+        coEvery { userRatesRepository.getLocalUserRate(RATE_ID) } returns defaultUserRateEntity()
+        viewModel.onUserRateUpdated(RATE_ID, RATE_NAME)
+        advanceUntilIdle()
+
+        viewModel.onDeleteClicked()
+        assertEquals(true, viewModel.userRateStateFlow.value.isDeleteDialogShowed)
+
+        viewModel.events.test {
+            viewModel.onDeleteConfirmed()
+
+            assertEquals(UserRateEvent.Delete(RATE_ID), awaitItem())
+            assertEquals(false, viewModel.userRateStateFlow.value.isDeleteDialogShowed)
+        }
+    }
+
+    @Test
+    fun `WHEN opened for another title without user rate SHOULD drop previous values`() = runTest {
+        coEvery { userRatesRepository.getLocalUserRate(RATE_ID) } returns defaultUserRateEntity()
+        coEvery { userRatesRepository.getLocalUserRate(-1L) } returns null
+        viewModel.onUserRateUpdated(RATE_ID, RATE_NAME)
+        advanceUntilIdle()
+
+        viewModel.onUserRateUpdated(-1L, RATE_NAME)
+        advanceUntilIdle()
+
+        assertEquals(UserRateState(title = RATE_NAME), viewModel.userRateStateFlow.value)
     }
 
     private fun defaultUserRateEntity() = UserRateEntity(

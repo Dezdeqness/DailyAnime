@@ -31,7 +31,7 @@ internal interface UserRatesDao {
 
     @Suppress("ktlint:standard:max-line-length")
     @Query(
-        "UPDATE 'user_rate' SET score = :score, status = :status, episodes = :episodes, text = :text WHERE id = :rateId",
+        "UPDATE 'user_rate' SET score = :score, status = :status, episodes = :episodes, text = :text, rewatches = :rewatches WHERE id = :rateId",
     )
     fun updateUserRate(
         rateId: Int,
@@ -39,6 +39,7 @@ internal interface UserRatesDao {
         status: String,
         episodes: Int,
         text: String,
+        rewatches: Long,
     )
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)

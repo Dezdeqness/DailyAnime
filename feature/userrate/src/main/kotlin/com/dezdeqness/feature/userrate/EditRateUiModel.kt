@@ -10,6 +10,7 @@ data class EditRateUiModel(
     val episodes: Long,
     val score: Float,
     val comment: String,
+    val rewatches: Long,
 ) : Parcelable {
     val isUserRateExist get() = rateId != -1L
 }

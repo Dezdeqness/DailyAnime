@@ -47,7 +47,10 @@ class PersonalListViewModel(
             .onEach { effect ->
                 when (effect) {
                     PersonalListNamespace.Effect.Error -> onEditErrorMessage()
-                    PersonalListNamespace.Effect.EditUserRateSuccess -> onEditSuccessMessage()
+                    PersonalListNamespace.Effect.EditUserRateSuccess ->
+                        onSuccessMessage(messageProvider.getAnimeEditUpdateSuccessMessage())
+                    PersonalListNamespace.Effect.DeleteUserRateSuccess ->
+                        onSuccessMessage(messageProvider.getAnimeEditDeleteSuccessMessage())
                 }
             }
             .shareIn(
@@ -69,6 +72,10 @@ class PersonalListViewModel(
         accept(PersonalListNamespace.Event.UserRateChanged(userRate, statusId))
     }
 
+    fun onUserRateDeleted(userRateId: Long) {
+        accept(PersonalListNamespace.Event.UserRateDelete(userRateId))
+    }
+
     fun onUserRateIncrement(userRateId: Long) {
         accept(PersonalListNamespace.Event.UserRateIncrement(userRateId, statusId))
     }
@@ -79,9 +86,9 @@ class PersonalListViewModel(
         }
     }
 
-    private fun onEditSuccessMessage() {
+    private fun onSuccessMessage(message: String) {
         viewModelScope.launch(coroutineDispatcherProvider.io()) {
-            messageConsumer.onSuccessMessage(messageProvider.getAnimeEditUpdateSuccessMessage())
+            messageConsumer.onSuccessMessage(message)
         }
     }
 

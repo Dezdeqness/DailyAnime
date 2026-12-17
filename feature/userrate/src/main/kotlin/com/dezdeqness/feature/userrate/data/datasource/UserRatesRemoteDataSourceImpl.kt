@@ -171,9 +171,8 @@ internal class UserRatesRemoteDataSourceImpl @Inject constructor(
     override fun deleteUserRateByRateId(rateId: Long) = tryWithCatch {
         val response = apiService.get().deleteUserRate(rateId).execute()
 
-        val responseBody = response.body()
-        if (response.isSuccessful && responseBody != null) {
-            Result.success(true)
+        if (response.isSuccessful) {
+            Result.success(Unit)
         } else {
             throw response.createApiException()
         }

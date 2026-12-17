@@ -21,6 +21,7 @@ interface UserRatesRepository {
         episodes: Long,
         score: Float,
         comment: String,
+        rewatches: Long,
     ): Result<UserRateEntity>
 
     fun createUserRate(
@@ -29,9 +30,12 @@ interface UserRatesRepository {
         episodes: Long,
         score: Float,
         comment: String,
+        rewatches: Long,
     ): Result<UserRateEntity>
 
     fun incrementUserRate(rateId: Long): Result<UserRateEntity>
+
+    fun deleteUserRate(rateId: Long): Result<Unit>
 
     fun updateLocalUserRate(userRateEntity: UserRateEntity)
 }
