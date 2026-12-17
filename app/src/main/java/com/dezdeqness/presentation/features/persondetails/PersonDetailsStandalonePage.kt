@@ -19,6 +19,8 @@ import com.dezdeqness.feature.details.person.presentation.PersonDetailsViewModel
 import com.dezdeqness.feature.details.person.presentation.PersonIdKey
 import com.dezdeqness.feature.details.person.presentation.store.PersonDetailsNamespace
 import com.dezdeqness.foundation.utils.collectEvents
+import com.dezdeqness.presentation.AnimeDetails
+import com.dezdeqness.presentation.CharacterDetails
 import com.dezdeqness.sourceComponent
 import kotlinx.coroutines.launch
 
@@ -65,6 +67,12 @@ fun PersonDetailsStandalonePage(
 
     viewModel.effects.collectEvents { effect ->
         when (effect) {
+            is PersonDetailsNamespace.Effect.NavigateToCharacter -> {
+                navController.navigate(CharacterDetails(effect.characterId))
+            }
+            is PersonDetailsNamespace.Effect.NavigateToAnime -> {
+                navController.navigate(AnimeDetails(effect.animeId))
+            }
             is PersonDetailsNamespace.Effect.Base -> when (val base = effect.effect) {
                 is BaseDetailsEffect.Error -> {
                     scope.launch(dispatcherProvider.io()) {

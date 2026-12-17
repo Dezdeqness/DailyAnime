@@ -46,6 +46,14 @@ val personDetailsReducer = object : BaseDetailsReducer<
                 },
             )
 
+            is PersonDetailsNamespace.Event.CharacterClicked -> {
+                effects { +PersonDetailsNamespace.Effect.NavigateToCharacter(event.characterId) }
+            }
+
+            is PersonDetailsNamespace.Event.AnimeClicked -> {
+                effects { +PersonDetailsNamespace.Effect.NavigateToAnime(event.animeId) }
+            }
+
             is PersonDetailsNamespace.Event.OnDetailsLoaded -> {
                 state {
                     state.copy(

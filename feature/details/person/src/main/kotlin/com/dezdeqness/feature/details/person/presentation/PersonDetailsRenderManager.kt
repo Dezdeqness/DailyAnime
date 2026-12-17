@@ -5,12 +5,16 @@ import com.dezdeqness.feature.details.common.presentation.renderers.BottomSpacer
 import com.dezdeqness.feature.details.common.presentation.renderers.BriefInfoSectionRenderer
 import com.dezdeqness.feature.details.common.presentation.renderers.HeaderSectionRenderer
 import com.dezdeqness.feature.details.common.presentation.renderers.TitleSectionRenderer
+import com.dezdeqness.feature.details.person.presentation.renderers.CharactersSectionRenderer
+import com.dezdeqness.feature.details.person.presentation.renderers.WorksSectionRenderer
 
 fun personDetailsRenderManager() = DetailsRenderManager<PersonDetailsUiEvent>(
     renderers = listOf(
         HeaderSectionRenderer,
         TitleSectionRenderer,
         BriefInfoSectionRenderer,
+        CharactersSectionRenderer,
+        WorksSectionRenderer,
         BottomSpacerSectionRenderer,
     ),
 )

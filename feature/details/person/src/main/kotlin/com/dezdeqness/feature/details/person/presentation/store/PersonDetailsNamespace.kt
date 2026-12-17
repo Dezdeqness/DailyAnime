@@ -30,10 +30,14 @@ interface PersonDetailsNamespace {
             val favouriteKind: FavouriteKind,
             val isAuthorized: Boolean,
         ) : Event
+        data class CharacterClicked(val characterId: Long) : Event
+        data class AnimeClicked(val animeId: Long) : Event
     }
 
     sealed interface Effect {
         data class Base(val effect: BaseDetailsEffect) : Effect
+        data class NavigateToCharacter(val characterId: Long) : Effect
+        data class NavigateToAnime(val animeId: Long) : Effect
     }
 
     sealed interface Command {

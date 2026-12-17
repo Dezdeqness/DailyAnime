@@ -1,13 +1,18 @@
 package com.dezdeqness.feature.details.person.presentation.composer
 
+import com.dezdeqness.contract.person.model.PersonCharacterEntity
 import com.dezdeqness.contract.person.model.PersonDetailsEntity
 import com.dezdeqness.contract.person.model.PersonRole
+import com.dezdeqness.contract.person.model.PersonWorkEntity
+import com.dezdeqness.contract.person.model.PersonWorkType
 import com.dezdeqness.feature.details.common.presentation.DetailsSection
 import com.dezdeqness.feature.details.common.presentation.sections.BottomSpacerSection
 import com.dezdeqness.feature.details.common.presentation.sections.BriefInfoSection
 import com.dezdeqness.feature.details.common.presentation.sections.HeaderSection
 import com.dezdeqness.feature.details.common.presentation.sections.TitleSection
 import com.dezdeqness.feature.details.person.R
+import com.dezdeqness.feature.details.person.presentation.models.CreditItem
+import com.dezdeqness.feature.details.person.presentation.models.PersonDetailsSection
 import com.dezdeqness.foundation.provider.ResourceProvider
 import com.dezdeqness.foundation.ui.views.details.BriefInfoEntry
 import com.dezdeqness.shared.presentation.utils.UrlNormalizer
@@ -29,9 +34,46 @@ class PersonDetailsComposer @Inject constructor(
             sections += BriefInfoSection(items = briefItems)
         }
 
+        val creditSections = listOfNotNull(
+            composeCharacters(entity.characters),
+            composeWorks(entity.works),
+        )
+        sections += if (entity.works.size > entity.characters.size) creditSections.reversed() else creditSections
+
         sections += BottomSpacerSection
 
         return sections
+    }
+
+    private fun composeCharacters(characters: List<PersonCharacterEntity>): PersonDetailsSection.Characters? {
+        val items = characters.map { (character, animes) ->
+            CreditItem(
+                id = character.id,
+                title = character.russian.ifEmpty { character.name },
+                subtitle = animes.firstOrNull()?.let { it.russian.ifEmpty { it.name } }.orEmpty(),
+                imageUrl = urlNormalizer.normalize(character.image.original),
+            )
+        }
+
+        return items.takeIf { it.isNotEmpty() }?.let(PersonDetailsSection::Characters)
+    }
+
+    private fun composeWorks(works: List<PersonWorkEntity>): PersonDetailsSection.Works? {
+        val items = works.map { work ->
+            val isManga = work.type == PersonWorkType.MANGA
+            CreditItem(
+                id = work.id,
+                title = work.russian.ifEmpty { work.name },
+                subtitle = listOfNotNull(
+                    resourceProvider.getString(R.string.person_details_work_manga).takeIf { isManga },
+                    work.role.ifEmpty { null },
+                ).joinToString(" • "),
+                imageUrl = urlNormalizer.normalize(work.image.original),
+                isClickable = !isManga,
+            )
+        }
+
+        return items.takeIf { it.isNotEmpty() }?.let(PersonDetailsSection::Works)
     }
 
     private fun composeBriefInfo(entity: PersonDetailsEntity): List<BriefInfoEntry> {

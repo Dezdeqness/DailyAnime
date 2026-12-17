@@ -7,4 +7,8 @@
     <string name="person_role_mangaka">Mangaka</string>
     <string name="person_role_producer">Producer</string>
     <string name="person_role_seyu">Voice actor</string>
+
+    <string name="person_details_section_characters">Roles</string>
+    <string name="person_details_section_works">Works</string>
+    <string name="person_details_work_manga">Manga</string>
 </resources>

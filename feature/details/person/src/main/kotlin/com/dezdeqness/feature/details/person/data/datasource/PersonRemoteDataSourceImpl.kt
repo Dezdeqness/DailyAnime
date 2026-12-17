@@ -3,14 +3,19 @@ package com.dezdeqness.feature.details.person.data.datasource
 import com.apollographql.apollo.ApolloClient
 import com.dezdeqness.data.PersonQuery
 import com.dezdeqness.data.core.BaseDataSource
+import com.dezdeqness.data.core.createApiException
 import com.dezdeqness.data.core.createGraphqlException
 import com.dezdeqness.data.mapper.PersonMapper
+import com.dezdeqness.feature.details.person.data.mapper.PersonCreditsMapper
+import dagger.Lazy
 import javax.inject.Inject
 import javax.inject.Named
 
 internal class PersonRemoteDataSourceImpl @Inject constructor(
     @Named("shikimori_graphql_client") private val apolloClient: ApolloClient,
+    private val apiService: Lazy<PersonApiService>,
     private val personMapper: PersonMapper,
+    private val personCreditsMapper: PersonCreditsMapper,
 ) : BaseDataSource(), PersonRemoteDataSource {
 
     override suspend fun getPersonDetailsById(id: Long) = tryWithCatchSuspend {
@@ -23,6 +28,18 @@ internal class PersonRemoteDataSourceImpl @Inject constructor(
             Result.success(personMapper.fromResponse(person))
         } else {
             throw response.createGraphqlException()
+        }
+    }
+
+    override suspend fun getPersonCredits(id: Long) = tryWithCatchSuspend {
+        val response = apiService.get().getPersonCredits(id).execute()
+
+        val responseBody = response.body()
+
+        if (response.isSuccessful && responseBody != null) {
+            Result.success(personCreditsMapper.fromResponse(responseBody))
+        } else {
+            throw response.createApiException()
         }
     }
 }

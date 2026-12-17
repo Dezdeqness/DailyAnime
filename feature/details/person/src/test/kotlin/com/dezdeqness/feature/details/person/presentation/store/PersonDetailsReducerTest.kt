@@ -132,6 +132,21 @@ class PersonDetailsReducerTest {
         }
     }
 
+    @Test
+    fun `WHEN credit is clicked SHOULD navigate to it`() = runTest {
+        val store = newStore(PersonDetailsNamespace.State(id = 1L))
+
+        store.effects.test {
+            store.accept(PersonDetailsNamespace.Event.CharacterClicked(2L))
+            assertEquals(PersonDetailsNamespace.Effect.NavigateToCharacter(2L), awaitItem())
+
+            store.accept(PersonDetailsNamespace.Event.AnimeClicked(3L))
+            assertEquals(PersonDetailsNamespace.Effect.NavigateToAnime(3L), awaitItem())
+
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
     private fun newStore(initial: PersonDetailsNamespace.State) = ElmStore(
         initialState = initial,
         reducer = personDetailsReducer,

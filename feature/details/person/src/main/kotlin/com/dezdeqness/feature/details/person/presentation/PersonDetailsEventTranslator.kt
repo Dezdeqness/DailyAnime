@@ -17,5 +17,11 @@ class PersonDetailsEventTranslator @Inject constructor() :
                 DetailsBaseUiEvent.FavouriteToggled -> BaseDetailsEvent.FavouriteToggleClicked
             },
         )
+
+        is PersonDetailsUiEvent.CharacterClicked ->
+            PersonDetailsNamespace.Event.CharacterClicked(uiEvent.characterId)
+
+        is PersonDetailsUiEvent.AnimeClicked ->
+            PersonDetailsNamespace.Event.AnimeClicked(uiEvent.animeId)
     }
 }
