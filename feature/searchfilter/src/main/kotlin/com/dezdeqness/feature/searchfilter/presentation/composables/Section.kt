@@ -150,6 +150,11 @@ fun SectionPreview() {
                 .background(AppTheme.colors.onPrimary),
         ) {
             Section(
+                sectionData = MutableStateFlow(SearchFilterPreviewData.orderSection),
+                onScrollNeed = {},
+                onClick = { _, _, _ -> },
+            )
+            Section(
                 sectionData = MutableStateFlow(SearchFilterPreviewData.chipSection),
                 onScrollNeed = {},
                 onClick = { _, _, _ -> },

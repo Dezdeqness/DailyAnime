@@ -20,6 +20,10 @@ import money.vivid.elmslie.core.store.ElmStore
 @Retention(AnnotationRetention.RUNTIME)
 annotation class SearchStore
 
+@Qualifier
+@Retention(AnnotationRetention.RUNTIME)
+annotation class InitialFilters
+
 @Module
 object SearchStoreModule {
 

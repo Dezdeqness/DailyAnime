@@ -17,6 +17,13 @@ class AnimeSearchFilterComposer @Inject constructor(
         val animeFilters = mutableListOf<SearchSectionUiModel>()
         animeFilters.add(
             composeFilter(
+                filter = filters.filter { it.type == FilterType.ORDER },
+                resId = FilterType.ORDER.filterName,
+                sectionType = SectionType.ChipSingleChoice,
+            ),
+        )
+        animeFilters.add(
+            composeFilter(
                 filter = filters.filter { it.type == FilterType.AUDIENCE },
                 queryId = FilterType.GENRE.filterName,
                 resId = FilterType.AUDIENCE.filterName,

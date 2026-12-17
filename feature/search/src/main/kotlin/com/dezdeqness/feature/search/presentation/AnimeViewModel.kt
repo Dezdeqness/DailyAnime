@@ -6,6 +6,7 @@ import com.dezdeqness.contract.filter.model.SearchSectionUiModel
 import com.dezdeqness.contract.source.SourceConfig
 import com.dezdeqness.contract.source.SourceSearchFilter
 import com.dezdeqness.contract.source.hasFeature
+import com.dezdeqness.feature.search.presentation.store.InitialFilters
 import com.dezdeqness.feature.search.presentation.store.SearchNamespace.Effect
 import com.dezdeqness.feature.search.presentation.store.SearchNamespace.Event
 import com.dezdeqness.feature.search.presentation.store.SearchNamespace.State
@@ -24,6 +25,7 @@ import money.vivid.elmslie.core.store.ElmStore
 
 class AnimeViewModel @Inject constructor(
     @SearchStore store: ElmStore<Any, State, Effect, Any>,
+    @InitialFilters initialFilters: List<SearchSectionUiModel>,
     sourceConfig: SourceConfig,
     private val messageConsumer: MessageConsumer,
     private val messageProvider: BaseMessageProvider,
@@ -31,7 +33,7 @@ class AnimeViewModel @Inject constructor(
     store = store,
     initialState = State(),
     sharingStarted = SharingStarted.Eagerly,
-    initialEvent = Event.Init,
+    initialEvent = Event.Init(initialFilters),
 ) {
 
     private val isFilterSupported = sourceConfig.hasFeature<SourceSearchFilter>()

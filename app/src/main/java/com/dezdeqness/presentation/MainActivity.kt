@@ -56,6 +56,7 @@ import com.dezdeqness.contract.settings.models.NightThemePreference
 import com.dezdeqness.contract.settings.models.ThemeMode
 import com.dezdeqness.data.analytics.AnalyticsManager
 import com.dezdeqness.data.core.config.ConfigManager
+import com.dezdeqness.feature.searchfilter.presentation.SearchGenre
 import com.dezdeqness.feature.stats.presentation.anime.deserializeListFromString
 import com.dezdeqness.foundation.message.MessageEvent.MessageEventStatus
 import com.dezdeqness.foundation.ui.theme.AppTheme
@@ -399,6 +400,19 @@ class MainActivity : AppCompatActivity() {
                                 modifier = Modifier.fillMaxSize(),
                                 navController = rootController,
                                 animeId = route.id,
+                            )
+                        }
+                        composable<GenreSearch>(
+                            enterTransition = { slideInFromStart() },
+                            popExitTransition = { slideOutToStart() },
+                        ) { backStackEntry ->
+                            val route = backStackEntry.toRoute<GenreSearch>()
+
+                            val searchGenre = SearchGenre(id = route.id, name = route.name)
+                            SearchPageStandalone(
+                                navController = rootController,
+                                genre = searchGenre,
+                                onBackClicked = { rootController.popBackStack() },
                             )
                         }
                         composable<CharacterDetails>(

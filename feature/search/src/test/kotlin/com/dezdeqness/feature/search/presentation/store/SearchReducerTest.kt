@@ -32,12 +32,26 @@ class SearchReducerTest : StoreTest() {
         val store = PluginStore(State(), SearchReducer())
 
         store.commands.test {
-            store.accept(Event.Init)
+            store.accept(Event.Init())
 
             assertEquals(PagingCommand.LoadPage(firstPage()), awaitItem())
             assertEquals(Command.ObserveAdultContent, awaitItem())
         }
         assertEquals(PagingState<AnimeUiModel, SearchPageParams, SearchError>(nextParams = firstPage(), isLoading = true), store.state.paging)
+    }
+
+    @Test
+    fun `WHEN Init with filters SHOULD load the first page with them`() = runTest(dispatcher) {
+        val store = PluginStore(State(), SearchReducer())
+        val filters = listOf(section(innerId = "theme", queryId = "genre", selected = setOf("1")))
+
+        store.commands.test {
+            store.accept(Event.Init(filters))
+
+            assertEquals(PagingCommand.LoadPage(firstPage(filters = mapOf("genre" to setOf("1")))), awaitItem())
+            assertEquals(Command.ObserveAdultContent, awaitItem())
+        }
+        assertEquals(filters, store.state.filters)
     }
 
     @Test

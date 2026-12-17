@@ -1,6 +1,7 @@
 package com.dezdeqness.feature.searchfilter.presentation
 
 import com.dezdeqness.contract.filter.model.SearchSectionUiModel
+import com.dezdeqness.contract.filter.model.SectionType
 import com.dezdeqness.contract.filter.repository.SearchFilterRepository
 import com.dezdeqness.feature.searchfilter.presentation.models.SelectedCell
 import com.dezdeqness.foundation.BaseViewModel
@@ -43,7 +44,20 @@ class AnimeSearchFilterViewModel @Inject constructor(
         }
 
         _animeSearchFilterStateFlow.update {
-            it.copy(items = mappedModels)
+            it.copy(
+                items = mappedModels,
+                selectedCells = models.flatMapTo(linkedSetOf()) { section ->
+                    section.items
+                        .filter { cell -> cell.id in section.selectedCells }
+                        .map { cell ->
+                            SelectedCell(
+                                sectionId = section.innerId,
+                                id = cell.id,
+                                displayName = cell.displayName,
+                            )
+                        }
+                },
+            )
         }
     }
 
@@ -82,27 +96,26 @@ class AnimeSearchFilterViewModel @Inject constructor(
     }
 
     private fun onCellAdded(innerId: String, cellId: String) {
-        val list = _animeSearchFilterStateFlow.value
-        list
-            .items
-            .first { it.value.innerId == innerId }
-            .update {
-                val cell = it.items.find { it.id == cellId }
+        val sectionFlow = _animeSearchFilterStateFlow.value.items.first { it.value.innerId == innerId }
+        val section = sectionFlow.value
+        val isSingleChoice = section.sectionType == SectionType.ChipSingleChoice
 
-                _animeSearchFilterStateFlow.update {
-                    it.copy(
-                        selectedCells = it.selectedCells + SelectedCell(
-                            sectionId = innerId,
-                            id = cellId,
-                            displayName = cell?.displayName.orEmpty(),
-                        ),
-                    )
-                }
-
-                it.copy(
-                    selectedCells = it.selectedCells + cellId,
-                )
+        val cell = SelectedCell(
+            sectionId = innerId,
+            id = cellId,
+            displayName = section.items.find { it.id == cellId }?.displayName.orEmpty(),
+        )
+        _animeSearchFilterStateFlow.update { state ->
+            val keptCells = if (isSingleChoice) {
+                state.selectedCells.filterTo(linkedSetOf()) { it.sectionId != innerId }
+            } else {
+                state.selectedCells
             }
+            state.copy(selectedCells = keptCells + cell)
+        }
+        sectionFlow.update {
+            it.copy(selectedCells = if (isSingleChoice) setOf(cellId) else it.selectedCells + cellId)
+        }
     }
 
     private fun onCellRemoved(innerId: String, cellId: String) {
@@ -111,9 +124,11 @@ class AnimeSearchFilterViewModel @Inject constructor(
             .items
             .first { it.value.innerId == innerId }
             .update {
-                _animeSearchFilterStateFlow.update {
-                    it.copy(
-                        selectedCells = it.selectedCells.filter { it.id != cellId }.toSet(),
+                _animeSearchFilterStateFlow.update { state ->
+                    state.copy(
+                        selectedCells = state.selectedCells
+                            .filterNot { it.sectionId == innerId && it.id == cellId }
+                            .toSet(),
                     )
                 }
 

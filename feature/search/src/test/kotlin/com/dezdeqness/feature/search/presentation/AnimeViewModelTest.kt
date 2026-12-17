@@ -40,6 +40,8 @@ class AnimeViewModelTest {
     private val messageProvider = mockk<BaseMessageProvider>()
     private val sourceConfig = mockk<SourceConfig>()
 
+    private val initialFilters = listOf(section(selected = setOf("8-Drama")))
+
     private lateinit var viewModel: AnimeViewModel
 
     @Before
@@ -50,7 +52,7 @@ class AnimeViewModelTest {
         every { messageProvider.getGeneralErrorMessage() } returns "error"
         every { sourceConfig.features } returns setOf(TestSearchFilter)
 
-        viewModel = AnimeViewModel(store, sourceConfig, messageConsumer, messageProvider)
+        viewModel = AnimeViewModel(store, initialFilters, sourceConfig, messageConsumer, messageProvider)
     }
 
     @After
@@ -60,7 +62,7 @@ class AnimeViewModelTest {
 
     @Test
     fun `WHEN created SHOULD send Init to the store`() = runTest(dispatcher) {
-        verify(exactly = 1) { store.accept(Event.Init) }
+        verify(exactly = 1) { store.accept(Event.Init(initialFilters)) }
     }
 
     @Test
@@ -111,7 +113,7 @@ class AnimeViewModelTest {
     @Test
     fun `GIVEN source without search filter SHOULD hide filter button`() = runTest(dispatcher) {
         every { sourceConfig.features } returns emptySet()
-        val viewModel = AnimeViewModel(store, sourceConfig, messageConsumer, messageProvider)
+        val viewModel = AnimeViewModel(store, initialFilters, sourceConfig, messageConsumer, messageProvider)
         advanceUntilIdle()
 
         assertEquals(FilterButtonState.Hidden, viewModel.uiState.value.filterButton)

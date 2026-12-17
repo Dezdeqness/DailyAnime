@@ -1,5 +1,30 @@
 [
     {
+        "id": "ranked",
+        "name": "По рейтингу",
+        "type": "order"
+    },
+    {
+        "id": "popularity",
+        "name": "По популярности",
+        "type": "order"
+    },
+    {
+        "id": "aired_on",
+        "name": "По дате выхода",
+        "type": "order"
+    },
+    {
+        "id": "name",
+        "name": "По алфавиту",
+        "type": "order"
+    },
+    {
+        "id": "episodes",
+        "name": "По числу эпизодов",
+        "type": "order"
+    },
+    {
         "id": "anons",
         "name": "Анонс",
         "type": "status"

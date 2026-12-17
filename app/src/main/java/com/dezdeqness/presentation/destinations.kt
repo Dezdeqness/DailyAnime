@@ -48,6 +48,12 @@ object Stats
 data class AnimeDetails(val id: Long)
 
 @Serializable
+data class GenreSearch(
+    val id: String,
+    val name: String,
+)
+
+@Serializable
 data class CharacterDetails(val id: Long)
 
 @Serializable

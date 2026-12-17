@@ -16,9 +16,14 @@ class SearchReducer @Inject constructor() : FeatureReducer<Event, State, Effect,
 
     override fun ResultBuilder<State, Effect, Any>.reduce(event: Event) {
         when (event) {
-            Event.Init -> {
-                val params = firstPage(state.query, state.filters)
-                state { copy(paging = PagingState(nextParams = params, isLoading = true)) }
+            is Event.Init -> {
+                val params = firstPage(state.query, event.filters)
+                state {
+                    copy(
+                        filters = event.filters,
+                        paging = PagingState(nextParams = params, isLoading = true),
+                    )
+                }
                 commands {
                     +PagingCommand.LoadPage(params)
                     +Command.ObserveAdultContent

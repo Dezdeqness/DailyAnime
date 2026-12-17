@@ -1,35 +1,33 @@
 package com.dezdeqness.feature.search.presentation.composables
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.dezdeqness.foundation.ui.views.shimmer
 
+private const val ROW_COUNT = 5
+
 @Composable
-fun ShimmerSearchLoading(
-    modifier: Modifier = Modifier,
-    times: Int = 3,
-) {
-    Column(
-        modifier = modifier
-            .verticalScroll(
-                state = rememberScrollState(),
-                enabled = false,
-            ),
+fun ShimmerSearchLoading(modifier: Modifier = Modifier) {
+    val cellCount = searchCellCount()
+
+    LazyVerticalGrid(
+        columns = GridCells.Fixed(cellCount),
+        modifier = modifier.fillMaxSize(),
+        userScrollEnabled = false,
     ) {
-        repeat(times) { _ ->
-            ShimmerSearchPair()
+        items(count = cellCount * ROW_COUNT) { index ->
+            ShimmerSearchItem(modifier = Modifier.padding(calculateItemPadding(index, cellCount)))
         }
     }
 }
@@ -37,18 +35,6 @@ fun ShimmerSearchLoading(
 @Composable
 fun ShimmerSearchItemLoading(modifier: Modifier = Modifier) {
     ShimmerSearchItem(modifier)
-}
-
-@Composable
-private fun ShimmerSearchPair(modifier: Modifier = Modifier) {
-    Row(
-        modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        repeat(3) {
-            ShimmerSearchItem(modifier = Modifier.weight(1f))
-        }
-    }
 }
 
 @Composable
@@ -64,21 +50,21 @@ private fun ShimmerSearchItem(modifier: Modifier = Modifier) {
 
             Column(
                 modifier = Modifier
-                    .padding(8.dp),
+                    .padding(horizontal = 8.dp, vertical = 4.dp),
             ) {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(14.dp)
+                        .height(10.dp)
                         .shimmer(),
                 )
 
-                Spacer(modifier = Modifier.size(8.dp))
+                Spacer(modifier = Modifier.size(4.dp))
 
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(14.dp)
+                        .height(10.dp)
                         .shimmer(),
                 )
             }
