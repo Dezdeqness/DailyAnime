@@ -14,4 +14,6 @@ data class PersonDetailsEntity(
     val birthOn: String,
     val synonyms: List<String>,
     val roles: Set<PersonRole>,
+    val characters: List<PersonCharacterEntity> = emptyList(),
+    val works: List<PersonWorkEntity> = emptyList(),
 )

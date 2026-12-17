@@ -21,4 +21,16 @@ class PersonDetailsEventTranslatorTest {
         val event = translator.translate(PersonDetailsUiEvent.Base(DetailsBaseUiEvent.RetryClicked))
         assertEquals(PersonDetailsNamespace.Event.Base(BaseDetailsEvent.RetryClicked), event)
     }
+
+    @Test
+    fun `WHEN credit is clicked SHOULD translate to the matching event`() {
+        assertEquals(
+            PersonDetailsNamespace.Event.CharacterClicked(1L),
+            translator.translate(PersonDetailsUiEvent.CharacterClicked(1L)),
+        )
+        assertEquals(
+            PersonDetailsNamespace.Event.AnimeClicked(2L),
+            translator.translate(PersonDetailsUiEvent.AnimeClicked(2L)),
+        )
+    }
 }
