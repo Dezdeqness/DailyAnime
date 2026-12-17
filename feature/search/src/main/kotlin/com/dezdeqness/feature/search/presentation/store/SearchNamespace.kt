@@ -19,7 +19,7 @@ interface SearchNamespace {
     }
 
     sealed interface Event {
-        data object Init : Event
+        data class Init(val filters: List<SearchSectionUiModel> = emptyList()) : Event
         data class QueryChanged(val query: String) : Event
         data class FiltersChanged(val filters: List<SearchSectionUiModel>) : Event
         data object PullRefreshed : Event

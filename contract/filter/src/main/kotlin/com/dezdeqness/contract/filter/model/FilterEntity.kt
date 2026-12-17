@@ -7,6 +7,7 @@ data class FilterEntity(
 )
 
 enum class FilterType(val filterName: String) {
+    ORDER("order"),
     GENRE("genre"),
     THEME("theme"),
     AUDIENCE("audience"),

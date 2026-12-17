@@ -8,6 +8,7 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material.ExperimentalMaterialApi
@@ -54,6 +55,7 @@ fun AnimeSearchPage(
     scrollToTopRequests: Flow<Unit>,
     actions: AnimeSearchActions,
     modifier: Modifier = Modifier,
+    onBackClicked: (() -> Unit)? = null,
 ) {
     val scope = rememberCoroutineScope()
 
@@ -72,9 +74,12 @@ fun AnimeSearchPage(
             .nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             AnimeSearch(
-                modifier = Modifier.padding(vertical = 8.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 8.dp),
                 scrollBehavior = scrollBehavior,
                 onQueryChanged = actions::onQueryChanged,
+                onBackClicked = onBackClicked,
                 historyContent = { textFieldState, searchBarState ->
                     SearchHistory(
                         history = history,
@@ -119,11 +124,7 @@ fun AnimeSearchPage(
         ) {
             when (val content = state.content) {
                 PagedContent.Loading -> {
-                    ShimmerSearchLoading(
-                        modifier = Modifier
-                            .align(Alignment.Center)
-                            .padding(horizontal = 8.dp),
-                    )
+                    ShimmerSearchLoading()
                 }
 
                 PagedContent.Error -> {
@@ -173,6 +174,41 @@ fun AnimeSearchPagePreview() {
             historyFlow = MutableStateFlow(listOf()),
             scrollToTopRequests = emptyFlow(),
             actions = AnimeSearchPreviewData.emptyActions,
+        )
+    }
+}
+
+@PreviewLightDark
+@Composable
+fun AnimeSearchPageLoadingPreview() {
+    AppTheme {
+        AnimeSearchPage(
+            stateFlow = MutableStateFlow(AnimeSearchState(content = PagedContent.Loading)),
+            historyFlow = MutableStateFlow(listOf()),
+            scrollToTopRequests = emptyFlow(),
+            actions = AnimeSearchPreviewData.emptyActions,
+        )
+    }
+}
+
+@PreviewLightDark
+@Composable
+fun AnimeSearchPageWithBackPreview() {
+    AppTheme {
+        AnimeSearchPage(
+            stateFlow = MutableStateFlow(
+                AnimeSearchState(
+                    content = PagedContent.Items(
+                        items = AnimeSearchPreviewData.list,
+                        footer = PageFooter.End,
+                    ),
+                    filterButton = FilterButtonState.Shown(isApplied = true),
+                ),
+            ),
+            historyFlow = MutableStateFlow(listOf()),
+            scrollToTopRequests = emptyFlow(),
+            actions = AnimeSearchPreviewData.emptyActions,
+            onBackClicked = {},
         )
     }
 }

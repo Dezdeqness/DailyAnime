@@ -1,8 +1,5 @@
 package com.dezdeqness.feature.search.presentation.composables
 
-import android.content.res.Configuration.ORIENTATION_PORTRAIT
-import android.content.res.Configuration.ORIENTATION_UNDEFINED
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -14,16 +11,12 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.unit.dp
 import com.dezdeqness.architecture.store.paging.PageFooter
 import com.dezdeqness.feature.search.presentation.models.AnimeUiModel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 
 private const val PAGINATION_LOAD_FACTOR = 0.75
-private const val PORTRAIT_MAX_CELLS = 3
-private const val LANDSCAPE_MAX_CELLS = 6
 
 @Composable
 fun AnimeSearchGrid(
@@ -38,17 +31,7 @@ fun AnimeSearchGrid(
     val gridState = rememberLazyGridState()
     val hasNextPage = footer != PageFooter.End
     val isPageLoading = footer == PageFooter.Loading
-    val configuration = LocalConfiguration.current
-
-    val cellCount = remember(configuration.orientation) {
-        if (configuration.orientation == ORIENTATION_PORTRAIT ||
-            configuration.orientation == ORIENTATION_UNDEFINED
-        ) {
-            PORTRAIT_MAX_CELLS
-        } else {
-            LANDSCAPE_MAX_CELLS
-        }
-    }
+    val cellCount = searchCellCount()
 
     LaunchedEffect(gridState) {
         snapshotFlow { gridState.isScrollInProgress }
@@ -104,18 +87,11 @@ fun AnimeSearchGrid(
 
         if (hasNextPage) {
             repeat(cellCount) { index ->
-                val padding = calculateItemPadding(index, cellCount)
+                val padding = calculateItemPadding(list.size + index, cellCount)
                 item {
                     ShimmerSearchItemLoading(modifier = Modifier.padding(padding))
                 }
             }
         }
     }
-}
-
-private fun calculateItemPadding(index: Int, cellCount: Int): PaddingValues {
-    val column = index % cellCount
-    val left = 8.dp - 8.dp * column / cellCount
-    val right = 8.dp * (column + 1) / cellCount
-    return PaddingValues(start = left, end = right, top = 8.dp)
 }

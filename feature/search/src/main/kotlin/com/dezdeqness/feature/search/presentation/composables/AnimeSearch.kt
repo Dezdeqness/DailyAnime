@@ -36,6 +36,7 @@ fun AnimeSearch(
     modifier: Modifier = Modifier,
     scrollBehavior: SearchBarScrollBehavior,
     onQueryChanged: (String) -> Unit,
+    onBackClicked: (() -> Unit)? = null,
     historyContent: @Composable ColumnScope.(TextFieldState, SearchBarState) -> Unit,
 ) {
     val shape = RoundedCornerShape(16.dp)
@@ -79,9 +80,15 @@ fun AnimeSearch(
                     )
                 },
                 leadingIcon = {
-                    if (searchBarState.currentValue == SearchBarValue.Expanded) {
+                    if (searchBarState.currentValue == SearchBarValue.Expanded || onBackClicked != null) {
                         IconButton(
-                            onClick = { scope.launch { searchBarState.animateToCollapsed() } },
+                            onClick = {
+                                if (searchBarState.currentValue == SearchBarValue.Expanded) {
+                                    scope.launch { searchBarState.animateToCollapsed() }
+                                } else {
+                                    onBackClicked?.invoke()
+                                }
+                            },
                         ) {
                             Icon(
                                 Icons.AutoMirrored.Default.ArrowBack,

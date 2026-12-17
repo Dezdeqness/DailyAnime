@@ -6,6 +6,20 @@ import com.dezdeqness.contract.filter.model.SectionType
 
 object SearchFilterPreviewData {
 
+    val orderSection = SearchSectionUiModel(
+        innerId = "order",
+        displayName = "Сортировка",
+        items = listOf(
+            AnimeCell(id = "ranked", displayName = "По рейтингу"),
+            AnimeCell(id = "popularity", displayName = "По популярности"),
+            AnimeCell(id = "aired_on", displayName = "По дате выхода"),
+            AnimeCell(id = "name", displayName = "По алфавиту"),
+            AnimeCell(id = "episodes", displayName = "По числу эпизодов"),
+        ),
+        selectedCells = setOf("popularity"),
+        sectionType = SectionType.ChipSingleChoice,
+    )
+
     val chipSection = SearchSectionUiModel(
         innerId = "kind",
         displayName = "Type",

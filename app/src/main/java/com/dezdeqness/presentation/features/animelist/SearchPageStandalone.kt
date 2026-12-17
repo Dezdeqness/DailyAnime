@@ -17,6 +17,7 @@ import com.dezdeqness.feature.search.presentation.store.SearchNamespace
 import com.dezdeqness.feature.searchfilter.presentation.AnimeSearchFilter
 import com.dezdeqness.feature.searchfilter.presentation.AnimeSearchFilterActions
 import com.dezdeqness.feature.searchfilter.presentation.AnimeSearchFilterViewModel
+import com.dezdeqness.feature.searchfilter.presentation.SearchGenre
 import com.dezdeqness.foundation.utils.collectEvents
 import com.dezdeqness.presentation.AnimeDetails
 import com.dezdeqness.sourceComponent
@@ -25,12 +26,14 @@ import com.dezdeqness.sourceComponent
 fun SearchPageStandalone(
     modifier: Modifier = Modifier,
     navController: NavHostController,
+    genre: SearchGenre? = null,
+    onBackClicked: (() -> Unit)? = null,
     sourceComponent: SearchSourceComponent = LocalContext.current.sourceComponent,
 ) {
     val animeComponent = remember(sourceComponent) {
         sourceComponent
             .animeComponent()
-            .create()
+            .create(genre)
     }
 
     val analyticsManager = animeComponent.analyticsManager()
@@ -45,6 +48,7 @@ fun SearchPageStandalone(
             stateFlow = viewModel.uiState,
             historyFlow = historyViewModel.history,
             scrollToTopRequests = viewModel.scrollToTopRequests,
+            onBackClicked = onBackClicked,
             actions = object : AnimeSearchActions {
                 override fun onPullDownRefreshed() {
                     viewModel.onPullDownRefreshed()
