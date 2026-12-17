@@ -13,6 +13,8 @@ class MessageProvider @Inject constructor(
 
     override fun getAnimeEditUpdateSuccessMessage() = resourceProvider.getString(R.string.edit_rate_update_success)
 
+    override fun getAnimeEditDeleteSuccessMessage() = resourceProvider.getString(R.string.edit_rate_delete_success)
+
     override fun getAnimeEditRateErrorMessage() = resourceProvider.getString(R.string.edit_rate_error)
 
     override fun getGeneralErrorMessage() = resourceProvider.getString(R.string.general_error)

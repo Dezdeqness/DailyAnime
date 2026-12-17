@@ -7,4 +7,5 @@ interface TopicDetailsActions {
     fun onPullDownRefreshed()
     fun onLinkedEntityClicked(entity: LinkedEntityUiModel)
     fun onVideoClicked(url: String)
+    fun onLoadMoreComments()
 }

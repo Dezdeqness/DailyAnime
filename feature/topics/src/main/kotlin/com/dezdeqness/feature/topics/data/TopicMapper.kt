@@ -1,6 +1,8 @@
 package com.dezdeqness.feature.topics.data
 
 import com.dezdeqness.contract.anime.model.ImageEntity
+import com.dezdeqness.contract.core.Page
+import com.dezdeqness.contract.topic.model.TopicCommentEntity
 import com.dezdeqness.contract.topic.model.TopicEntity
 import com.dezdeqness.contract.topic.model.TopicLinkedBriefEntity
 import com.dezdeqness.data.model.ImageRemote
@@ -31,6 +33,19 @@ internal class TopicMapper @Inject constructor() {
             episode = remote.episode,
         )
     }
+
+    fun fromResponse(comments: List<CommentRemote>, limit: Int) = Page(
+        items = comments.take(limit).map(::fromResponse),
+        hasNext = comments.size > limit,
+    )
+
+    private fun fromResponse(remote: CommentRemote) = TopicCommentEntity(
+        id = remote.id,
+        htmlBody = remote.htmlBody.orEmpty(),
+        createdAt = remote.createdAt.orEmpty(),
+        userNickname = remote.user?.nickname.orEmpty(),
+        userAvatarUrl = remote.user?.avatar.orEmpty(),
+    )
 
     fun fromResponse(remote: TopicLinkedBriefRemote): TopicLinkedBriefEntity = TopicLinkedBriefEntity(
         id = remote.id,

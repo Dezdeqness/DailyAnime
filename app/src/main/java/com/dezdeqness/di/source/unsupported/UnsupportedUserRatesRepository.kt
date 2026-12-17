@@ -24,6 +24,7 @@ class UnsupportedUserRatesRepository @Inject constructor() : UserRatesRepository
         episodes: Long,
         score: Float,
         comment: String,
+        rewatches: Long,
     ): Result<UserRateEntity> = unsupported()
 
     override fun createUserRate(
@@ -32,9 +33,12 @@ class UnsupportedUserRatesRepository @Inject constructor() : UserRatesRepository
         episodes: Long,
         score: Float,
         comment: String,
+        rewatches: Long,
     ): Result<UserRateEntity> = unsupported()
 
     override fun incrementUserRate(rateId: Long): Result<UserRateEntity> = unsupported()
+
+    override fun deleteUserRate(rateId: Long): Result<Unit> = unsupported()
 
     override fun updateLocalUserRate(userRateEntity: UserRateEntity) = Unit
 }

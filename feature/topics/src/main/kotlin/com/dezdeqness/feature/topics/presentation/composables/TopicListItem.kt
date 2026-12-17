@@ -17,6 +17,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.dezdeqness.feature.topics.presentation.models.TopicListUiModel
 import com.dezdeqness.foundation.ui.theme.AppTheme
+import com.dezdeqness.shared.presentation.feature.topic.composables.TopicCommentsCount
 import com.dezdeqness.shared.presentation.feature.topic.composables.TopicUserInfoRow
 import com.dezdeqness.shared.presentation.feature.topic.composables.blocks.ContentBlockRenderer
 
@@ -42,6 +43,7 @@ fun TopicListItem(
                 userAvatarUrl = item.content.userAvatarUrl,
                 userNickname = item.content.userNickname,
                 date = item.content.date,
+                trailingContent = { TopicCommentsCount(count = item.content.commentsCount) },
             )
 
             Spacer(modifier = Modifier.height(8.dp))

@@ -7,4 +7,9 @@
     <string name="topic_details_status_released">Вышло</string>
     <string name="topic_details_status_latest">Скоро</string>
     <string name="topic_details_status_unknown">Неизвестно</string>
+    <string name="topic_details_comments">Комментарии</string>
+    <string name="topic_details_comments_count">Комментарии · %1$d</string>
+    <string name="topic_details_comments_empty">Комментариев пока нет</string>
+    <string name="topic_details_comments_error">Не удалось загрузить комментарии</string>
+    <string name="topic_details_comments_retry">Повторить</string>
 </resources>

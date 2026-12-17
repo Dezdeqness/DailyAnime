@@ -51,4 +51,10 @@ dependencies {
 
     implementation(project(":data:core"))
     implementation(project(":shared:shared-domain"))
+
+    // Unit Testing
+    testImplementation(libs.junit.api)
+    testImplementation(libs.junit.engine)
+    testImplementation(libs.androidx.test.junit)
+    testImplementation(project(":common:foundation-test"))
 }

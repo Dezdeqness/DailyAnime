@@ -56,4 +56,7 @@
     <string name="anime_age_rating_r">17+</string>
     <string name="anime_age_rating_r_plus">18+</string>
     <string name="anime_age_rating_rx">Хентай</string>
+
+    <string name="topic_spoiler_title">Спойлер</string>
+    <string name="topic_comments_count_description">Комментарии</string>
 </resources>

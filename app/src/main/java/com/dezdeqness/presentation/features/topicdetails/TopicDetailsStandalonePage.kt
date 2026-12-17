@@ -54,6 +54,7 @@ fun TopicDetailsStandalonePage(
     TopicDetailsPage(
         modifier = modifier,
         stateFlow = viewModel.state,
+        commentsFlow = viewModel.comments,
         actions = object : TopicDetailsActions {
             override fun onBackPressed() {
                 navController.popBackStack()
@@ -68,6 +69,10 @@ fun TopicDetailsStandalonePage(
                     is LinkedEntityUiModel.Anime -> navController.navigate(AnimeDetails(entity.id))
                     is LinkedEntityUiModel.Character -> navController.navigate(CharacterDetails(entity.id))
                 }
+            }
+
+            override fun onLoadMoreComments() {
+                viewModel.onLoadMoreComments()
             }
 
             override fun onVideoClicked(url: String) {

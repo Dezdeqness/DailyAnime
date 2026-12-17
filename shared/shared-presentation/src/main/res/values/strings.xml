@@ -58,4 +58,7 @@
     <string name="anime_age_rating_r">17+</string>
     <string name="anime_age_rating_r_plus">18+</string>
     <string name="anime_age_rating_rx">Hentai</string>
+
+    <string name="topic_spoiler_title">Spoiler</string>
+    <string name="topic_comments_count_description">Comments</string>
 </resources>
