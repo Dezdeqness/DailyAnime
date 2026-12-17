@@ -327,6 +327,35 @@ class AnimeDetailsReducerTest {
     }
 
     @Test
+    fun `WHEN OnUserRateDeleted SHOULD clear user rate and emit EditRateDeleted effect`() = runTest {
+        val withoutRate = mockk<AnimeDetailsEntity>(relaxed = true) {
+            every { userRate } returns null
+        }
+        val animeEntity = mockk<AnimeDetailsEntity>(relaxed = true) {
+            every { copy(userRate = null) } returns withoutRate
+        }
+        val cleared = mockk<AnimeDetailsFullEntity> {
+            every { animeDetailsEntity } returns withoutRate
+        }
+        val full = mockk<AnimeDetailsFullEntity> {
+            every { animeDetailsEntity } returns animeEntity
+            every { copy(animeDetailsEntity = withoutRate) } returns cleared
+        }
+        val store = newStore(
+            AnimeDetailsNamespace.State(id = 1L, status = DetailsStatus.Loaded, details = full),
+        )
+
+        store.effects.test {
+            store.accept(AnimeDetailsNamespace.Event.OnUserRateDeleted)
+
+            assertEquals(AnimeDetailsNamespace.Effect.EditRateDeleted, awaitItem())
+            assertEquals(null, store.states.value.details?.animeDetailsEntity?.userRate)
+
+            cancelAndIgnoreRemainingEvents()
+        }
+    }
+
+    @Test
     fun `WHEN OnUserRateSaveError SHOULD emit EditRateError effect`() = runTest {
         val store = newStore(AnimeDetailsNamespace.State(id = 1L))
 

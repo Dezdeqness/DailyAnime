@@ -9,6 +9,7 @@ sealed interface AnimeDetailsUiEvent {
     data object EditRateClicked : AnimeDetailsUiEvent
     data object EditRateClosed : AnimeDetailsUiEvent
     data class SaveUserRate(val userRate: EditRateUiModel) : AnimeDetailsUiEvent
+    data class DeleteUserRate(val rateId: Long) : AnimeDetailsUiEvent
 
     data object StatsClicked : AnimeDetailsUiEvent
     data class GenreClicked(val id: String, val name: String) : AnimeDetailsUiEvent

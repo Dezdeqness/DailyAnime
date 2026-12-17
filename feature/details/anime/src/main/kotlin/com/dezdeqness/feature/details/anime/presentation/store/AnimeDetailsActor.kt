@@ -5,6 +5,7 @@ import com.dezdeqness.contract.auth.SessionManager
 import com.dezdeqness.contract.auth.repository.AuthRepository
 import com.dezdeqness.contract.favourite.repository.FavouriteRepository
 import com.dezdeqness.contract.favourite.usecases.ObserveFavouriteStatusUseCase
+import com.dezdeqness.contract.userrate.repository.UserRatesRepository
 import com.dezdeqness.contract.userrate.usecases.CreateOrUpdateUserRateUseCase
 import com.dezdeqness.feature.details.anime.presentation.composer.AnimeDetailsComposer
 import com.dezdeqness.feature.details.common.presentation.store.BaseDetailsCommand
@@ -20,6 +21,7 @@ import money.vivid.elmslie.core.store.Actor
 class AnimeDetailsActor @Inject constructor(
     private val getAnimeDetailsUseCase: GetAnimeDetailsUseCase,
     private val createOrUpdateUserRateUseCase: CreateOrUpdateUserRateUseCase,
+    private val userRatesRepository: UserRatesRepository,
     private val authRepository: AuthRepository,
     private val composer: AnimeDetailsComposer,
     private val observeFavouriteStatusUseCase: ObserveFavouriteStatusUseCase,
@@ -41,12 +43,22 @@ class AnimeDetailsActor @Inject constructor(
                     episodes = command.model.episodes,
                     score = command.model.score,
                     comment = command.model.comment,
+                    rewatches = command.model.rewatches,
                 ).getOrThrow()
                 emit(AnimeDetailsNamespace.Event.OnUserRateSaved(isCreate = isCreate, rate = rate))
             } catch (error: Throwable) {
                 logger.logInfo(TAG, "Error during edit user rate", error)
                 emit(AnimeDetailsNamespace.Event.OnUserRateSaveError)
             }
+        }
+
+        is AnimeDetailsNamespace.Command.DeleteUserRate -> flow {
+            userRatesRepository.deleteUserRate(command.rateId)
+                .onSuccess { emit(AnimeDetailsNamespace.Event.OnUserRateDeleted) }
+                .onFailure { error ->
+                    logger.logInfo(TAG, "Error during delete user rate", error)
+                    emit(AnimeDetailsNamespace.Event.OnUserRateSaveError)
+                }
         }
     }
 

@@ -58,7 +58,15 @@ class AnimeDetailsComposer @Inject constructor(
             rating = details.score,
         )
 
-        sections += TitleSection(text = details.russian.ifEmpty { details.name })
+        val title = details.russian.ifEmpty { details.name }
+        sections += TitleSection(
+            text = title,
+            originalTitle = listOf(details.name, details.japanese)
+                .filter { it.isNotBlank() && it != title }
+                .distinct()
+                .joinToString("\n")
+                .ifEmpty { null },
+        )
 
         sections += BriefInfoSection(items = composeBriefInfo(details))
 
@@ -89,6 +97,7 @@ class AnimeDetailsComposer @Inject constructor(
                 val brief = it.animeBriefEntity
                 RelatedItem(
                     id = brief.id,
+                    title = brief.russian.ifEmpty { brief.name },
                     imageUrl = urlNormalizer.normalize(brief.image.original),
                     type = animeLabelMapper.relationTitle(it.kind),
                     briefInfo = listOfNotNull(
@@ -192,6 +201,13 @@ class AnimeDetailsComposer @Inject constructor(
                     R.string.anime_details_brief_episode_time_value,
                     details.duration,
                 ),
+            )
+        }
+
+        if (details.studioList.isNotEmpty()) {
+            list += BriefInfoEntry(
+                title = resourceProvider.getString(R.string.anime_details_brief_studio),
+                info = details.studioList.joinToString { it.name },
             )
         }
 

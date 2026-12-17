@@ -11,6 +11,7 @@
     <string name="anime_details_brief_episodes">Episodes</string>
     <string name="anime_details_brief_episode_time">Episode time</string>
     <string name="anime_details_brief_episode_time_value">%1$s min</string>
+    <string name="anime_details_brief_studio">Studio</string>
     <string name="anime_details_brief_age_rating">Age rating</string>
     <string name="anime_details_brief_next_episode_title">Up to %1$d episode</string>
     <string name="anime_details_brief_next_episode_value">A few moments</string>

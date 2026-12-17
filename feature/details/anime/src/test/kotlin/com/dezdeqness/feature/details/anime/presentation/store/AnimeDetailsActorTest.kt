@@ -3,16 +3,17 @@
 import app.cash.turbine.test
 import com.dezdeqness.contract.anime.model.AnimeDetailsFullEntity
 import com.dezdeqness.contract.anime.model.UserRateEntity
-import com.dezdeqness.contract.auth.repository.AuthRepository
-import com.dezdeqness.contract.userrate.usecases.CreateOrUpdateUserRateUseCase
 import com.dezdeqness.contract.anime.usecases.GetAnimeDetailsUseCase
 import com.dezdeqness.contract.auth.SessionManager
 import com.dezdeqness.contract.auth.model.AccountType
 import com.dezdeqness.contract.auth.model.SessionState
+import com.dezdeqness.contract.auth.repository.AuthRepository
 import com.dezdeqness.contract.favourite.model.FavouriteKind
 import com.dezdeqness.contract.favourite.model.FavouriteLinkedType
 import com.dezdeqness.contract.favourite.repository.FavouriteRepository
 import com.dezdeqness.contract.favourite.usecases.ObserveFavouriteStatusUseCase
+import com.dezdeqness.contract.userrate.repository.UserRatesRepository
+import com.dezdeqness.contract.userrate.usecases.CreateOrUpdateUserRateUseCase
 import com.dezdeqness.feature.details.anime.presentation.composer.AnimeDetailsComposer
 import com.dezdeqness.feature.details.anime.presentation.models.AnimeDetailsSection
 import com.dezdeqness.feature.details.common.presentation.store.BaseDetailsCommand
@@ -46,6 +47,9 @@ class AnimeDetailsActorTest {
     lateinit var createOrUpdateUserRateUseCase: CreateOrUpdateUserRateUseCase
 
     @MockK
+    lateinit var userRatesRepository: UserRatesRepository
+
+    @MockK
     lateinit var authRepository: AuthRepository
 
     @MockK
@@ -69,6 +73,7 @@ class AnimeDetailsActorTest {
         actor = AnimeDetailsActor(
             getAnimeDetailsUseCase = getAnimeDetailsUseCase,
             createOrUpdateUserRateUseCase = createOrUpdateUserRateUseCase,
+            userRatesRepository = userRatesRepository,
             authRepository = authRepository,
             composer = composer,
             observeFavouriteStatusUseCase = observeFavouriteStatusUseCase,
@@ -123,6 +128,7 @@ class AnimeDetailsActorTest {
             episodes = 0L,
             score = 0f,
             comment = "",
+            rewatches = 0L,
         )
         val rate = mockk<UserRateEntity>()
         every {
@@ -133,6 +139,7 @@ class AnimeDetailsActorTest {
                 episodes = any(),
                 score = any(),
                 comment = any(),
+                rewatches = any(),
             )
         } returns Result.success(rate)
 
@@ -156,6 +163,7 @@ class AnimeDetailsActorTest {
             episodes = 5L,
             score = 8f,
             comment = "ok",
+            rewatches = 0L,
         )
         val rate = mockk<UserRateEntity>()
         every {
@@ -166,6 +174,7 @@ class AnimeDetailsActorTest {
                 episodes = any(),
                 score = any(),
                 comment = any(),
+                rewatches = any(),
             )
         } returns Result.success(rate)
 
@@ -189,6 +198,7 @@ class AnimeDetailsActorTest {
             episodes = 0L,
             score = 0f,
             comment = "",
+            rewatches = 0L,
         )
         every {
             createOrUpdateUserRateUseCase.invoke(
@@ -198,6 +208,7 @@ class AnimeDetailsActorTest {
                 episodes = any(),
                 score = any(),
                 comment = any(),
+                rewatches = any(),
             )
         } returns Result.failure(Exception())
 
@@ -206,6 +217,26 @@ class AnimeDetailsActorTest {
         ).test {
             val event = awaitItem()
             assertTrue(event is AnimeDetailsNamespace.Event.OnUserRateSaveError)
+            awaitComplete()
+        }
+    }
+
+    @Test
+    fun `WHEN DeleteUserRate succeeds SHOULD emit OnUserRateDeleted`() = runTest {
+        every { userRatesRepository.deleteUserRate(100L) } returns Result.success(Unit)
+
+        actor.execute(AnimeDetailsNamespace.Command.DeleteUserRate(rateId = 100L)).test {
+            assertEquals(AnimeDetailsNamespace.Event.OnUserRateDeleted, awaitItem())
+            awaitComplete()
+        }
+    }
+
+    @Test
+    fun `WHEN DeleteUserRate fails SHOULD emit OnUserRateSaveError`() = runTest {
+        every { userRatesRepository.deleteUserRate(100L) } returns Result.failure(Exception())
+
+        actor.execute(AnimeDetailsNamespace.Command.DeleteUserRate(rateId = 100L)).test {
+            assertEquals(AnimeDetailsNamespace.Event.OnUserRateSaveError, awaitItem())
             awaitComplete()
         }
     }

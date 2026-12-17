@@ -120,6 +120,23 @@ val animeDetailsReducer = object : BaseDetailsReducer<
                 }
             }
 
+            is AnimeDetailsNamespace.Event.DeleteUserRate -> {
+                state { state.copy(editRateSheet = EditRateSheetState.None) }
+                commands { +AnimeDetailsNamespace.Command.DeleteUserRate(rateId = event.rateId) }
+            }
+
+            is AnimeDetailsNamespace.Event.OnUserRateDeleted -> {
+                val current = state.details ?: return
+                state {
+                    state.copy(
+                        details = current.copy(
+                            animeDetailsEntity = current.animeDetailsEntity.copy(userRate = null),
+                        ),
+                    )
+                }
+                effects { +AnimeDetailsNamespace.Effect.EditRateDeleted }
+            }
+
             is AnimeDetailsNamespace.Event.OnUserRateSaveError -> {
                 effects { +AnimeDetailsNamespace.Effect.EditRateError }
             }

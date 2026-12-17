@@ -24,9 +24,27 @@ object AnimeDetailsPreviewData {
     )
 
     val related = listOf(
-        RelatedItem(id = 1L, imageUrl = "", type = "Sequel", briefInfo = "TV · 2024"),
-        RelatedItem(id = 2L, imageUrl = "", type = "Prequel", briefInfo = "TV · 2018"),
-        RelatedItem(id = 3L, imageUrl = "", type = "Side story", briefInfo = "OVA · 2020"),
+        RelatedItem(
+            id = 1L,
+            title = "Клинок, рассекающий демонов: Тренировка столпов",
+            imageUrl = "",
+            type = "Продолжение",
+            briefInfo = "TV • 2024",
+        ),
+        RelatedItem(
+            id = 2L,
+            title = "Узы брата и сестры",
+            imageUrl = "",
+            type = "Предыстория",
+            briefInfo = "Фильм • 2019",
+        ),
+        RelatedItem(
+            id = 3L,
+            title = "Академия клинка",
+            imageUrl = "",
+            type = "Другое",
+            briefInfo = "ONA • 2021",
+        ),
     )
 
     val characters = listOf(
@@ -52,12 +70,16 @@ object AnimeDetailsPreviewData {
         BriefInfoEntry(title = "Статус", info = "Вышел"),
         BriefInfoEntry(title = "Эпизоды", info = "26 / 26"),
         BriefInfoEntry(title = "Тип", info = "TV"),
+        BriefInfoEntry(title = "Студия", info = "ufotable"),
         BriefInfoEntry(title = "Возраст", info = "PG-13"),
     )
 
     val sections: List<DetailsSection> = listOf(
         HeaderSection(imageUrl = "", rating = 8.7f),
-        TitleSection(text = "Клинок, рассекающий демонов"),
+        TitleSection(
+            text = "Клинок, рассекающий демонов",
+            originalTitle = "Kimetsu no Yaiba / 鬼滅の刃",
+        ),
         BriefInfoSection(items = briefInfo),
         AnimeDetailsSection.Genres(items = genres, isClickable = true),
         DescriptionSection(html = "Япония эпохи Тайсё. Тандзиро Камадо живёт с семьёй высоко в горах."),
@@ -75,7 +97,7 @@ object AnimeDetailsPreviewData {
 
     val anilistSections: List<DetailsSection> = listOf(
         HeaderSection(imageUrl = "", rating = 8.3f),
-        TitleSection(text = "Kimetsu no Yaiba"),
+        TitleSection(text = "Kimetsu no Yaiba", originalTitle = "鬼滅の刃"),
         BriefInfoSection(
             items = listOf(
                 BriefInfoEntry(title = "Статус", info = "Вышел"),
@@ -103,8 +125,20 @@ object AnimeDetailsPreviewData {
         ),
         AnimeDetailsSection.Related(
             items = listOf(
-                RelatedItem(id = 1L, imageUrl = "", type = "Продолжение", briefInfo = "Фильм • 2020"),
-                RelatedItem(id = 2L, imageUrl = "", type = "Адаптация", briefInfo = "TV"),
+                RelatedItem(
+                    id = 1L,
+                    title = "Kimetsu no Yaiba: Mugen Ressha-hen",
+                    imageUrl = "",
+                    type = "Продолжение",
+                    briefInfo = "Фильм • 2020",
+                ),
+                RelatedItem(
+                    id = 2L,
+                    title = "Kimetsu Gakuen",
+                    imageUrl = "",
+                    type = "Адаптация",
+                    briefInfo = "TV",
+                ),
             ),
         ),
         AnimeDetailsSection.Characters(items = characters, isClickable = false),

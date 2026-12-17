@@ -43,9 +43,16 @@ class AnimeDetailsEventTranslatorTest {
             episodes = 3L,
             score = 7f,
             comment = "",
+            rewatches = 0L,
         )
         val event = translator.translate(AnimeDetailsUiEvent.SaveUserRate(model))
         assertEquals(AnimeDetailsNamespace.Event.SaveUserRate(model), event)
+    }
+
+    @Test
+    fun `WHEN DeleteUserRate SHOULD translate to DeleteUserRate event`() {
+        val event = translator.translate(AnimeDetailsUiEvent.DeleteUserRate(rateId = 1L))
+        assertEquals(AnimeDetailsNamespace.Event.DeleteUserRate(rateId = 1L), event)
     }
 
     @Test

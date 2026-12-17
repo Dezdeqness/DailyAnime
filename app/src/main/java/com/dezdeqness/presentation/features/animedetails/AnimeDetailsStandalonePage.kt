@@ -90,6 +90,7 @@ fun AnimeDetailsStandalonePage(
             userRateId = sheet.userRateId,
             title = sheet.title,
             onSaveClicked = { viewModel.onUiEvent(AnimeDetailsUiEvent.SaveUserRate(it)) },
+            onDeleteClicked = { viewModel.onUiEvent(AnimeDetailsUiEvent.DeleteUserRate(it)) },
             onClosed = { viewModel.onUiEvent(AnimeDetailsUiEvent.EditRateClosed) },
         )
     }
@@ -128,6 +129,11 @@ fun AnimeDetailsStandalonePage(
             is AnimeDetailsNamespace.Effect.EditRateUpdated -> {
                 scope.launch(dispatcherProvider.io()) {
                     messageConsumer.onSuccessMessage(messageProvider.getAnimeEditUpdateSuccessMessage())
+                }
+            }
+            is AnimeDetailsNamespace.Effect.EditRateDeleted -> {
+                scope.launch(dispatcherProvider.io()) {
+                    messageConsumer.onSuccessMessage(messageProvider.getAnimeEditDeleteSuccessMessage())
                 }
             }
             is AnimeDetailsNamespace.Effect.OpenVideo -> {

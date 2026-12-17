@@ -40,6 +40,8 @@ interface AnimeDetailsNamespace {
         data object EditRateClosed : Event
         data class SaveUserRate(val model: EditRateUiModel) : Event
         data class OnUserRateSaved(val isCreate: Boolean, val rate: UserRateEntity) : Event
+        data class DeleteUserRate(val rateId: Long) : Event
+        data object OnUserRateDeleted : Event
         data object OnUserRateSaveError : Event
 
         data object StatsClicked : Event
@@ -57,6 +59,7 @@ interface AnimeDetailsNamespace {
         data object EditRateError : Effect
         data class EditRateCreated(val rate: UserRateEntity) : Effect
         data class EditRateUpdated(val rate: UserRateEntity) : Effect
+        data object EditRateDeleted : Effect
         data class NavigateToAnime(val animeId: Long) : Effect
         data class NavigateToCharacter(val characterId: Long) : Effect
         data class NavigateToGenreSearch(val id: String, val name: String) : Effect
@@ -79,6 +82,7 @@ interface AnimeDetailsNamespace {
             val animeId: Long,
             val model: EditRateUiModel,
         ) : Command
+        data class DeleteUserRate(val rateId: Long) : Command
     }
 }
 
