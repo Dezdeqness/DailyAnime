@@ -54,6 +54,7 @@
     <string name="edit_rate_score_header">Score</string>
     <string name="edit_rate_create_success">Anime has been created successfully!</string>
     <string name="edit_rate_update_success">Anime has been updated successfully!</string>
+    <string name="edit_rate_delete_success">Anime has been removed from the list</string>
     <string name="edit_rate_error">Error is present :(</string>
     <string name="edit_rate_reset_title">Reset</string>
     <string name="edit_rate_create_title">Create</string>

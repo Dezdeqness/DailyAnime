@@ -20,6 +20,11 @@ sealed class ContentBlock {
         val blocks: List<ContentBlock>,
     ) : ContentBlock()
 
+    data class Spoiler(
+        val title: String,
+        val blocks: List<ContentBlock>,
+    ) : ContentBlock()
+
     data class Video(
         val thumbnailUrl: String,
         val videoUrl: String,

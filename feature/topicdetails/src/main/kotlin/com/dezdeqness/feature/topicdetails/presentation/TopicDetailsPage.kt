@@ -15,6 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.dezdeqness.architecture.store.paging.PagedContent
 import com.dezdeqness.feature.topicdetails.R
 import com.dezdeqness.feature.topicdetails.presentation.composables.TopicDetailsContent
 import com.dezdeqness.feature.topicdetails.presentation.composables.TopicDetailsLoading
@@ -23,6 +24,7 @@ import com.dezdeqness.feature.topicdetails.presentation.store.TopicDetailsStatus
 import com.dezdeqness.foundation.ui.theme.AppTheme
 import com.dezdeqness.foundation.ui.views.GeneralError
 import com.dezdeqness.foundation.ui.views.toolbar.AppToolbar
+import com.dezdeqness.shared.presentation.feature.topic.model.TopicCommentPresentationModel
 import kotlinx.coroutines.flow.StateFlow
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterialApi::class)
@@ -30,9 +32,11 @@ import kotlinx.coroutines.flow.StateFlow
 fun TopicDetailsPage(
     modifier: Modifier = Modifier,
     stateFlow: StateFlow<TopicDetailsNamespace.State>,
+    commentsFlow: StateFlow<PagedContent<TopicCommentPresentationModel>>,
     actions: TopicDetailsActions,
 ) {
     val state by stateFlow.collectAsStateWithLifecycle()
+    val comments by commentsFlow.collectAsStateWithLifecycle()
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -70,8 +74,10 @@ fun TopicDetailsPage(
                         TopicDetailsContent(
                             topic = topic,
                             linkedEntity = state.linkedEntity,
+                            comments = comments,
                             onLinkedEntityClick = actions::onLinkedEntityClicked,
                             onVideoClick = actions::onVideoClicked,
+                            onLoadMoreComments = actions::onLoadMoreComments,
                             modifier = Modifier.fillMaxSize(),
                         )
                     }

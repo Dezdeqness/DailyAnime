@@ -66,9 +66,30 @@ class TopicDetailsActor @Inject constructor(
                 emit(TopicDetailsNamespace.Event.OnLinkedEntityLoadError(message, error))
             }
         }
+
+        is TopicDetailsNamespace.Command.LoadComments -> flow {
+            try {
+                val page = topicRepository
+                    .getTopicComments(topicId = command.topicId, page = command.page, limit = COMMENTS_PAGE_SIZE)
+                    .getOrThrow()
+
+                emit(
+                    TopicDetailsNamespace.Event.OnCommentsLoaded(
+                        page = command.page,
+                        comments = page.items.map(topicPresentationComposer::compose),
+                        hasNextPage = page.hasNext,
+                    ),
+                )
+            } catch (error: Throwable) {
+                val message = "Error during loading topic comments, id: ${command.topicId}, page: ${command.page}"
+                logger.logInfo(TAG, message, error)
+                emit(TopicDetailsNamespace.Event.OnCommentsLoadError(command.page, message, error))
+            }
+        }
     }
 
     companion object {
+        const val COMMENTS_PAGE_SIZE = 30
         private const val TAG = "TopicDetailsActor"
     }
 }

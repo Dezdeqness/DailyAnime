@@ -37,7 +37,16 @@ fun ContentBlockRenderer(
 
                 is ParagraphBlock.QuoteContent -> {
                     if (isPreview) continue
-                    QuoteBlock(blocks = paragraph.blocks)
+                    QuoteBlock(blocks = paragraph.blocks, onVideoClick = onVideoClick)
+                }
+
+                is ParagraphBlock.SpoilerContent -> {
+                    if (isPreview) continue
+                    SpoilerBlock(
+                        title = paragraph.title,
+                        blocks = paragraph.blocks,
+                        onVideoClick = onVideoClick,
+                    )
                 }
 
                 is ParagraphBlock.VideoContent -> {

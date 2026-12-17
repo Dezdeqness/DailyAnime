@@ -7,4 +7,9 @@
     <string name="topic_details_status_released">Released</string>
     <string name="topic_details_status_latest">Coming soon</string>
     <string name="topic_details_status_unknown">Unknown</string>
+    <string name="topic_details_comments">Comments</string>
+    <string name="topic_details_comments_count">Comments · %1$d</string>
+    <string name="topic_details_comments_empty">No comments yet</string>
+    <string name="topic_details_comments_error">Could not load comments</string>
+    <string name="topic_details_comments_retry">Retry</string>
 </resources>

@@ -16,6 +16,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.dezdeqness.foundation.ui.theme.AppTheme
+import com.dezdeqness.shared.presentation.feature.topic.composables.TopicCommentsCount
 import com.dezdeqness.shared.presentation.feature.topic.composables.TopicUserInfoRow
 import com.dezdeqness.shared.presentation.feature.topic.composables.blocks.ContentBlockRenderer
 import com.dezdeqness.shared.presentation.feature.topic.model.TopicPresentationModel
@@ -42,6 +43,7 @@ fun HotTopicCard(
                 userAvatarUrl = item.userAvatarUrl,
                 userNickname = item.userNickname,
                 date = item.date,
+                trailingContent = { TopicCommentsCount(count = item.commentsCount) },
             )
 
             Spacer(modifier = Modifier.height(8.dp))

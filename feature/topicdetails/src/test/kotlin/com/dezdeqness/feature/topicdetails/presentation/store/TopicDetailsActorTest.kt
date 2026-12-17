@@ -3,10 +3,12 @@ package com.dezdeqness.feature.topicdetails.presentation.store
 import app.cash.turbine.test
 import com.dezdeqness.contract.anime.model.AnimeDetailsEntity
 import com.dezdeqness.contract.anime.repository.AnimeRepository
-import com.dezdeqness.contract.topic.model.TopicEntity
-import com.dezdeqness.contract.topic.repository.TopicRepository
 import com.dezdeqness.contract.character.model.CharacterDetailsEntity
 import com.dezdeqness.contract.character.repository.CharacterRepository
+import com.dezdeqness.contract.core.Page
+import com.dezdeqness.contract.topic.model.TopicCommentEntity
+import com.dezdeqness.contract.topic.model.TopicEntity
+import com.dezdeqness.contract.topic.repository.TopicRepository
 import com.dezdeqness.feature.topicdetails.presentation.LinkedEntityComposer
 import com.dezdeqness.feature.topicdetails.presentation.models.LinkedEntityUiModel
 import com.dezdeqness.foundation.Logger
@@ -14,6 +16,7 @@ import com.dezdeqness.foundation.test.MainDispatcherExtension
 import com.dezdeqness.shared.presentation.feature.topic.TopicPresentationComposer
 import com.dezdeqness.shared.presentation.feature.topic.TopicPresentationComposer.Companion.LINKED_TYPE_ANIME
 import com.dezdeqness.shared.presentation.feature.topic.TopicPresentationComposer.Companion.LINKED_TYPE_CHARACTER
+import com.dezdeqness.shared.presentation.feature.topic.model.TopicCommentPresentationModel
 import com.dezdeqness.shared.presentation.feature.topic.model.TopicPresentationModel
 import io.mockk.MockKAnnotations
 import io.mockk.coEvery
@@ -139,6 +142,37 @@ class TopicDetailsActorTest {
             val event = awaitItem()
             assertTrue(event is TopicDetailsNamespace.Event.OnLinkedEntityLoaded)
             assertEquals(characterUi, (event as TopicDetailsNamespace.Event.OnLinkedEntityLoaded).entity)
+            awaitComplete()
+        }
+    }
+
+    @Test
+    fun `WHEN LoadComments succeeds SHOULD emit composed comments with next page flag`() = runTest {
+        val entity = mockk<TopicCommentEntity>()
+        val comment = mockk<TopicCommentPresentationModel>()
+
+        every { topicRepository.getTopicComments(42L, 2, TopicDetailsActor.COMMENTS_PAGE_SIZE) } returns
+            Result.success(Page(items = listOf(entity), hasNext = true))
+        every { topicPresentationComposer.compose(entity) } returns comment
+
+        actor.execute(TopicDetailsNamespace.Command.LoadComments(topicId = 42L, page = 2)).test {
+            assertEquals(
+                TopicDetailsNamespace.Event.OnCommentsLoaded(page = 2, comments = listOf(comment), hasNextPage = true),
+                awaitItem(),
+            )
+            awaitComplete()
+        }
+    }
+
+    @Test
+    fun `WHEN LoadComments fails SHOULD emit OnCommentsLoadError for that page`() = runTest {
+        every { topicRepository.getTopicComments(42L, 2, TopicDetailsActor.COMMENTS_PAGE_SIZE) } returns
+            Result.failure(Exception())
+
+        actor.execute(TopicDetailsNamespace.Command.LoadComments(topicId = 42L, page = 2)).test {
+            val event = awaitItem()
+            assertTrue(event is TopicDetailsNamespace.Event.OnCommentsLoadError)
+            assertEquals(2, (event as TopicDetailsNamespace.Event.OnCommentsLoadError).page)
             awaitComplete()
         }
     }

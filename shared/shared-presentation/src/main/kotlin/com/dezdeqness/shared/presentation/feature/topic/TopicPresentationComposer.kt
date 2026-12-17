@@ -1,8 +1,10 @@
 ﻿package com.dezdeqness.shared.presentation.feature.topic
 
+import com.dezdeqness.contract.topic.model.TopicCommentEntity
 import com.dezdeqness.contract.topic.model.TopicEntity
 import com.dezdeqness.shared.presentation.feature.topic.model.ContentBlock
 import com.dezdeqness.shared.presentation.feature.topic.model.ParagraphBlock
+import com.dezdeqness.shared.presentation.feature.topic.model.TopicCommentPresentationModel
 import com.dezdeqness.shared.presentation.feature.topic.model.TopicPresentationModel
 import com.dezdeqness.shared.presentation.feature.topic.parser.FooterParser
 import com.dezdeqness.shared.presentation.feature.topic.parser.HtmlParser
@@ -44,6 +46,14 @@ class TopicPresentationComposer @Inject constructor(
 
     fun compose(topics: List<TopicEntity>): List<TopicPresentationModel> = topics.map(::compose)
 
+    fun compose(comment: TopicCommentEntity) = TopicCommentPresentationModel(
+        id = comment.id,
+        userNickname = comment.userNickname,
+        userAvatarUrl = comment.userAvatarUrl,
+        date = formatDate(comment.createdAt),
+        contentBlocks = groupIntoParagraphs(htmlParser.parse(comment.htmlBody)),
+    )
+
     private fun groupIntoParagraphs(blocks: List<ContentBlock>): List<ParagraphBlock> = buildList {
         val currentInline = mutableListOf<ContentBlock>()
 
@@ -58,6 +68,10 @@ class TopicPresentationComposer @Inject constructor(
             val paragraph = when (block) {
                 is ContentBlock.ParagraphBreak -> ParagraphBlock.Spacer
                 is ContentBlock.Quote -> ParagraphBlock.QuoteContent(groupIntoParagraphs(block.blocks))
+                is ContentBlock.Spoiler -> ParagraphBlock.SpoilerContent(
+                    title = block.title,
+                    blocks = groupIntoParagraphs(block.blocks),
+                )
                 is ContentBlock.Video -> ParagraphBlock.VideoContent(
                     thumbnailUrl = block.thumbnailUrl,
                     videoUrl = block.videoUrl,

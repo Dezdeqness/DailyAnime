@@ -19,4 +19,11 @@ internal interface TopicApiService {
 
     @GET("topics/{topicId}")
     fun getTopic(@Path("topicId") id: Int): Call<TopicRemote>
+
+    @GET("comments?commentable_type=Topic&desc=1")
+    fun getTopicComments(
+        @Query("commentable_id") topicId: Long,
+        @Query("page") page: Int,
+        @Query("limit") limit: Int,
+    ): Call<List<CommentRemote>>
 }

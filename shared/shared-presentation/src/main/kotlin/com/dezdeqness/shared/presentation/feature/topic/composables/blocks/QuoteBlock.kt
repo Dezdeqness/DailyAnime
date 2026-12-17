@@ -20,6 +20,7 @@ import com.dezdeqness.shared.presentation.feature.topic.model.ParagraphBlock
 fun QuoteBlock(
     blocks: List<ParagraphBlock>,
     modifier: Modifier = Modifier,
+    onVideoClick: ((String) -> Unit)? = null,
 ) {
     Row(
         modifier = modifier
@@ -36,6 +37,7 @@ fun QuoteBlock(
         ContentBlockRenderer(
             blocks = blocks,
             modifier = Modifier.padding(start = 12.dp),
+            onVideoClick = onVideoClick,
         )
     }
 }

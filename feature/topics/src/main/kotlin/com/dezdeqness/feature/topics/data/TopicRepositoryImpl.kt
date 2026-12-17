@@ -13,4 +13,7 @@ internal class TopicRepositoryImpl @Inject constructor(
     override fun getHotTopics(limit: Int) = topicRemoteDataSource.getHotTopics(limit = limit)
 
     override fun getTopicsById(id: Int) = topicRemoteDataSource.getTopicsById(id = id)
+
+    override fun getTopicComments(topicId: Long, page: Int, limit: Int) =
+        topicRemoteDataSource.getTopicComments(topicId = topicId, page = page, limit = limit)
 }

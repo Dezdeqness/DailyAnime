@@ -11,14 +11,9 @@ import javax.inject.Inject
 import org.json.JSONObject
 
 class HtmlParser @Inject constructor(
+    private val htmlFragmentParser: HtmlFragmentParser,
     private val urlNormalizer: UrlNormalizer,
 ) {
-
-    private val quoteStartRegex = Regex(
-        """<(?:div\s+class="b-quote"|blockquote\s+class="b-quote-v2")>""",
-    )
-
-    private val quoteContentStartTag = Regex("""<div\s+class="quote-content">""")
 
     private val imageAnchorClassPattern = Regex("""\bclass="(?:[^"]*\s)?b-image(?:\s[^"]*)?"""")
 
@@ -27,84 +22,26 @@ class HtmlParser @Inject constructor(
         RegexOption.DOT_MATCHES_ALL,
     )
 
-    fun parse(htmlBody: String): List<ContentBlock> {
-        if (htmlBody.isBlank()) return emptyList()
+    fun parse(htmlBody: String): List<ContentBlock> =
+        htmlFragmentParser.parse(htmlBody).flatMap(::toBlocks).trimBreaks()
 
-        val blocks = mutableListOf<ContentBlock>()
-        var remaining = htmlBody.trim()
+    private fun toBlocks(fragment: HtmlFragment): List<ContentBlock> = when (fragment) {
+        is HtmlFragment.Inline -> parseInlineHtml(fragment.html)
 
-        while (remaining.isNotEmpty()) {
-            val quoteStart = quoteStartRegex.find(remaining)
-            if (quoteStart != null) {
-                val beforeQuote = remaining.substring(0, quoteStart.range.first)
-                if (beforeQuote.isNotBlank()) {
-                    blocks.addAll(parseInlineHtml(beforeQuote))
-                }
+        is HtmlFragment.Quote -> listOf(ContentBlock.Quote(blocks = parse(fragment.html)))
 
-                val afterQuoteOpen = remaining.substring(quoteStart.range.last + 1)
-                val contentStart = quoteContentStartTag.find(afterQuoteOpen)
-                if (contentStart != null) {
-                    val contentBegin = contentStart.range.last + 1
-                    val extracted = extractDivContent(afterQuoteOpen, contentBegin)
-                    if (extracted != null) {
-                        val (quoteContent, contentEndIndex) = extracted
-                        blocks.add(ContentBlock.Quote(blocks = parseInlineHtml(quoteContent)))
-                        val outerClose = findOuterClose(afterQuoteOpen, contentEndIndex)
-                        remaining = afterQuoteOpen.substring(outerClose)
-                    } else {
-                        blocks.addAll(parseInlineHtml(remaining))
-                        remaining = ""
-                    }
-                } else {
-                    blocks.addAll(parseInlineHtml(afterQuoteOpen))
-                    remaining = ""
-                }
-            } else {
-                blocks.addAll(parseInlineHtml(remaining))
-                remaining = ""
-            }
-        }
+        is HtmlFragment.Spoiler -> listOf(
+            ContentBlock.Spoiler(title = stripHtmlTags(fragment.title), blocks = parse(fragment.html)),
+        )
 
-        return blocks.trimBreaks()
-    }
-
-    private fun extractDivContent(html: String, startIndex: Int): Pair<String, Int>? {
-        var depth = 1
-        var i = startIndex
-        while (i < html.length && depth > 0) {
-            val openDiv = html.indexOf("<div", i)
-            val closeDiv = html.indexOf("</div>", i)
-
-            if (closeDiv == -1) return null
-
-            if (openDiv != -1 && openDiv < closeDiv) {
-                depth++
-                i = openDiv + 4
-            } else {
-                depth--
-                if (depth == 0) {
-                    return html.substring(startIndex, closeDiv) to (closeDiv + 6)
-                }
-                i = closeDiv + 6
-            }
-        }
-        return null
-    }
-
-    private fun findOuterClose(html: String, fromIndex: Int): Int {
-        val divClose = html.indexOf("</div>", fromIndex)
-        val blockquoteClose = html.indexOf("</blockquote>", fromIndex)
-        val end = when {
-            divClose == -1 && blockquoteClose == -1 -> html.length
-            divClose == -1 -> blockquoteClose + "</blockquote>".length
-            blockquoteClose == -1 -> divClose + "</div>".length
-            else -> if (divClose < blockquoteClose) {
-                divClose + "</div>".length
-            } else {
-                blockquoteClose + "</blockquote>".length
-            }
-        }
-        return end
+        is HtmlFragment.Video -> listOf(
+            ContentBlock.Video(
+                thumbnailUrl = urlNormalizer.normalize(fragment.thumbnailUrl),
+                videoUrl = urlNormalizer.normalize(fragment.url),
+                title = "",
+                platform = fragment.platform,
+            ),
+        )
     }
 
     private fun parseInlineHtml(html: String): List<ContentBlock> {
@@ -213,11 +150,14 @@ class HtmlParser @Inject constructor(
         val stripped = html
             .replace(Regex("""<span\s+class="name-en">[^<]*</span>"""), "")
             .replace(Regex("""<span\s+class="name-ru">([^<]*)</span>"""), "$1")
-            .replace(Regex("""<img[^>]*class="smiley"[^>]*/?>"""), "")
+            .replace(Regex("""<img[^>]*alt="([^"]*)"[^>]*class="smiley"[^>]*>"""), "$1")
+            .replace(Regex("<img[^>]*>"), "")
 
         val spanned: Spanned = Html.fromHtml(stripped, Html.FROM_HTML_MODE_COMPACT)
-        val text = spanned.toString().trim()
+        val rawText = spanned.toString()
+        val text = rawText.trim()
         if (text.isEmpty()) return emptyList()
+        val trimmedStart = rawText.indexOfFirst { !it.isWhitespace() }
 
         val blocks = mutableListOf<ContentBlock>()
         val styleSpans = spanned.getSpans(0, spanned.length, StyleSpan::class.java)
@@ -233,15 +173,15 @@ class HtmlParser @Inject constructor(
 
         val ranges = mutableListOf<StyledRange>()
         for (span in styleSpans) {
-            val start = spanned.getSpanStart(span)
-            val end = spanned.getSpanEnd(span)
+            val start = spanned.getSpanStart(span) - trimmedStart
+            val end = spanned.getSpanEnd(span) - trimmedStart
             val bold = span.style == Typeface.BOLD || span.style == Typeface.BOLD_ITALIC
             val italic = span.style == Typeface.ITALIC || span.style == Typeface.BOLD_ITALIC
             ranges.add(StyledRange(start, end, bold, italic, false))
         }
         for (span in underlineSpans) {
-            val start = spanned.getSpanStart(span)
-            val end = spanned.getSpanEnd(span)
+            val start = spanned.getSpanStart(span) - trimmedStart
+            val end = spanned.getSpanEnd(span) - trimmedStart
             ranges.add(StyledRange(start, end, false, false, true))
         }
 
@@ -251,13 +191,12 @@ class HtmlParser @Inject constructor(
             val sortedRanges = ranges.sortedBy { it.start }
             var pos = 0
             for (range in sortedRanges) {
-                if (range.start > pos) {
-                    val plainText = text.substring(pos, range.start)
-                    if (plainText.isNotEmpty()) {
-                        blocks.add(ContentBlock.Text(text = plainText))
-                    }
+                val start = range.start.coerceIn(pos, text.length)
+                val end = range.end.coerceIn(start, text.length)
+                if (start > pos) {
+                    blocks.add(ContentBlock.Text(text = text.substring(pos, start)))
                 }
-                val styledText = text.substring(range.start, minOf(range.end, text.length))
+                val styledText = text.substring(start, end)
                 if (styledText.isNotEmpty()) {
                     blocks.add(
                         ContentBlock.Text(
@@ -268,7 +207,7 @@ class HtmlParser @Inject constructor(
                         ),
                     )
                 }
-                pos = minOf(range.end, text.length)
+                pos = end
             }
             if (pos < text.length) {
                 blocks.add(ContentBlock.Text(text = text.substring(pos)))

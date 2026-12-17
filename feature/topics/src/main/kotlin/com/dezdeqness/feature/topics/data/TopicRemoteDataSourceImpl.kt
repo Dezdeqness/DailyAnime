@@ -1,5 +1,7 @@
 package com.dezdeqness.feature.topics.data
 
+import com.dezdeqness.contract.core.Page
+import com.dezdeqness.contract.topic.model.TopicCommentEntity
 import com.dezdeqness.contract.topic.model.TopicEntity
 import com.dezdeqness.data.core.BaseDataSource
 import com.dezdeqness.data.core.createApiException
@@ -44,4 +46,19 @@ internal class TopicRemoteDataSourceImpl @Inject constructor(
             throw response.createApiException()
         }
     }
+
+    override fun getTopicComments(topicId: Long, page: Int, limit: Int): Result<Page<TopicCommentEntity>> =
+        tryWithCatch {
+            val response = topicApiService
+                .get()
+                .getTopicComments(topicId = topicId, page = page, limit = limit)
+                .execute()
+
+            val responseBody = response.body()
+            if (response.isSuccessful && responseBody != null) {
+                Result.success(topicMapper.fromResponse(comments = responseBody, limit = limit))
+            } else {
+                throw response.createApiException()
+            }
+        }
 }

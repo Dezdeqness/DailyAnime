@@ -24,9 +24,16 @@ val topicDetailsReducer = object :
                         linkedEntity = LinkedEntityState.Initial,
                         status = TopicDetailsStatus.Loading,
                         isPullDownRefreshing = false,
+                        comments = emptyList(),
+                        commentsNextPage = null,
+                        commentsLoadingPage = FIRST_COMMENTS_PAGE,
+                        isCommentsError = false,
                     )
                 }
-                commands { +TopicDetailsNamespace.Command.LoadTopic(event.topicId) }
+                commands {
+                    +TopicDetailsNamespace.Command.LoadTopic(event.topicId)
+                    +TopicDetailsNamespace.Command.LoadComments(event.topicId, FIRST_COMMENTS_PAGE)
+                }
             }
 
             is TopicDetailsNamespace.Event.Refresh -> {
@@ -35,9 +42,14 @@ val topicDetailsReducer = object :
                         topicId = event.topicId,
                         linkedEntity = LinkedEntityState.Initial,
                         isPullDownRefreshing = true,
+                        commentsLoadingPage = FIRST_COMMENTS_PAGE,
+                        isCommentsError = false,
                     )
                 }
-                commands { +TopicDetailsNamespace.Command.LoadTopic(event.topicId) }
+                commands {
+                    +TopicDetailsNamespace.Command.LoadTopic(event.topicId)
+                    +TopicDetailsNamespace.Command.LoadComments(event.topicId, FIRST_COMMENTS_PAGE)
+                }
             }
 
             is TopicDetailsNamespace.Event.OnTopicLoaded -> {
@@ -78,6 +90,47 @@ val topicDetailsReducer = object :
                 state {
                     state.copy(
                         linkedEntity = LinkedEntityState.Loaded(event.entity),
+                    )
+                }
+            }
+
+            TopicDetailsNamespace.Event.LoadMoreComments -> {
+                val page = state.commentsNextPage ?: return
+                if (state.commentsLoadingPage != null) return
+
+                state {
+                    state.copy(
+                        commentsLoadingPage = page,
+                        isCommentsError = false,
+                    )
+                }
+                commands { +TopicDetailsNamespace.Command.LoadComments(state.topicId, page) }
+            }
+
+            is TopicDetailsNamespace.Event.OnCommentsLoaded -> {
+                if (event.page != state.commentsLoadingPage) return
+
+                state {
+                    state.copy(
+                        comments = if (event.page == FIRST_COMMENTS_PAGE) {
+                            event.comments
+                        } else {
+                            state.comments + event.comments
+                        },
+                        commentsNextPage = if (event.hasNextPage) event.page + 1 else null,
+                        commentsLoadingPage = null,
+                    )
+                }
+            }
+
+            is TopicDetailsNamespace.Event.OnCommentsLoadError -> {
+                if (event.page != state.commentsLoadingPage) return
+
+                state {
+                    state.copy(
+                        commentsNextPage = event.page,
+                        commentsLoadingPage = null,
+                        isCommentsError = true,
                     )
                 }
             }
