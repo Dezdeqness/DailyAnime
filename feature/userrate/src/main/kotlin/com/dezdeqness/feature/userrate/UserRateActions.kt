@@ -12,4 +12,9 @@ interface UserRateActions {
     fun onBackPressed()
     fun onIncrementEpisode()
     fun onDecrementEpisode()
+    fun onIncrementRewatches()
+    fun onDecrementRewatches()
+    fun onDeleteClicked()
+    fun onDeleteConfirmed()
+    fun onDeleteDismissed()
 }

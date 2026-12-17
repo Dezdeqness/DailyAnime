@@ -94,9 +94,11 @@ val personalListReducer = object :
             }
 
             is PersonalListNamespace.Event.ItemRemovedLocally -> {
+                val list = state.list.filter { it.rateId != event.userRateId }
                 state {
                     state.copy(
-                        list = state.list.filter { it.rateId != event.userRateId },
+                        list = list,
+                        dataStatus = if (list.isEmpty()) PersonalListStatus.Empty else state.dataStatus,
                     )
                 }
             }
@@ -119,6 +121,14 @@ val personalListReducer = object :
 
             PersonalListNamespace.Event.EditUserRateSuccess -> {
                 effects { +PersonalListNamespace.Effect.EditUserRateSuccess }
+            }
+
+            PersonalListNamespace.Event.DeleteUserRateSuccess -> {
+                effects { +PersonalListNamespace.Effect.DeleteUserRateSuccess }
+            }
+
+            is PersonalListNamespace.Event.UserRateDelete -> {
+                commands { +PersonalListNamespace.Command.DeleteUserRate(event.userRateId) }
             }
 
             is PersonalListNamespace.Event.UpdateUserRateLocally -> {

@@ -12,6 +12,8 @@
 
     <string name="userrate_edit_rate_episodes_title">Просмотрено:</string>
     <string name="userrate_edit_rate_episodes_header">Эпизоды</string>
+    <string name="userrate_edit_rate_rewatches_header">Пересмотры</string>
+    <string name="userrate_edit_rate_rewatches_title">Пересмотрено раз:</string>
     <string name="userrate_edit_rate_comment_header">Комментарий</string>
     <string name="userrate_edit_rate_comment_hint">Добавить комментарий</string>
     <string name="userrate_edit_rate_score_header">Оценка</string>
@@ -34,4 +36,9 @@
     <string name="userrate_anime_score_8">Отлично</string>
     <string name="userrate_anime_score_9">Великолепно</string>
     <string name="userrate_anime_score_10">Эпик вин!</string>
+    <string name="userrate_edit_rate_delete_title">Удалить из списка</string>
+    <string name="userrate_delete_dialog_title">Удалить из списка?</string>
+    <string name="userrate_delete_dialog_message">«%1$s» пропадёт из списка вместе с оценкой, прогрессом и комментарием.</string>
+    <string name="userrate_delete_dialog_confirm">Удалить</string>
+    <string name="userrate_delete_dialog_dismiss">Отмена</string>
 </resources>

@@ -65,6 +65,7 @@ internal class UserRatesRepositoryImpl @Inject constructor(
         episodes: Long,
         score: Float,
         comment: String,
+        rewatches: Long,
     ): Result<UserRateEntity> {
         val localUserRate = userRatesLocalDataSource.getUserRate(rateId)
             ?: return Result.failure(UserLocalNotFound())
@@ -75,7 +76,7 @@ internal class UserRatesRepositoryImpl @Inject constructor(
             status = status,
             episodes = episodes,
             volumes = localUserRate.volumes,
-            rewatches = localUserRate.rewatches,
+            rewatches = rewatches,
             chapters = localUserRate.chapters,
             comment = comment,
         )
@@ -101,6 +102,7 @@ internal class UserRatesRepositoryImpl @Inject constructor(
         episodes: Long,
         score: Float,
         comment: String,
+        rewatches: Long,
     ): Result<UserRateEntity> {
         val profile = userRepository.getProfileLocal()
             ?: return Result.failure(UserLocalNotFound())
@@ -113,7 +115,7 @@ internal class UserRatesRepositoryImpl @Inject constructor(
             status = status,
             episodes = episodes,
             volumes = 0,
-            rewatches = 0,
+            rewatches = rewatches,
             chapters = 0,
             comment = comment,
         )
@@ -122,6 +124,10 @@ internal class UserRatesRepositoryImpl @Inject constructor(
                 userRatesLocalDataSource.insertUserRate(entity)
             }
     }
+
+    override fun deleteUserRate(rateId: Long) = userRatesRemoteDataSource
+        .deleteUserRateByRateId(rateId)
+        .onSuccess { userRatesLocalDataSource.deleteUserRatesByRateId(rateId) }
 
     override fun updateLocalUserRate(userRateEntity: UserRateEntity) {
         userRatesLocalDataSource.updateUserRate(userRateEntity)

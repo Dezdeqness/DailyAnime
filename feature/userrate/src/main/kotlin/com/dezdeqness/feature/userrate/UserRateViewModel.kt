@@ -32,8 +32,8 @@ class UserRateViewModel @Inject constructor(
 
     private var localUserRate: UserRateEntity? = null
 
-    private val _events = MutableSharedFlow<EditRateUiModel>()
-    val events: SharedFlow<EditRateUiModel> = _events
+    private val _events = MutableSharedFlow<UserRateEvent>()
+    val events: SharedFlow<UserRateEvent> = _events
 
     fun onUserRateUpdated(rateId: Long, title: String) {
         this.rateId = rateId
@@ -73,6 +73,38 @@ class UserRateViewModel @Inject constructor(
         checkIsContentChanged()
     }
 
+    fun onRewatchesMinusClicked() {
+        if (_userRateStateFlow.value.rewatches == 0L) {
+            return
+        }
+
+        _userRateStateFlow.update { it.copy(rewatches = it.rewatches - 1) }
+
+        checkIsContentChanged()
+    }
+
+    fun onRewatchesPlusClicked() {
+        _userRateStateFlow.update { it.copy(rewatches = it.rewatches + 1) }
+
+        checkIsContentChanged()
+    }
+
+    fun onDeleteClicked() {
+        _userRateStateFlow.update { it.copy(isDeleteDialogShowed = true) }
+    }
+
+    fun onDeleteDismissed() {
+        _userRateStateFlow.update { it.copy(isDeleteDialogShowed = false) }
+    }
+
+    fun onDeleteConfirmed() {
+        _userRateStateFlow.update { it.copy(isDeleteDialogShowed = false) }
+
+        viewModelScope.launch {
+            _events.emit(UserRateEvent.Delete(rateId = _userRateStateFlow.value.rateId))
+        }
+    }
+
     fun onResetButtonClicked() {
         localUserRate?.let { userRate ->
             emitEditRateState(
@@ -99,9 +131,10 @@ class UserRateViewModel @Inject constructor(
                 episodes = model.episode,
                 score = model.score.toFloat(),
                 comment = model.comment,
+                rewatches = model.rewatches,
             )
             viewModelScope.launch {
-                _events.emit(uiModel)
+                _events.emit(UserRateEvent.Save(uiModel))
             }
         }
     }
@@ -150,7 +183,7 @@ class UserRateViewModel @Inject constructor(
     }
 
     private fun emitDefaultState() {
-        _userRateStateFlow.value = _userRateStateFlow.value.copy(title = title, isEditMode = false)
+        _userRateStateFlow.value = UserRateState(title = title)
     }
 
     private fun emitEditRateState(userRate: UserRateEntity, isUserRateChanged: Boolean = false) {
@@ -164,6 +197,7 @@ class UserRateViewModel @Inject constructor(
             selectedStatus = userRate.status,
             score = score,
             episode = episode,
+            rewatches = userRate.rewatches,
             isContentChanged = isUserRateChanged,
             comment = userRate.text,
         )
@@ -173,6 +207,7 @@ class UserRateViewModel @Inject constructor(
         val uiEditRate = _userRateStateFlow.value
         return uiEditRate.selectedStatus != localUserRate?.status ||
             uiEditRate.episode != localUserRate?.episodes ||
+            uiEditRate.rewatches != localUserRate?.rewatches ||
             uiEditRate.score != localUserRate?.score ||
             uiEditRate.comment != localUserRate?.text
     }

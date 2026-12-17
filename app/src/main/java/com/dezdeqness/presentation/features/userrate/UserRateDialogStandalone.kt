@@ -14,6 +14,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.dezdeqness.feature.userrate.EditRateUiModel
 import com.dezdeqness.feature.userrate.UserRateActions
 import com.dezdeqness.feature.userrate.UserRateContent
+import com.dezdeqness.feature.userrate.UserRateEvent
 import com.dezdeqness.feature.userrate.UserRateViewModel
 import com.dezdeqness.foundation.ui.theme.AppTheme
 import com.dezdeqness.foundation.utils.collectEvents
@@ -26,6 +27,7 @@ fun UserRateDialogStandalone(
     userRateId: Long,
     title: String,
     onSaveClicked: (EditRateUiModel) -> Unit,
+    onDeleteClicked: (Long) -> Unit,
     onClosed: () -> Unit,
 ) {
     val sheetState = rememberModalBottomSheetState(
@@ -97,6 +99,26 @@ fun UserRateDialogStandalone(
                     viewModel.onEpisodesMinusClicked()
                 }
 
+                override fun onIncrementRewatches() {
+                    viewModel.onRewatchesPlusClicked()
+                }
+
+                override fun onDecrementRewatches() {
+                    viewModel.onRewatchesMinusClicked()
+                }
+
+                override fun onDeleteClicked() {
+                    viewModel.onDeleteClicked()
+                }
+
+                override fun onDeleteConfirmed() {
+                    viewModel.onDeleteConfirmed()
+                }
+
+                override fun onDeleteDismissed() {
+                    viewModel.onDeleteDismissed()
+                }
+
                 override fun onCommentChanged(comment: String) {
                     viewModel.onCommentChanged(comment)
                 }
@@ -104,8 +126,11 @@ fun UserRateDialogStandalone(
         )
     }
 
-    viewModel.events.collectEvents { userRateUiModel ->
-        onSaveClicked(userRateUiModel)
+    viewModel.events.collectEvents { event ->
+        when (event) {
+            is UserRateEvent.Save -> onSaveClicked(event.userRate)
+            is UserRateEvent.Delete -> onDeleteClicked(event.rateId)
+        }
         onClosed()
     }
 }

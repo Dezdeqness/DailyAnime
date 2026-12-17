@@ -16,6 +16,7 @@ class CreateOrUpdateUserRateUseCaseImpl @Inject constructor(
         episodes: Long,
         score: Float,
         comment: String,
+        rewatches: Long,
     ): Result<UserRateEntity> {
         val localUserRate = userRatesRepository.getLocalUserRate(rateId = rateId)
         return if (localUserRate == null) {
@@ -25,6 +26,7 @@ class CreateOrUpdateUserRateUseCaseImpl @Inject constructor(
                 episodes = episodes,
                 score = score,
                 comment = comment,
+                rewatches = rewatches,
             )
         } else {
             userRatesRepository.updateUserRate(
@@ -33,6 +35,7 @@ class CreateOrUpdateUserRateUseCaseImpl @Inject constructor(
                 episodes = episodes,
                 score = score,
                 comment = comment,
+                rewatches = rewatches,
             )
         }
     }

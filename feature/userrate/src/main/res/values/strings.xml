@@ -12,6 +12,8 @@
 
     <string name="userrate_edit_rate_episodes_title">Watched:</string>
     <string name="userrate_edit_rate_episodes_header">Episodes</string>
+    <string name="userrate_edit_rate_rewatches_header">Re-watches</string>
+    <string name="userrate_edit_rate_rewatches_title">Times re-watched:</string>
     <string name="userrate_edit_rate_comment_header">Comment</string>
     <string name="userrate_edit_rate_comment_hint">Add comment</string>
     <string name="userrate_edit_rate_score_header">Score</string>
@@ -34,4 +36,9 @@
     <string name="userrate_anime_score_8">Great</string>
     <string name="userrate_anime_score_9">Fabulous</string>
     <string name="userrate_anime_score_10">Epic win!</string>
+    <string name="userrate_edit_rate_delete_title">Remove from list</string>
+    <string name="userrate_delete_dialog_title">Remove from list?</string>
+    <string name="userrate_delete_dialog_message">“%1$s” will leave your list along with its score, progress and comment.</string>
+    <string name="userrate_delete_dialog_confirm">Remove</string>
+    <string name="userrate_delete_dialog_dismiss">Cancel</string>
 </resources>
