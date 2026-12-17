@@ -82,7 +82,7 @@ private fun RelatedCard(
             contentAlignment = Alignment.Center,
         ) {
             Text(
-                item.type,
+                item.title,
                 color = AppTheme.colors.textPrimary,
                 style = AppTheme.typography.bodyMedium,
                 textAlign = TextAlign.Center,
@@ -97,6 +97,15 @@ private fun RelatedCard(
                 minLines = 2,
             )
         }
+        Text(
+            item.type,
+            color = AppTheme.colors.textPrimary.copy(alpha = 0.7f),
+            style = AppTheme.typography.bodySmall,
+            textAlign = TextAlign.Center,
+            overflow = TextOverflow.Ellipsis,
+            maxLines = 1,
+            modifier = Modifier.fillMaxWidth(),
+        )
         Text(
             item.briefInfo.uppercase(),
             color = AppTheme.colors.textPrimary.copy(alpha = 0.7f),

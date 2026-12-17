@@ -23,6 +23,9 @@ class AnimeDetailsEventTranslator @Inject constructor() :
         is AnimeDetailsUiEvent.SaveUserRate ->
             AnimeDetailsNamespace.Event.SaveUserRate(uiEvent.userRate)
 
+        is AnimeDetailsUiEvent.DeleteUserRate ->
+            AnimeDetailsNamespace.Event.DeleteUserRate(uiEvent.rateId)
+
         AnimeDetailsUiEvent.StatsClicked -> AnimeDetailsNamespace.Event.StatsClicked
         is AnimeDetailsUiEvent.GenreClicked ->
             AnimeDetailsNamespace.Event.GenreClicked(id = uiEvent.id, name = uiEvent.name)

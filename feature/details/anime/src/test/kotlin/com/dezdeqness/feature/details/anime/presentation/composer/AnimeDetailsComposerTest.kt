@@ -14,6 +14,7 @@ import com.dezdeqness.contract.anime.model.ImageEntity
 import com.dezdeqness.contract.anime.model.RelatedItemEntity
 import com.dezdeqness.contract.anime.model.RelationKind
 import com.dezdeqness.contract.anime.model.RoleEntity
+import com.dezdeqness.contract.anime.model.StudioEntity
 import com.dezdeqness.contract.anime.model.TypeEntity
 import com.dezdeqness.contract.anime.model.VideoEntity
 import com.dezdeqness.contract.anime.model.VideoKind
@@ -54,6 +55,38 @@ class AnimeDetailsComposerTest {
         val sections = composer(features = emptySet()).compose(details(russian = ""))
 
         assertEquals(TitleSection(text = "Berserk"), sections.filterIsInstance<TitleSection>().single())
+    }
+
+    @Test
+    fun `WHEN original names are present SHOULD show them under the title`() {
+        val sections = composer(features = emptySet()).compose(details(japanese = "ベルセルク"))
+
+        assertEquals(
+            TitleSection(text = "Берсерк", originalTitle = "Berserk / ベルセルク"),
+            sections.filterIsInstance<TitleSection>().single(),
+        )
+    }
+
+    @Test
+    fun `WHEN studios are present SHOULD add studio entry`() {
+        every { resourceProvider.getString(R.string.anime_details_brief_studio) } returns STUDIO
+        val studios = listOf("GEMBA", "Millepensee").mapIndexed { index, name ->
+            StudioEntity(id = index, name = name, filteredName = name, real = true)
+        }
+
+        val sections = composer(features = emptySet()).compose(details(studios = studios))
+
+        val entries = sections.filterIsInstance<BriefInfoSection>().single().items
+        assertTrue(entries.contains(BriefInfoEntry(title = STUDIO, info = "GEMBA, Millepensee")))
+    }
+
+    @Test
+    fun `WHEN studios are absent SHOULD skip studio entry`() {
+        every { resourceProvider.getString(R.string.anime_details_brief_studio) } returns STUDIO
+
+        val sections = composer(features = emptySet()).compose(details())
+
+        assertTrue(sections.filterIsInstance<BriefInfoSection>().single().items.none { it.title == STUDIO })
     }
 
     @Test
@@ -126,7 +159,9 @@ class AnimeDetailsComposerTest {
 
         val sections = composer(features = emptySet()).compose(details(relates = listOf(related)))
 
-        assertEquals("Sequel", sections.filterIsInstance<AnimeDetailsSection.Related>().single().items.single().type)
+        val item = sections.filterIsInstance<AnimeDetailsSection.Related>().single().items.single()
+        assertEquals("Sequel", item.type)
+        assertEquals("Berserk: Sequel", item.title)
     }
 
     @Test
@@ -200,13 +235,15 @@ class AnimeDetailsComposerTest {
         rating: AgeRating = AgeRating.UNKNOWN,
         relates: List<RelatedItemEntity> = emptyList(),
         videos: List<VideoEntity> = emptyList(),
+        studios: List<StudioEntity> = emptyList(),
+        japanese: String = "",
     ) = AnimeDetailsFullEntity(
         animeDetailsEntity = AnimeDetailsEntity(
             id = 33L,
             name = "Berserk",
             russian = russian,
             english = "",
-            japanese = "",
+            japanese = japanese,
             score = 8.5f,
             kind = AnimeKind.TV,
             url = "",
@@ -220,7 +257,7 @@ class AnimeDetailsComposerTest {
             image = ImageEntity(),
             description = null,
             descriptionHTML = "",
-            studioList = emptyList(),
+            studioList = studios,
             genreList = listOf(
                 GenreEntity(
                     numericId = "8",
@@ -248,6 +285,7 @@ class AnimeDetailsComposerTest {
 
     private companion object {
         const val AGE_RATING = "Age rating"
+        const val STUDIO = "Studio"
     }
 
     private object Stats : SourceAnimeStats

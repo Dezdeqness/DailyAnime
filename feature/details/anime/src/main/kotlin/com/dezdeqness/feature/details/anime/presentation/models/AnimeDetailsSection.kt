@@ -66,6 +66,7 @@ data class GenreChip(val id: String, val name: String)
 
 data class RelatedItem(
     val id: Long,
+    val title: String,
     val imageUrl: String,
     val type: String,
     val briefInfo: String,
