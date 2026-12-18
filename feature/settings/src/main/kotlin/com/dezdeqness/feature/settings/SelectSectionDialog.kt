@@ -93,62 +93,15 @@ data class SelectSectionItem(
     @StringRes val titleId: Int,
 ) {
     companion object {
-        fun getSections(isCalendarEnabled: Boolean = true) = if (isCalendarEnabled) {
-            listOf(
-                SelectSectionItem(
-                    section = InitialSection.HOME,
-                    titleId = com.dezdeqness.shared.presentation.R.string.bottom_navigation_home,
-                ),
-                SelectSectionItem(
-                    section = InitialSection.FAVORITES,
-                    titleId = com.dezdeqness.shared.presentation.R.string.bottom_navigation_personal_lists,
-                ),
-                SelectSectionItem(
-                    section = InitialSection.CALENDAR,
-                    titleId = com.dezdeqness.shared.presentation.R.string.bottom_navigation_calendar,
-                ),
-                SelectSectionItem(
-                    section = InitialSection.PROFILE,
-                    titleId = com.dezdeqness.shared.presentation.R.string.bottom_navigation_profile,
-                ),
-                SelectSectionItem(
-                    section = InitialSection.SEARCH,
-                    titleId = com.dezdeqness.shared.presentation.R.string.bottom_navigation_search,
-                ),
-                SelectSectionItem(
-                    section = InitialSection.NEWS,
-                    titleId = com.dezdeqness.shared.presentation.R.string.bottom_navigation_news,
-                ),
-            )
-        } else {
-            listOf(
-                SelectSectionItem(
-                    section = InitialSection.HOME,
-                    titleId = com.dezdeqness.shared.presentation.R.string.bottom_navigation_home,
-                ),
-                SelectSectionItem(
-                    section = InitialSection.FAVORITES,
-                    titleId = com.dezdeqness.shared.presentation.R.string.bottom_navigation_personal_lists,
-                ),
-                SelectSectionItem(
-                    section = InitialSection.PROFILE,
-                    titleId = com.dezdeqness.shared.presentation.R.string.bottom_navigation_profile,
-                ),
-                SelectSectionItem(
-                    section = InitialSection.SEARCH,
-                    titleId = com.dezdeqness.shared.presentation.R.string.bottom_navigation_search,
-                ),
-                SelectSectionItem(
-                    section = InitialSection.NEWS,
-                    titleId = com.dezdeqness.shared.presentation.R.string.bottom_navigation_news,
-                ),
-            )
-        }
+        fun of(section: InitialSection) = SelectSectionItem(section = section, titleId = titleId(section))
 
-        fun getById(sectionId: Int): SelectSectionItem {
-            val items = getSections()
-
-            return items.find { it.section.id == sectionId } ?: items.first()
+        private fun titleId(section: InitialSection) = when (section) {
+            InitialSection.HOME -> com.dezdeqness.shared.presentation.R.string.bottom_navigation_home
+            InitialSection.FAVORITES -> com.dezdeqness.shared.presentation.R.string.bottom_navigation_personal_lists
+            InitialSection.CALENDAR -> com.dezdeqness.shared.presentation.R.string.bottom_navigation_calendar
+            InitialSection.PROFILE -> com.dezdeqness.shared.presentation.R.string.bottom_navigation_profile
+            InitialSection.SEARCH -> com.dezdeqness.shared.presentation.R.string.bottom_navigation_search
+            InitialSection.NEWS -> com.dezdeqness.shared.presentation.R.string.bottom_navigation_news
         }
     }
 }

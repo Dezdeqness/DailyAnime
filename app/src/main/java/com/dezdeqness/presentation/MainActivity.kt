@@ -54,6 +54,9 @@ import com.dezdeqness.contract.settings.models.InitialSection
 import com.dezdeqness.contract.settings.models.InitialSectionPreference
 import com.dezdeqness.contract.settings.models.NightThemePreference
 import com.dezdeqness.contract.settings.models.ThemeMode
+import com.dezdeqness.contract.source.SourceAuth
+import com.dezdeqness.contract.source.SourceConfig
+import com.dezdeqness.contract.source.hasFeature
 import com.dezdeqness.data.analytics.AnalyticsManager
 import com.dezdeqness.data.core.config.ConfigManager
 import com.dezdeqness.feature.searchfilter.presentation.SearchGenre
@@ -78,6 +81,7 @@ import com.dezdeqness.presentation.features.history.HistoryStandalonePage
 import com.dezdeqness.presentation.features.home.HomePageStandalone
 import com.dezdeqness.presentation.features.personallist.PersonalHostStandalonePage
 import com.dezdeqness.presentation.features.persondetails.PersonDetailsStandalonePage
+import com.dezdeqness.presentation.features.profile.AccountlessProfileStandalonePage
 import com.dezdeqness.presentation.features.profile.ProfilePageStandalone
 import com.dezdeqness.presentation.features.screenshotsviewer.ScreenshotsViewerStandalone
 import com.dezdeqness.presentation.features.settings.SettingsPageStandalone
@@ -91,6 +95,8 @@ import com.dezdeqness.presentation.routing.slideInFromTop
 import com.dezdeqness.presentation.routing.slideOutToBottom
 import com.dezdeqness.presentation.routing.slideOutToStart
 import com.dezdeqness.presentation.routing.slideOutToTop
+import com.dezdeqness.shared.presentation.navigation.availableSections
+import com.dezdeqness.shared.presentation.navigation.resolveInitialSection
 import com.dezdeqness.sourceComponent
 import com.dezdeqness.ui.CustomSnackbarVisuals
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -111,6 +117,9 @@ class MainActivity : AppCompatActivity() {
 
     @Inject
     lateinit var configManager: ConfigManager
+
+    @Inject
+    lateinit var sourceConfig: SourceConfig
 
     private val mainViewModel by viewModels<MainViewModel>(
         factoryProducer = {
@@ -172,6 +181,9 @@ class MainActivity : AppCompatActivity() {
 
             AppContentTheme(themeMode = themeMode) {
                 val section by initialSectionFlow.collectAsStateWithLifecycle()
+                val tabSections = remember {
+                    availableSections(sourceConfig, configManager.isCalendarEnabled)
+                }
 
                 Box(modifier = Modifier.fillMaxSize()) {
                     NavHost(
@@ -193,27 +205,21 @@ class MainActivity : AppCompatActivity() {
                                             navController.currentBackStackEntryAsState().value
                                         val currentDestination = navBackStackEntry?.destination
 
-                                        AppBottomTabModel.entries.forEach { item ->
+                                        tabSections.forEach { tabSection ->
+                                            val route = sectionToRoute(tabSection)
                                             val isSelected =
                                                 currentDestination?.hierarchy?.any {
-                                                    it.hasRoute(
-                                                        item.route::class,
-                                                    )
+                                                    it.hasRoute(route::class)
                                                 } == true
 
-                                            if (item == AppBottomTabModel.CALENDAR &&
-                                                configManager.isCalendarEnabled.not()
-                                            ) {
-                                                return@forEach
-                                            }
                                             NavigationBarItem(
                                                 selected = isSelected,
                                                 colors = NavigationBarItemDefaults.colors(
                                                     indicatorColor = AppTheme.colors.border,
                                                 ),
                                                 onClick = {
-                                                    if (currentDestination != item.route) {
-                                                        navController.navigate(item.route) {
+                                                    if (currentDestination != route) {
+                                                        navController.navigate(route) {
                                                             popUpTo(navController.graph.findStartDestination().id) {
                                                                 saveState = true
                                                             }
@@ -224,7 +230,7 @@ class MainActivity : AppCompatActivity() {
                                                 },
                                                 icon = {
                                                     Icon(
-                                                        painterResource(item.resIcon),
+                                                        painterResource(sectionIcon(tabSection)),
                                                         contentDescription = null,
                                                         modifier = Modifier.size(24.dp),
                                                     )
@@ -239,7 +245,7 @@ class MainActivity : AppCompatActivity() {
 
                                 NavHost(
                                     navController = navController,
-                                    startDestination = sectionToRoute(localSection),
+                                    startDestination = sectionToRoute(resolveInitialSection(localSection, tabSections)),
                                     modifier = Modifier
                                         .padding(padding)
                                         .fillMaxSize(),
@@ -312,10 +318,17 @@ class MainActivity : AppCompatActivity() {
                                             slideOutToTop()
                                         },
                                     ) {
-                                        ProfilePageStandalone(
-                                            modifier = Modifier.fillMaxSize(),
-                                            navController = rootController,
-                                        )
+                                        if (sourceConfig.hasFeature<SourceAuth>()) {
+                                            ProfilePageStandalone(
+                                                modifier = Modifier.fillMaxSize(),
+                                                navController = rootController,
+                                            )
+                                        } else {
+                                            AccountlessProfileStandalonePage(
+                                                modifier = Modifier.fillMaxSize(),
+                                                navController = rootController,
+                                            )
+                                        }
                                     }
                                 }
                             }
@@ -659,6 +672,16 @@ class MainActivity : AppCompatActivity() {
         InitialSection.NEWS -> BottomBarNav.News
     }
 
+    @DrawableRes
+    private fun sectionIcon(section: InitialSection) = when (section) {
+        InitialSection.FAVORITES -> R.drawable.ic_personal_list_filled
+        InitialSection.HOME -> R.drawable.ic_personal_home_filled
+        InitialSection.NEWS -> R.drawable.ic_news_filled
+        InitialSection.CALENDAR -> R.drawable.ic_calendar_filled
+        InitialSection.SEARCH -> R.drawable.ic_search_v2
+        InitialSection.PROFILE -> R.drawable.ic_user_filled
+    }
+
     private fun showLanguageDisclaimer() {
         val dialog = MaterialAlertDialogBuilder(this)
             .setTitle(resources.getString(R.string.language_disclaimer_title))
@@ -667,36 +690,6 @@ class MainActivity : AppCompatActivity() {
             }
             .show()
         dialog.setCanceledOnTouchOutside(false)
-    }
-
-    enum class AppBottomTabModel(
-        val route: BottomBarNav,
-        @DrawableRes val resIcon: Int,
-    ) {
-        PERSONAL_LIST(
-            route = BottomBarNav.PersonalList,
-            resIcon = R.drawable.ic_personal_list_filled,
-        ),
-        HOME(
-            route = BottomBarNav.Home,
-            resIcon = R.drawable.ic_personal_home_filled,
-        ),
-        NEWS(
-            route = BottomBarNav.News,
-            resIcon = R.drawable.ic_news_filled,
-        ),
-        CALENDAR(
-            route = BottomBarNav.Calendar,
-            resIcon = R.drawable.ic_calendar_filled,
-        ),
-        SEARCH(
-            route = BottomBarNav.Search,
-            resIcon = R.drawable.ic_search_v2,
-        ),
-        PROFILE(
-            route = BottomBarNav.Profile,
-            resIcon = R.drawable.ic_user_filled,
-        ),
     }
 
     companion object {

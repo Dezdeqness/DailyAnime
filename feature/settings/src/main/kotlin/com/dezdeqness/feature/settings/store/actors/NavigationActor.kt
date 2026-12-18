@@ -5,6 +5,7 @@ import com.dezdeqness.contract.settings.models.InitialSection
 import com.dezdeqness.contract.settings.models.InitialSectionPreference
 import com.dezdeqness.contract.settings.models.StatusesOrderPreference
 import com.dezdeqness.contract.settings.repository.SettingsRepository
+import com.dezdeqness.contract.source.SourceConfig
 import com.dezdeqness.data.core.config.ConfigManager
 import com.dezdeqness.feature.settings.R
 import com.dezdeqness.feature.settings.SelectSectionItem
@@ -14,6 +15,8 @@ import com.dezdeqness.feature.settings.store.models.SectionType
 import com.dezdeqness.shared.domain.provider.StatusesProvider
 import com.dezdeqness.shared.presentation.mapper.PersonalRibbonMapper
 import com.dezdeqness.shared.presentation.model.RibbonStatusUiModel
+import com.dezdeqness.shared.presentation.navigation.availableSections
+import com.dezdeqness.shared.presentation.navigation.resolveInitialSection
 import javax.inject.Inject
 
 private const val ORDER_SECTION_ID = "order_section"
@@ -43,12 +46,16 @@ class NavigationActor @Inject constructor(
     private val statusesProvider: StatusesProvider,
     private val ribbonMapper: PersonalRibbonMapper,
     private val configManager: ConfigManager,
+    private val sourceConfig: SourceConfig,
 ) : SectionActor {
 
     override val sectionType: SectionType = SectionType.Navigation
 
     override suspend fun buildSettings(): List<SettingUiPref> {
-        val section = settingsRepository.getPreference(InitialSectionPreference)
+        val section = resolveInitialSection(
+            saved = settingsRepository.getPreference(InitialSectionPreference),
+            available = availableSections(sourceConfig, configManager.isCalendarEnabled),
+        )
         val statuses = statusesProvider.getStatuses().associateBy { it.groupedId }
         val orderedStatuses = (
             settingsRepository
@@ -58,7 +65,7 @@ class NavigationActor @Inject constructor(
                 }
             ).mapNotNull { statuses[it] }
         val isAuthorized = authRepository.isAuthorized()
-        val sectionItem = SelectSectionItem.getById(section.id)
+        val sectionItem = SelectSectionItem.of(section)
 
         val items = mutableListOf(
             SettingUiPref.HeaderSetting(
@@ -92,16 +99,17 @@ class NavigationActor @Inject constructor(
     override suspend fun handleClick(settingId: String, currentSetting: SettingUiPref): ActorResult {
         when (settingId) {
             INITIAL_SECTION_ID -> {
-                val selected = settingsRepository.getPreference(InitialSectionPreference)
-                val items = SelectSectionItem.getSections(
-                    isCalendarEnabled = configManager.isCalendarEnabled,
+                val available = availableSections(sourceConfig, configManager.isCalendarEnabled)
+                val selected = resolveInitialSection(
+                    saved = settingsRepository.getPreference(InitialSectionPreference),
+                    available = available,
                 )
 
                 return ActorResult(
                     dialog = SettingsNamespace.DialogState.ShowModal(
                         payload = InitialSectionSelectPayload(
                             selectedId = selected.id,
-                            items = items,
+                            items = available.map(SelectSectionItem::of),
                         ),
                         settingId = settingId,
                     ),

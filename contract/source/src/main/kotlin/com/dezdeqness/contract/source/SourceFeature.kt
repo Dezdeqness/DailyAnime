@@ -29,3 +29,7 @@ interface SourceFavourites : SourceFeature
 interface SourceAchievements : SourceFeature
 
 interface SourceNews : SourceFeature
+
+interface SourceHome : SourceFeature
+
+interface SourceAuth : SourceFeature

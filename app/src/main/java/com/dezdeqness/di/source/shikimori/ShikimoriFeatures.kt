@@ -3,11 +3,13 @@ package com.dezdeqness.di.source.shikimori
 import com.dezdeqness.contract.source.SourceAchievements
 import com.dezdeqness.contract.source.SourceAnimeDetails
 import com.dezdeqness.contract.source.SourceAnimeStats
+import com.dezdeqness.contract.source.SourceAuth
 import com.dezdeqness.contract.source.SourceCalendar
 import com.dezdeqness.contract.source.SourceCharacterDetails
 import com.dezdeqness.contract.source.SourceChronology
 import com.dezdeqness.contract.source.SourceFavourites
 import com.dezdeqness.contract.source.SourceHistory
+import com.dezdeqness.contract.source.SourceHome
 import com.dezdeqness.contract.source.SourceNews
 import com.dezdeqness.contract.source.SourcePersonDetails
 import com.dezdeqness.contract.source.SourcePersonalList
@@ -42,3 +44,7 @@ object ShikimoriFavourites : SourceFavourites
 object ShikimoriAchievements : SourceAchievements
 
 object ShikimoriNews : SourceNews
+
+object ShikimoriHome : SourceHome
+
+object ShikimoriAuth : SourceAuth

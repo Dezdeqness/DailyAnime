@@ -70,6 +70,7 @@ dependencies {
     implementation(project(":data:core"))
 
     implementation(project(":contract:settings"))
+    implementation(project(":contract:source"))
     implementation(project(":contract:auth"))
     implementation(project(":contract:anime"))
     implementation(project(":contract:user"))
