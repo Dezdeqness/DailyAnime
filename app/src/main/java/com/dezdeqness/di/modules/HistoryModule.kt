@@ -1,10 +1,6 @@
 ﻿package com.dezdeqness.di.modules
 
 import androidx.lifecycle.ViewModel
-import com.dezdeqness.contract.history.usecases.GetHistoryUseCase
-import com.dezdeqness.contract.history.usecases.GetLatestHistoryItemUseCase
-import com.dezdeqness.domain.history.usecases.GetHistoryUseCaseImpl
-import com.dezdeqness.domain.history.usecases.GetLatestHistoryItemUseCaseImpl
 import com.dezdeqness.feature.history.di.HistoryModule as FeatureHistoryModule
 import com.dezdeqness.feature.history.presentation.HistoryViewModel
 import com.dezdeqness.feature.history.presentation.store.HistoryActor
@@ -20,7 +16,7 @@ import dagger.Provides
 import dagger.multibindings.IntoMap
 import money.vivid.elmslie.core.store.ElmStore
 
-@Module(includes = [FeatureHistoryModule::class])
+@Module(includes = [FeatureHistoryModule::class, HistoryUseCaseModule::class])
 abstract class HistoryModule {
 
     companion object {
@@ -32,14 +28,6 @@ abstract class HistoryModule {
             actor = actor,
         )
     }
-
-    @Binds
-    abstract fun bindGetHistoryUseCase(getHistoryUseCase: GetHistoryUseCaseImpl): GetHistoryUseCase
-
-    @Binds
-    abstract fun bindGetLatestHistoryItemUseCase(
-        getLatestHistoryItemUseCase: GetLatestHistoryItemUseCaseImpl,
-    ): GetLatestHistoryItemUseCase
 
     @Binds
     @IntoMap

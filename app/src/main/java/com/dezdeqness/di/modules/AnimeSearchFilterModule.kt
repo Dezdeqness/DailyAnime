@@ -3,7 +3,6 @@ package com.dezdeqness.di.modules
 import androidx.lifecycle.ViewModel
 import com.dezdeqness.contract.filter.model.SearchSectionUiModel
 import com.dezdeqness.feature.search.presentation.store.InitialFilters
-import com.dezdeqness.feature.searchfilter.di.SearchFilterModule
 import com.dezdeqness.feature.searchfilter.presentation.AnimeSearchFilterComposer
 import com.dezdeqness.feature.searchfilter.presentation.AnimeSearchFilterViewModel
 import com.dezdeqness.feature.searchfilter.presentation.AnimeSeasonCellComposer
@@ -16,7 +15,7 @@ import dagger.Module
 import dagger.Provides
 import dagger.multibindings.IntoMap
 
-@Module(includes = [SearchFilterModule::class])
+@Module
 abstract class AnimeSearchFilterModule {
 
     companion object {

@@ -6,6 +6,7 @@ import com.dezdeqness.di.source.AnimeDetailsSourceComponent
 import com.dezdeqness.di.source.AnimeStatsSourceComponent
 import com.dezdeqness.di.source.SearchSourceComponent
 import com.dezdeqness.di.source.unsupported.UnsupportedAccountModule
+import com.dezdeqness.di.source.unsupported.UnsupportedContentModule
 import com.dezdeqness.foundation.di.SourceScope
 import dagger.Subcomponent
 
@@ -16,6 +17,7 @@ import dagger.Subcomponent
         AnilistRemoteModule::class,
         AnilistAnimeDataModule::class,
         UnsupportedAccountModule::class,
+        UnsupportedContentModule::class,
     ],
 )
 interface AnilistComponent :

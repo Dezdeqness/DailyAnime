@@ -1,6 +1,8 @@
 package com.dezdeqness.di.source.shikimori
 
 import com.dezdeqness.data.shikimori.anime.di.ShikimoriAnimeDataModule
+import com.dezdeqness.data.shikimori.home.di.ShikimoriHomeDataModule
+import com.dezdeqness.data.shikimori.searchfilter.di.ShikimoriSearchFilterDataModule
 import com.dezdeqness.di.modules.AccountModule
 import com.dezdeqness.di.modules.FavouriteModule
 import com.dezdeqness.di.source.FeatureSubcomponents
@@ -19,6 +21,8 @@ import dagger.Subcomponent
         SourceSharedModule::class,
         ShikimoriRemoteModule::class,
         ShikimoriAnimeDataModule::class,
+        ShikimoriSearchFilterDataModule::class,
+        ShikimoriHomeDataModule::class,
         AccountModule::class,
         FavouriteModule::class,
         AuthModule::class,
