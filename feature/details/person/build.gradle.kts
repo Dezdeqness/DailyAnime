@@ -58,10 +58,6 @@ dependencies {
     implementation(project(":contract:favourite"))
     implementation(project(":contract:person"))
 
-    implementation(project(":data:core"))
-    implementation(libs.square.retrofit)
-    implementation(libs.square.moshi)
-
     // Elm
     implementation(libs.elmslie.core)
 

@@ -64,8 +64,4 @@ dependencies {
     implementation(project(":data:core"))
 
     implementation(project(":contract:achievements"))
-
-    // Network
-    implementation(libs.square.retrofit)
-    implementation(libs.square.moshi)
 }
