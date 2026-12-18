@@ -62,7 +62,7 @@ class AnimeDetailsComposerTest {
         val sections = composer(features = emptySet()).compose(details(japanese = "ベルセルク"))
 
         assertEquals(
-            TitleSection(text = "Берсерк", originalTitle = "Berserk / ベルセルク"),
+            TitleSection(text = "Берсерк", originalTitle = "Berserk\nベルセルク"),
             sections.filterIsInstance<TitleSection>().single(),
         )
     }
