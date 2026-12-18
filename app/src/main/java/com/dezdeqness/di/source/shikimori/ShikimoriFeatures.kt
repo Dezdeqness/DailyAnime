@@ -8,6 +8,7 @@ import com.dezdeqness.contract.source.SourceCalendar
 import com.dezdeqness.contract.source.SourceCharacterDetails
 import com.dezdeqness.contract.source.SourceChronology
 import com.dezdeqness.contract.source.SourceFavourites
+import com.dezdeqness.contract.source.SourceGenreInterests
 import com.dezdeqness.contract.source.SourceHistory
 import com.dezdeqness.contract.source.SourceHome
 import com.dezdeqness.contract.source.SourceNews
@@ -48,3 +49,5 @@ object ShikimoriNews : SourceNews
 object ShikimoriHome : SourceHome
 
 object ShikimoriAuth : SourceAuth
+
+object ShikimoriGenreInterests : SourceGenreInterests

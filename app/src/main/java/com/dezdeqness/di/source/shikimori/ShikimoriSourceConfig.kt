@@ -24,5 +24,6 @@ object ShikimoriSourceConfig : SourceConfig {
         ShikimoriNews,
         ShikimoriHome,
         ShikimoriAuth,
+        ShikimoriGenreInterests,
     )
 }

@@ -33,3 +33,5 @@ interface SourceNews : SourceFeature
 interface SourceHome : SourceFeature
 
 interface SourceAuth : SourceFeature
+
+interface SourceGenreInterests : SourceFeature

@@ -8,7 +8,6 @@ import com.dezdeqness.feature.topicdetails.presentation.store.TopicDetailsNamesp
 import com.dezdeqness.feature.topicdetails.presentation.store.TopicDetailsNamespace.Event
 import com.dezdeqness.feature.topicdetails.presentation.store.TopicDetailsNamespace.State
 import com.dezdeqness.feature.topicdetails.presentation.store.topicDetailsReducer
-import com.dezdeqness.feature.topics.di.TopicModule
 import com.dezdeqness.foundation.di.AssistedViewModelFactory
 import com.dezdeqness.foundation.di.AssistedViewModelKey
 import dagger.Binds
@@ -17,7 +16,7 @@ import dagger.Provides
 import dagger.multibindings.IntoMap
 import money.vivid.elmslie.core.store.ElmStore
 
-@Module(includes = [AnimeModule::class, TopicModule::class, CharacterModule::class])
+@Module(includes = [AnimeModule::class])
 abstract class TopicDetailsModule {
 
     companion object {
