@@ -4,6 +4,8 @@ import com.dezdeqness.contract.auth.SessionManager
 import com.dezdeqness.contract.auth.repository.AuthRepository
 import com.dezdeqness.contract.favourite.repository.FavouriteRepository
 import com.dezdeqness.contract.favourite.usecases.ObserveFavouriteStatusUseCase
+import com.dezdeqness.contract.history.repository.HistoryRepository
+import com.dezdeqness.contract.user.repository.UserRepository
 import com.dezdeqness.contract.userrate.repository.UserRatesRepository
 import com.dezdeqness.domain.favourite.usecases.ObserveFavouriteStatusUseCaseImpl
 import dagger.Binds
@@ -14,6 +16,12 @@ abstract class UnsupportedAccountModule {
 
     @Binds
     abstract fun bindAuthRepository(impl: UnsupportedAuthRepository): AuthRepository
+
+    @Binds
+    abstract fun bindUserRepository(impl: UnsupportedUserRepository): UserRepository
+
+    @Binds
+    abstract fun bindHistoryRepository(impl: UnsupportedHistoryRepository): HistoryRepository
 
     @Binds
     abstract fun bindSessionManager(impl: UnsupportedSessionManager): SessionManager

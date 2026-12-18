@@ -93,7 +93,7 @@ class ShikimoriApp : Application(), CoroutineScope, ApplicationBridge {
 
     private fun createSourceComponent(sourceType: SourceType): SourceComponent = when (sourceType) {
         SourceType.SHIKIMORI -> appComponent.shikimoriComponent().create()
-        SourceType.ANILIST -> error("AniList source component is not wired yet")
+        SourceType.ANILIST -> appComponent.anilistComponent().create()
     }
 
     private fun createImageLoader(cacheSizeMb: Int) = ImageLoader.Builder(this)

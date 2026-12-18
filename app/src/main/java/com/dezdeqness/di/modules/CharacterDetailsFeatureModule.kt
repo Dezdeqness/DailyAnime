@@ -16,7 +16,7 @@ import dagger.Provides
 import dagger.multibindings.IntoMap
 import money.vivid.elmslie.core.store.ElmStore
 
-@Module(includes = [CharacterModule::class])
+@Module
 abstract class CharacterDetailsFeatureModule {
 
     companion object {
