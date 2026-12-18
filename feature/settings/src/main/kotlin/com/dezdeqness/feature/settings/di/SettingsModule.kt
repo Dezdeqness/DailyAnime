@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import com.dezdeqness.contract.auth.repository.AuthRepository
 import com.dezdeqness.contract.settings.repository.SettingsRepository
 import com.dezdeqness.contract.settings.repository.UserInterestsProvider
+import com.dezdeqness.contract.source.SourceConfig
 import com.dezdeqness.data.core.config.ConfigManager
 import com.dezdeqness.feature.settings.SettingsViewModel
 import com.dezdeqness.feature.settings.store.SettingsActor
@@ -47,6 +48,7 @@ abstract class SettingsModule {
             statusesProvider: StatusesProvider,
             ribbonMapper: PersonalRibbonMapper,
             configManager: ConfigManager,
+            sourceConfig: SourceConfig,
             context: Context,
         ): List<SectionActor> = listOf(
             ThemeActor(settingsRepository = settingsRepository),
@@ -66,6 +68,7 @@ abstract class SettingsModule {
                 statusesProvider = statusesProvider,
                 ribbonMapper = ribbonMapper,
                 configManager = configManager,
+                sourceConfig = sourceConfig,
             ),
             StorageActor(
                 settingsRepository = settingsRepository,

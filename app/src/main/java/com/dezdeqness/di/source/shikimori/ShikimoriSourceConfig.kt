@@ -22,5 +22,7 @@ object ShikimoriSourceConfig : SourceConfig {
         ShikimoriFavourites,
         ShikimoriAchievements,
         ShikimoriNews,
+        ShikimoriHome,
+        ShikimoriAuth,
     )
 }

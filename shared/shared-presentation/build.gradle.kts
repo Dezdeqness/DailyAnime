@@ -47,6 +47,7 @@ dependencies {
     // Contracts
     implementation(project(":contract:anime"))
     implementation(project(":contract:settings"))
+    implementation(project(":contract:source"))
     implementation(project(":contract:topic"))
 
     implementation(project(":data:core"))
