@@ -112,6 +112,7 @@ private fun RelatedCard(
             style = AppTheme.typography.bodySmall,
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth(),
+            minLines = 2,
         )
     }
 }
