@@ -3,6 +3,9 @@ package com.dezdeqness.presentation
 import com.dezdeqness.contract.settings.models.LanguageDisclaimerPreference
 import com.dezdeqness.contract.settings.models.OnboardingCompletedPreference
 import com.dezdeqness.contract.settings.repository.SettingsRepository
+import com.dezdeqness.contract.source.SourceConfig
+import com.dezdeqness.contract.source.SourceOnboarding
+import com.dezdeqness.contract.source.hasFeature
 import com.dezdeqness.core.BaseViewModel
 import com.dezdeqness.data.core.AppLogger
 import com.dezdeqness.foundation.coroutines.CoroutineDispatcherProvider
@@ -17,6 +20,7 @@ class MainViewModel @Inject constructor(
     private val localeProvider: LocaleProvider,
     private val localeUtils: LocaleUtils,
     private val settingsRepository: SettingsRepository,
+    private val sourceConfig: SourceConfig,
     messageConsumer: MessageConsumer,
     coroutineDispatcherProvider: CoroutineDispatcherProvider,
     appLogger: AppLogger,
@@ -31,7 +35,9 @@ class MainViewModel @Inject constructor(
 
     init {
         launchOnIo {
-            if (settingsRepository.getPreference(OnboardingCompletedPreference).not()) {
+            if (sourceConfig.hasFeature<SourceOnboarding>() &&
+                settingsRepository.getPreference(OnboardingCompletedPreference).not()
+            ) {
                 onEventReceive(NavigateToOnboarding)
             }
 

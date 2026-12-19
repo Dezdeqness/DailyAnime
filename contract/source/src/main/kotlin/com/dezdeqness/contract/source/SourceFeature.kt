@@ -35,3 +35,5 @@ interface SourceHome : SourceFeature
 interface SourceAuth : SourceFeature
 
 interface SourceGenreInterests : SourceFeature
+
+interface SourceOnboarding : SourceFeature

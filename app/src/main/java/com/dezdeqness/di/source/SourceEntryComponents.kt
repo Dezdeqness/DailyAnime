@@ -13,6 +13,7 @@ import com.dezdeqness.di.subcomponents.FavouriteSubcomponent
 import com.dezdeqness.di.subcomponents.ForumComponent
 import com.dezdeqness.di.subcomponents.HistoryComponent
 import com.dezdeqness.di.subcomponents.HomeComponent
+import com.dezdeqness.di.subcomponents.OnboardingSubcomponent
 import com.dezdeqness.di.subcomponents.PersonDetailsFeatureComponent
 import com.dezdeqness.di.subcomponents.PersonalListComponent
 import com.dezdeqness.di.subcomponents.PersonalListSearchComponent
@@ -101,6 +102,10 @@ interface AccountSourceComponent {
     fun statsComponent(): StatsComponent.Factory
 
     fun editRateComponent(): UserRateComponent.Builder
+}
+
+interface OnboardingSourceComponent {
+    fun onboardingComponent(): OnboardingSubcomponent.Factory
 }
 
 interface GenreInterestsSourceComponent {

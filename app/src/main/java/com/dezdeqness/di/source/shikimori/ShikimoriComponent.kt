@@ -24,6 +24,7 @@ import com.dezdeqness.di.source.GenreInterestsSourceComponent
 import com.dezdeqness.di.source.HistorySourceComponent
 import com.dezdeqness.di.source.HomeSourceComponent
 import com.dezdeqness.di.source.NewsSourceComponent
+import com.dezdeqness.di.source.OnboardingSourceComponent
 import com.dezdeqness.di.source.PersonDetailsSourceComponent
 import com.dezdeqness.di.source.PersonalListSourceComponent
 import com.dezdeqness.di.source.SearchFilterSourceComponent
@@ -76,7 +77,8 @@ interface ShikimoriComponent :
     AchievementsSourceComponent,
     NewsSourceComponent,
     AccountSourceComponent,
-    GenreInterestsSourceComponent {
+    GenreInterestsSourceComponent,
+    OnboardingSourceComponent {
 
     @Subcomponent.Factory
     interface Factory {
