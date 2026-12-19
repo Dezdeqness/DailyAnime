@@ -6,6 +6,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
+import com.dezdeqness.di.source.HomeSourceComponent
 import com.dezdeqness.feature.home.presentation.HomeActions
 import com.dezdeqness.feature.home.presentation.HomePage
 import com.dezdeqness.feature.home.presentation.HomeViewModel
@@ -13,7 +14,7 @@ import com.dezdeqness.presentation.AnimeDetails
 import com.dezdeqness.presentation.BottomBarNav
 import com.dezdeqness.presentation.History
 import com.dezdeqness.presentation.routing.navigateToTab
-import com.dezdeqness.sourceComponent
+import com.dezdeqness.requireSourceComponent
 
 @Composable
 fun HomePageStandalone(
@@ -23,7 +24,7 @@ fun HomePageStandalone(
 ) {
     val context = LocalContext.current
     val homeComponent = remember {
-        context.sourceComponent
+        context.requireSourceComponent<HomeSourceComponent>()
             .homeComponent()
             .create()
     }

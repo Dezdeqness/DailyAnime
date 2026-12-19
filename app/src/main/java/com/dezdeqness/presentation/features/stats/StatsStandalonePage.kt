@@ -6,9 +6,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
+import com.dezdeqness.di.source.AccountSourceComponent
 import com.dezdeqness.feature.stats.presentation.StatsPage
 import com.dezdeqness.feature.stats.presentation.profile.ProfileStatsViewModel
-import com.dezdeqness.sourceComponent
+import com.dezdeqness.requireSourceComponent
 
 @Composable
 fun StatsStandalonePage(
@@ -17,7 +18,7 @@ fun StatsStandalonePage(
 ) {
     val context = LocalContext.current
     val statsComponent = remember {
-        context.sourceComponent
+        context.requireSourceComponent<AccountSourceComponent>()
             .statsComponent()
             .create()
     }

@@ -14,6 +14,7 @@ import com.dezdeqness.di.subcomponents.PersonDetailsFeatureComponent
 import com.dezdeqness.di.subcomponents.PersonalListComponent
 import com.dezdeqness.di.subcomponents.ProfileComponent
 import com.dezdeqness.di.subcomponents.ScreenshotsViewerComponent
+import com.dezdeqness.di.subcomponents.SearchFilterComponent
 import com.dezdeqness.di.subcomponents.TopicDetailsComponent
 import com.dezdeqness.di.subcomponents.TopicsComponent
 import com.dezdeqness.di.subcomponents.UserRateComponent
@@ -22,6 +23,7 @@ import dagger.Module
 @Module(
     subcomponents = [
         AnimeComponent::class,
+        SearchFilterComponent::class,
         AnimeDetailsFeatureComponent::class,
         CharacterDetailsFeatureComponent::class,
         PersonDetailsFeatureComponent::class,

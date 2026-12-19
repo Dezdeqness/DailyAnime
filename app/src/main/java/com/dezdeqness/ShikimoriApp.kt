@@ -133,6 +133,9 @@ val Context.sourceComponent: SourceComponent
 
 fun Context.rebuildSourceComponent() = (applicationContext as ShikimoriApp).rebuildSourceComponent()
 
+inline fun <reified T> Context.requireSourceComponent(): T =
+    sourceComponent as? T ?: error("${sourceComponent.sourceConfig.type} does not provide ${T::class.simpleName}")
+
 // Taken from
 // https://stackoverflow.com/questions/72902856/cannotdeliverbroadcastexception-only-on-pixel-devices-running-android-12
 // Suppress issue related CannotDeliverBroadcastException

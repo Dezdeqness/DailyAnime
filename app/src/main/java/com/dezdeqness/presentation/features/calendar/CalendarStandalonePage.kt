@@ -6,11 +6,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
+import com.dezdeqness.di.source.CalendarSourceComponent
 import com.dezdeqness.feature.calendar.presentation.CalendarActions
 import com.dezdeqness.feature.calendar.presentation.CalendarPage
 import com.dezdeqness.feature.calendar.presentation.CalendarViewModel
 import com.dezdeqness.presentation.AnimeDetails
-import com.dezdeqness.sourceComponent
+import com.dezdeqness.requireSourceComponent
 
 @Composable
 fun CalendarStandalonePage(
@@ -19,7 +20,7 @@ fun CalendarStandalonePage(
 ) {
     val context = LocalContext.current
     val calendarComponent = remember {
-        context.sourceComponent
+        context.requireSourceComponent<CalendarSourceComponent>()
             .calendarComponent()
             .create()
     }

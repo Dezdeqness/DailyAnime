@@ -6,12 +6,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
+import com.dezdeqness.di.source.ChronologySourceComponent
 import com.dezdeqness.di.subcomponents.ChronologyArgsModule
 import com.dezdeqness.feature.details.related.presentation.ChronologyListPage
 import com.dezdeqness.feature.details.related.presentation.RelatedListActions
 import com.dezdeqness.feature.details.related.presentation.RelatedListViewModel
 import com.dezdeqness.presentation.AnimeDetails
-import com.dezdeqness.sourceComponent
+import com.dezdeqness.requireSourceComponent
 
 @Composable
 fun AnimeChronologyStandalonePage(
@@ -21,7 +22,7 @@ fun AnimeChronologyStandalonePage(
 ) {
     val context = LocalContext.current
     val animeChronologyComponent = remember {
-        context.sourceComponent
+        context.requireSourceComponent<ChronologySourceComponent>()
             .animeChronologyComponent()
             .argsModule(ChronologyArgsModule(animeId))
             .build()

@@ -11,6 +11,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.dezdeqness.di.source.AccountSourceComponent
 import com.dezdeqness.feature.userrate.EditRateUiModel
 import com.dezdeqness.feature.userrate.UserRateActions
 import com.dezdeqness.feature.userrate.UserRateContent
@@ -18,7 +19,7 @@ import com.dezdeqness.feature.userrate.UserRateEvent
 import com.dezdeqness.feature.userrate.UserRateViewModel
 import com.dezdeqness.foundation.ui.theme.AppTheme
 import com.dezdeqness.foundation.utils.collectEvents
-import com.dezdeqness.sourceComponent
+import com.dezdeqness.requireSourceComponent
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -39,7 +40,7 @@ fun UserRateDialogStandalone(
 
     val context = LocalContext.current
     val editRateComponent = remember {
-        context.sourceComponent
+        context.requireSourceComponent<AccountSourceComponent>()
             .editRateComponent()
             .build()
     }

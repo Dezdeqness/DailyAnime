@@ -21,11 +21,12 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.dezdeqness.R
 import com.dezdeqness.data.analytics.AnalyticsManager
 import com.dezdeqness.data.analytics.model.AuthStatus
+import com.dezdeqness.di.source.AccountSourceComponent
 import com.dezdeqness.feature.auth.presentation.AuthorizationEffect
 import com.dezdeqness.feature.auth.presentation.AuthorizationScreen
 import com.dezdeqness.feature.auth.presentation.AuthorizationViewModel
 import com.dezdeqness.foundation.ui.theme.AppTheme
-import com.dezdeqness.sourceComponent
+import com.dezdeqness.requireSourceComponent
 import javax.inject.Inject
 import kotlinx.coroutines.launch
 
@@ -45,7 +46,7 @@ class AuthorizationActivity : AppCompatActivity() {
         enableEdgeToEdge()
 
         application
-            .sourceComponent
+            .requireSourceComponent<AccountSourceComponent>()
             .authorizationComponent()
             .create()
             .inject(this)

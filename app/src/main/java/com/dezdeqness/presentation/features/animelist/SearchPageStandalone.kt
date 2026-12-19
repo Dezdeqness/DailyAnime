@@ -8,6 +8,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import com.dezdeqness.contract.filter.model.SearchSectionUiModel
+import com.dezdeqness.di.source.SearchFilterSourceComponent
 import com.dezdeqness.di.source.SearchSourceComponent
 import com.dezdeqness.feature.search.presentation.AnimeSearchActions
 import com.dezdeqness.feature.search.presentation.AnimeSearchPage
@@ -20,7 +21,7 @@ import com.dezdeqness.feature.searchfilter.presentation.AnimeSearchFilterViewMod
 import com.dezdeqness.feature.searchfilter.presentation.SearchGenre
 import com.dezdeqness.foundation.utils.collectEvents
 import com.dezdeqness.presentation.AnimeDetails
-import com.dezdeqness.sourceComponent
+import com.dezdeqness.requireSourceComponent
 
 @Composable
 fun SearchPageStandalone(
@@ -28,7 +29,7 @@ fun SearchPageStandalone(
     navController: NavHostController,
     genre: SearchGenre? = null,
     onBackClicked: (() -> Unit)? = null,
-    sourceComponent: SearchSourceComponent = LocalContext.current.sourceComponent,
+    sourceComponent: SearchSourceComponent = LocalContext.current.requireSourceComponent(),
 ) {
     val animeComponent = remember(sourceComponent) {
         sourceComponent
@@ -39,8 +40,12 @@ fun SearchPageStandalone(
     val analyticsManager = animeComponent.analyticsManager()
 
     val viewModel = viewModel<AnimeViewModel>(factory = animeComponent.viewModelFactory())
-    val filterViewModel =
-        viewModel<AnimeSearchFilterViewModel>(factory = animeComponent.viewModelFactory())
+    val filterComponent = remember(sourceComponent) {
+        (sourceComponent as? SearchFilterSourceComponent)?.searchFilterComponent()?.create()
+    }
+    val filterViewModel = filterComponent?.let {
+        viewModel<AnimeSearchFilterViewModel>(factory = it.viewModelFactory())
+    }
     val historyViewModel = viewModel<SearchHistoryViewModel>(factory = animeComponent.viewModelFactory())
 
     Box(modifier = modifier) {
@@ -85,43 +90,45 @@ fun SearchPageStandalone(
             },
         )
 
-        AnimeSearchFilter(
-            stateFlow = filterViewModel.animeSearchFilterStateFlow,
-            actions = object : AnimeSearchFilterActions {
-                override fun onDismissed() {
-                    filterViewModel.onDismissed()
-                }
+        if (filterViewModel != null) {
+            AnimeSearchFilter(
+                stateFlow = filterViewModel.animeSearchFilterStateFlow,
+                actions = object : AnimeSearchFilterActions {
+                    override fun onDismissed() {
+                        filterViewModel.onDismissed()
+                    }
 
-                override fun onCellClicked(
-                    innerId: String,
-                    cellId: String,
-                    isSelected: Boolean,
-                ) {
-                    filterViewModel.onCellClicked(
-                        innerId = innerId,
-                        cellId = cellId,
-                        isSelected = isSelected,
-                    )
-                }
+                    override fun onCellClicked(
+                        innerId: String,
+                        cellId: String,
+                        isSelected: Boolean,
+                    ) {
+                        filterViewModel.onCellClicked(
+                            innerId = innerId,
+                            cellId = cellId,
+                            isSelected = isSelected,
+                        )
+                    }
 
-                override fun onApplyFilter() {
-                    filterViewModel.onApplyButtonClicked()
-                }
+                    override fun onApplyFilter() {
+                        filterViewModel.onApplyButtonClicked()
+                    }
 
-                override fun onResetFilter() {
-                    filterViewModel.onResetButtonClicked()
-                }
-            },
-        )
+                    override fun onResetFilter() {
+                        filterViewModel.onResetButtonClicked()
+                    }
+                },
+            )
+        }
     }
 
     viewModel.uiEffects.collectEvents { effect ->
         if (effect is SearchNamespace.Effect.OpenFilters) {
-            filterViewModel.onFiltersReceived(effect.filters)
+            filterViewModel?.onFiltersReceived(effect.filters)
         }
     }
 
-    filterViewModel.appliedFilters.collectEvents { filters ->
+    filterViewModel?.appliedFilters?.collectEvents { filters ->
         viewModel.onFilterChanged(filters)
     }
 }
