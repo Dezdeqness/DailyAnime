@@ -13,6 +13,7 @@ import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import com.dezdeqness.appComponent
+import com.dezdeqness.di.source.CharacterDetailsSourceComponent
 import com.dezdeqness.feature.details.character.presentation.CharacterDetailsPage
 import com.dezdeqness.feature.details.character.presentation.CharacterDetailsViewModel
 import com.dezdeqness.feature.details.character.presentation.CharacterIdKey
@@ -21,7 +22,7 @@ import com.dezdeqness.feature.details.common.presentation.store.BaseDetailsEffec
 import com.dezdeqness.foundation.utils.collectEvents
 import com.dezdeqness.presentation.AnimeDetails
 import com.dezdeqness.presentation.PersonDetails
-import com.dezdeqness.sourceComponent
+import com.dezdeqness.requireSourceComponent
 import kotlinx.coroutines.launch
 
 @Composable
@@ -32,7 +33,7 @@ fun CharacterDetailsStandalonePage(
 ) {
     val context = LocalContext.current
     val component = remember {
-        context.sourceComponent
+        context.requireSourceComponent<CharacterDetailsSourceComponent>()
             .characterDetailsFeatureComponent()
             .create()
     }

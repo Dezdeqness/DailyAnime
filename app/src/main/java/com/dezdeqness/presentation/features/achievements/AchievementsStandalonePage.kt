@@ -6,11 +6,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
+import com.dezdeqness.di.source.AchievementsSourceComponent
 import com.dezdeqness.di.subcomponents.AchievementsArgsModule
 import com.dezdeqness.feature.achievements.presentation.AchievementsActions
 import com.dezdeqness.feature.achievements.presentation.AchievementsPage
 import com.dezdeqness.feature.achievements.presentation.AchievementsViewModel
-import com.dezdeqness.sourceComponent
+import com.dezdeqness.requireSourceComponent
 
 @Composable
 fun AchievementsStandalonePage(
@@ -20,7 +21,7 @@ fun AchievementsStandalonePage(
 ) {
     val context = LocalContext.current
     val achievementsComponent = remember {
-        context.sourceComponent
+        context.requireSourceComponent<AchievementsSourceComponent>()
             .achievementsComponent()
             .argsModule(AchievementsArgsModule(userId = userId))
             .build()

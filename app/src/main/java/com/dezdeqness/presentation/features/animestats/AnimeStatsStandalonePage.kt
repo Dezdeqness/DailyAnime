@@ -12,7 +12,7 @@ import com.dezdeqness.feature.stats.presentation.StatsPage
 import com.dezdeqness.feature.stats.presentation.anime.AnimeStatsArguments
 import com.dezdeqness.feature.stats.presentation.anime.AnimeStatsTransferModel
 import com.dezdeqness.feature.stats.presentation.anime.AnimeStatsViewModel
-import com.dezdeqness.sourceComponent
+import com.dezdeqness.requireSourceComponent
 
 @Composable
 fun AnimeStatsStandalonePage(
@@ -20,7 +20,7 @@ fun AnimeStatsStandalonePage(
     scoreList: List<AnimeStatsTransferModel>,
     statusesList: List<AnimeStatsTransferModel>,
     navController: NavHostController,
-    sourceComponent: AnimeStatsSourceComponent = LocalContext.current.sourceComponent,
+    sourceComponent: AnimeStatsSourceComponent = LocalContext.current.requireSourceComponent(),
 ) {
     val animeStatsComponent = remember(sourceComponent) {
         sourceComponent

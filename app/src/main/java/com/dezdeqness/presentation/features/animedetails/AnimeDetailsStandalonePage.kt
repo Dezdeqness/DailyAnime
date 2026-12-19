@@ -37,7 +37,7 @@ import com.dezdeqness.presentation.GenreSearch
 import com.dezdeqness.presentation.Screenshots
 import com.dezdeqness.presentation.Similar
 import com.dezdeqness.presentation.features.userrate.UserRateDialogStandalone
-import com.dezdeqness.sourceComponent
+import com.dezdeqness.requireSourceComponent
 import kotlinx.coroutines.launch
 
 @Composable
@@ -45,7 +45,7 @@ fun AnimeDetailsStandalonePage(
     modifier: Modifier = Modifier,
     animeId: Long,
     navController: NavHostController,
-    sourceComponent: AnimeDetailsSourceComponent = LocalContext.current.sourceComponent,
+    sourceComponent: AnimeDetailsSourceComponent = LocalContext.current.requireSourceComponent(),
 ) {
     val context = LocalContext.current
     val component = remember(sourceComponent) {

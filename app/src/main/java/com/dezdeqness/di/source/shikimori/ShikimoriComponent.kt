@@ -11,7 +11,24 @@ import com.dezdeqness.data.shikimori.searchfilter.di.ShikimoriSearchFilterDataMo
 import com.dezdeqness.data.shikimori.topic.di.ShikimoriTopicDataModule
 import com.dezdeqness.di.modules.AccountModule
 import com.dezdeqness.di.modules.FavouriteModule
+import com.dezdeqness.di.source.AccountSourceComponent
+import com.dezdeqness.di.source.AchievementsSourceComponent
+import com.dezdeqness.di.source.AnimeDetailsSourceComponent
+import com.dezdeqness.di.source.AnimeStatsSourceComponent
+import com.dezdeqness.di.source.CalendarSourceComponent
+import com.dezdeqness.di.source.CharacterDetailsSourceComponent
+import com.dezdeqness.di.source.ChronologySourceComponent
+import com.dezdeqness.di.source.FavouritesSourceComponent
 import com.dezdeqness.di.source.FeatureSubcomponents
+import com.dezdeqness.di.source.GenreInterestsSourceComponent
+import com.dezdeqness.di.source.HistorySourceComponent
+import com.dezdeqness.di.source.HomeSourceComponent
+import com.dezdeqness.di.source.NewsSourceComponent
+import com.dezdeqness.di.source.PersonDetailsSourceComponent
+import com.dezdeqness.di.source.PersonalListSourceComponent
+import com.dezdeqness.di.source.SearchFilterSourceComponent
+import com.dezdeqness.di.source.SearchSourceComponent
+import com.dezdeqness.di.source.SimilarSourceComponent
 import com.dezdeqness.di.source.SourceComponent
 import com.dezdeqness.di.source.SourceSharedModule
 import com.dezdeqness.feature.auth.di.AuthModule
@@ -41,7 +58,25 @@ import dagger.Subcomponent
         UserRatesModule::class,
     ],
 )
-interface ShikimoriComponent : SourceComponent {
+interface ShikimoriComponent :
+    SourceComponent,
+    SearchSourceComponent,
+    SearchFilterSourceComponent,
+    AnimeDetailsSourceComponent,
+    AnimeStatsSourceComponent,
+    ChronologySourceComponent,
+    SimilarSourceComponent,
+    CharacterDetailsSourceComponent,
+    PersonDetailsSourceComponent,
+    CalendarSourceComponent,
+    HomeSourceComponent,
+    HistorySourceComponent,
+    PersonalListSourceComponent,
+    FavouritesSourceComponent,
+    AchievementsSourceComponent,
+    NewsSourceComponent,
+    AccountSourceComponent,
+    GenreInterestsSourceComponent {
 
     @Subcomponent.Factory
     interface Factory {

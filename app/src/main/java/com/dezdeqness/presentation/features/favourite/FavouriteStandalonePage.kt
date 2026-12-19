@@ -7,6 +7,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import com.dezdeqness.contract.favourite.model.FavouriteType
+import com.dezdeqness.di.source.FavouritesSourceComponent
 import com.dezdeqness.di.subcomponents.FavouriteArgsModule
 import com.dezdeqness.feature.favourite.presentation.FavouritesActions
 import com.dezdeqness.feature.favourite.presentation.FavouritesPage
@@ -15,7 +16,7 @@ import com.dezdeqness.feature.favourite.presentation.models.FavouriteGroup
 import com.dezdeqness.presentation.AnimeDetails
 import com.dezdeqness.presentation.CharacterDetails
 import com.dezdeqness.presentation.PersonDetails
-import com.dezdeqness.sourceComponent
+import com.dezdeqness.requireSourceComponent
 
 private val PERSON_LIKE_TYPES = setOf(
     FavouriteType.PERSON,
@@ -32,7 +33,7 @@ fun FavouriteStandalonePage(
 ) {
     val context = LocalContext.current
     val favouritesComponent = remember {
-        context.sourceComponent
+        context.requireSourceComponent<FavouritesSourceComponent>()
             .favouriteComponent()
             .argsModule(FavouriteArgsModule(userId = userId))
             .build()
