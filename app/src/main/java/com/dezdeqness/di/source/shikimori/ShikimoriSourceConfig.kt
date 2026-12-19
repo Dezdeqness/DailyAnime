@@ -25,5 +25,6 @@ object ShikimoriSourceConfig : SourceConfig {
         ShikimoriHome,
         ShikimoriAuth,
         ShikimoriGenreInterests,
+        ShikimoriOnboarding,
     )
 }

@@ -14,6 +14,7 @@ import com.dezdeqness.contract.source.SourceGenreInterests
 import com.dezdeqness.contract.source.SourceHistory
 import com.dezdeqness.contract.source.SourceHome
 import com.dezdeqness.contract.source.SourceNews
+import com.dezdeqness.contract.source.SourceOnboarding
 import com.dezdeqness.contract.source.SourcePersonDetails
 import com.dezdeqness.contract.source.SourcePersonalList
 import com.dezdeqness.contract.source.SourceSearch
@@ -23,9 +24,9 @@ import com.dezdeqness.di.source.anilist.AnilistComponent
 import com.dezdeqness.di.source.anilist.AnilistSourceConfig
 import com.dezdeqness.di.source.shikimori.ShikimoriComponent
 import com.dezdeqness.di.source.shikimori.ShikimoriSourceConfig
+import kotlin.reflect.KClass
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import kotlin.reflect.KClass
 
 class SourceEntryComponentsTest {
 
@@ -67,5 +68,6 @@ class SourceEntryComponentsTest {
         is SourceHome -> HomeSourceComponent::class
         is SourceAuth -> AccountSourceComponent::class
         is SourceGenreInterests -> GenreInterestsSourceComponent::class
+        is SourceOnboarding -> OnboardingSourceComponent::class
     }
 }

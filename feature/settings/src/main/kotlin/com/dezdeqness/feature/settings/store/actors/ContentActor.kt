@@ -3,6 +3,9 @@ package com.dezdeqness.feature.settings.store.actors
 import com.dezdeqness.contract.settings.models.AdultContentPreference
 import com.dezdeqness.contract.settings.repository.SettingsRepository
 import com.dezdeqness.contract.settings.repository.UserInterestsProvider
+import com.dezdeqness.contract.source.SourceConfig
+import com.dezdeqness.contract.source.SourceGenreInterests
+import com.dezdeqness.contract.source.hasFeature
 import com.dezdeqness.feature.settings.R
 import com.dezdeqness.feature.settings.store.core.SettingUiPref
 import com.dezdeqness.feature.settings.store.core.SettingsNamespace
@@ -18,28 +21,21 @@ data object OpenSelectInterests : SettingsNamespace.Effect
 class ContentActor @Inject constructor(
     private val settingsRepository: SettingsRepository,
     private val userInterestsProvider: UserInterestsProvider,
+    private val sourceConfig: SourceConfig,
 ) : SectionActor {
 
     override val sectionType: SectionType = SectionType.Content
 
     override suspend fun buildSettings(): List<SettingUiPref> {
         val isAdultContentEnabled = settingsRepository.getPreference(AdultContentPreference)
-        val selectedInterests = userInterestsProvider.getInterests().map { it.name }
-        val interestsSubtitle = selectedInterests.joinToString(", ")
 
-        return listOf(
+        return listOfNotNull(
             SettingUiPref.HeaderSetting(
                 id = CONTENT_HEADER_ID,
                 sectionType = sectionType,
                 titleResId = R.string.settings_content_section,
             ),
-            SettingUiPref.ActionSetting(
-                id = SELECT_INTERESTS_ID,
-                sectionType = sectionType,
-                titleResId = R.string.settings_select_interests_title,
-                subtitle = interestsSubtitle,
-                isPostfixShown = true,
-            ),
+            interestsSetting(),
             SettingUiPref.SwitchSetting(
                 id = ADULT_ID,
                 sectionType = sectionType,
@@ -49,11 +45,25 @@ class ContentActor @Inject constructor(
         )
     }
 
+    private suspend fun interestsSetting(): SettingUiPref? {
+        if (!sourceConfig.hasFeature<SourceGenreInterests>()) return null
+        val selectedInterests = userInterestsProvider.getInterests().map { it.name }
+        val interestsSubtitle = selectedInterests.joinToString(", ")
+
+        return SettingUiPref.ActionSetting(
+            id = SELECT_INTERESTS_ID,
+            sectionType = sectionType,
+            titleResId = R.string.settings_select_interests_title,
+            subtitle = interestsSubtitle,
+            isPostfixShown = true,
+        )
+    }
+
     override suspend fun handleClick(
         settingId: String,
         currentSetting: SettingUiPref,
     ): ActorResult {
-        if (settingId == "select_interests") {
+        if (settingId == SELECT_INTERESTS_ID) {
             return ActorResult(effect = OpenSelectInterests)
         }
         return ActorResult()

@@ -61,6 +61,7 @@ abstract class SettingsModule {
             ContentActor(
                 settingsRepository = settingsRepository,
                 userInterestsProvider = userInterestsProvider,
+                sourceConfig = sourceConfig,
             ),
             NavigationActor(
                 settingsRepository = settingsRepository,

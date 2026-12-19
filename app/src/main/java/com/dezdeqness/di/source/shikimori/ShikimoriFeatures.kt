@@ -12,6 +12,7 @@ import com.dezdeqness.contract.source.SourceGenreInterests
 import com.dezdeqness.contract.source.SourceHistory
 import com.dezdeqness.contract.source.SourceHome
 import com.dezdeqness.contract.source.SourceNews
+import com.dezdeqness.contract.source.SourceOnboarding
 import com.dezdeqness.contract.source.SourcePersonDetails
 import com.dezdeqness.contract.source.SourcePersonalList
 import com.dezdeqness.contract.source.SourceSearch
@@ -51,3 +52,5 @@ object ShikimoriHome : SourceHome
 object ShikimoriAuth : SourceAuth
 
 object ShikimoriGenreInterests : SourceGenreInterests
+
+object ShikimoriOnboarding : SourceOnboarding
