@@ -3,6 +3,7 @@ import java.util.Properties
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ksp)
     id("com.dezdeqness.config")
     id("com.dezdeqness.detekt")
@@ -66,6 +67,9 @@ dependencies {
 
     // Moshi
     implementation(libs.square.moshi)
+
+    // Serialization
+    api(libs.kotlinx.serialization)
 
     // Dagger
     implementation(libs.dagger.dagger)
