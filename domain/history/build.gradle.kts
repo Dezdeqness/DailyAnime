@@ -37,6 +37,5 @@ dependencies {
     // Dagger
     implementation(libs.dagger.dagger)
 
-    implementation(project(":contract:auth"))
     implementation(project(":contract:history"))
 }

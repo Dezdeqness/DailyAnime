@@ -31,7 +31,6 @@ dependencies {
     implementation(project(":contract:anime"))
     implementation(project(":contract:character"))
     implementation(project(":contract:filter"))
-    implementation(project(":contract:home"))
     implementation(project(":contract:person"))
     implementation(project(":contract:user"))
     implementation(project(":contract:userrate"))
