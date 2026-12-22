@@ -58,11 +58,14 @@ class AccountRemoteDataSourceImpl @Inject constructor(
         }
     }
 
-    override fun logout() = tryWithCatch {
-        val response = accountApiService.get().logout().execute()
+    override fun revoke(refreshToken: String) = tryWithCatch {
+        val response = authorizationApiService.get().revoke(
+            token = refreshToken,
+            secret = authConfig.clientSecret,
+            id = authConfig.clientId,
+        ).execute()
 
-        val responseBody = response.body()
-        if (response.isSuccessful && responseBody != null) {
+        if (response.isSuccessful) {
             Result.success(true)
         } else {
             throw response.createApiException()

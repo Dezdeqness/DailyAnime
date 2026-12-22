@@ -1,6 +1,7 @@
 package com.dezdeqness.data
 
 import com.dezdeqness.data.model.TokenRemote
+import okhttp3.ResponseBody
 import retrofit2.Call
 import retrofit2.http.Field
 import retrofit2.http.FormUrlEncoded
@@ -27,4 +28,13 @@ interface AuthorizationApiService {
         @Field(value = "client_secret") secret: String,
         @Field(value = "client_id") id: String,
     ): Call<TokenRemote>
+
+    @FormUrlEncoded
+    @POST("oauth/revoke")
+    fun revoke(
+        @Field(value = "token") token: String,
+        @Field(value = "token_type_hint") tokenType: String = "refresh_token",
+        @Field(value = "client_secret") secret: String,
+        @Field(value = "client_id") id: String,
+    ): Call<ResponseBody>
 }

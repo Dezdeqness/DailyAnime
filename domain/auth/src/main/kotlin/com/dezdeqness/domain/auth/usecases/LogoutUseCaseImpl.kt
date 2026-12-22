@@ -10,11 +10,13 @@ class LogoutUseCaseImpl @Inject constructor(
     private val userRepository: UserRepository,
 ) : LogoutUseCase {
 
-    override suspend fun invoke(): Result<Boolean> = authRepository
-        .logout()
-        .onSuccess {
-            userRepository.deleteAccountLocal()
-            authRepository.clearToken()
-            userRepository.clearUserCookie()
-        }
+    override suspend fun invoke(): Result<Boolean> {
+        authRepository.logout()
+
+        userRepository.deleteAccountLocal()
+        authRepository.clearToken()
+        userRepository.clearUserCookie()
+
+        return Result.success(true)
+    }
 }
