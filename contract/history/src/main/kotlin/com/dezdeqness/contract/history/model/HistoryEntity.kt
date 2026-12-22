@@ -1,5 +1,8 @@
 package com.dezdeqness.contract.history.model
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 data class HistoryEntity(
     val id: Long,
     val description: String,
