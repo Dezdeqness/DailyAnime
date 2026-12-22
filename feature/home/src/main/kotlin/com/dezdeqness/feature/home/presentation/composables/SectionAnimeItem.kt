@@ -19,14 +19,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.dezdeqness.feature.home.presentation.models.SectionAnimeUiModel
+import com.dezdeqness.feature.home.presentation.models.HomeItemUiModel
 import com.dezdeqness.foundation.ui.theme.AppTheme
 import com.dezdeqness.foundation.ui.views.image.AppImage
 
 @Composable
 fun SectionAnimeItem(
     modifier: Modifier = Modifier,
-    item: SectionAnimeUiModel,
+    item: HomeItemUiModel,
     onClick: (Long, String) -> Unit,
 ) {
     Column(
@@ -43,7 +43,7 @@ fun SectionAnimeItem(
     ) {
         Box {
             AppImage(
-                data = item.logoUrl,
+                data = item.imageUrl,
                 shape = RoundedCornerShape(6.dp),
                 modifier = Modifier
                     .fillMaxWidth()

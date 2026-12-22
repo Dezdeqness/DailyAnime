@@ -26,10 +26,8 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.dezdeqness.feature.home.R
-import com.dezdeqness.feature.home.presentation.models.HomeCalendarUiModel
+import com.dezdeqness.feature.home.presentation.models.HomeItemUiModel
 import com.dezdeqness.foundation.ui.views.header.Header
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
@@ -37,9 +35,9 @@ import kotlinx.coroutines.flow.collectLatest
 @Composable
 fun HomeCalendarSection(
     modifier: Modifier = Modifier,
-    items: List<HomeCalendarUiModel>,
-    isCalendarActionVisible: Boolean,
-    onCalendarHeaderClicked: () -> Unit,
+    title: String,
+    items: List<HomeItemUiModel>,
+    onCalendarHeaderClicked: (() -> Unit)?,
     onAnimeClicked: (Long, String) -> Unit,
 ) {
     Column(
@@ -71,13 +69,9 @@ fun HomeCalendarSection(
         }
 
         Header(
-            title = stringResource(R.string.home_calendar_title),
+            title = title,
             modifier = Modifier.fillMaxWidth(),
-            onClick = if (isCalendarActionVisible) {
-                onCalendarHeaderClicked
-            } else {
-                null
-            },
+            onClick = onCalendarHeaderClicked,
         )
         HorizontalPager(state = pagerState) { index ->
             val currentItem = items[index % itemsSize]
