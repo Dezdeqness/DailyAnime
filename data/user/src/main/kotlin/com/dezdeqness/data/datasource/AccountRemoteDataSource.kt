@@ -10,7 +10,7 @@ interface AccountRemoteDataSource {
 
     fun login(code: String): Result<TokenEntity>
 
-    fun logout(): Result<Boolean>
+    fun revoke(refreshToken: String): Result<Boolean>
 
     fun refresh(token: String): Result<TokenEntity>
 

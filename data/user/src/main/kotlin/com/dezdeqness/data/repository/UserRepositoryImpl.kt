@@ -52,11 +52,12 @@ class UserRepositoryImpl @Inject constructor(
     }
 
     override fun logout(): Result<Boolean> {
-        return if (isSessionExpired()) {
-            Result.success(true)
-        } else {
-            accountRemoteDataSource.logout()
+        val refreshToken = tokenManager.getTokenData().refreshToken
+        if (refreshToken.isEmpty()) {
+            return Result.success(true)
         }
+
+        return accountRemoteDataSource.revoke(refreshToken)
     }
 
     override fun getProfileRemote(): Result<AccountEntity> {
