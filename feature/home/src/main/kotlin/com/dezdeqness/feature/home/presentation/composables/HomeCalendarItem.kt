@@ -20,14 +20,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.dezdeqness.feature.home.presentation.models.HomeCalendarUiModel
+import com.dezdeqness.feature.home.presentation.models.HomeItemUiModel
 import com.dezdeqness.foundation.ui.theme.AppTheme
 import com.dezdeqness.foundation.ui.views.image.AppImage
 
 @Composable
 fun HomeCalendarItem(
     modifier: Modifier = Modifier,
-    item: HomeCalendarUiModel,
+    item: HomeItemUiModel,
     onClick: (Long, String) -> Unit,
 ) {
     Row(

@@ -7,18 +7,19 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.dezdeqness.feature.home.presentation.models.SectionAnimeUiModel
+import com.dezdeqness.feature.home.presentation.models.HomeItemUiModel
 import com.dezdeqness.foundation.ui.views.header.Header
 
 @Composable
 fun HomeSection(
     modifier: Modifier = Modifier,
     title: String,
-    items: List<SectionAnimeUiModel>,
+    items: List<HomeItemUiModel>,
     onAnimeClicked: (Long, String) -> Unit,
+    onHeaderClicked: (() -> Unit)? = null,
 ) {
     Column(modifier = modifier) {
-        Header(title = title)
+        Header(title = title, onClick = onHeaderClicked)
         LazyRow(
             contentPadding = PaddingValues(horizontal = 16.dp),
             modifier = Modifier,

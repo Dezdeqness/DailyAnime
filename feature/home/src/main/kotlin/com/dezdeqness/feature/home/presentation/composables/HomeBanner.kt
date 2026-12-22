@@ -14,7 +14,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.dezdeqness.feature.home.R
-import com.dezdeqness.feature.home.presentation.AuthorizedState
+import com.dezdeqness.feature.home.presentation.models.AuthorizedState
 import com.dezdeqness.foundation.ui.theme.AppTheme
 import com.dezdeqness.foundation.ui.views.image.AppImage
 

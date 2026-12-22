@@ -18,17 +18,14 @@ import com.dezdeqness.foundation.ui.views.shimmer
 @Composable
 fun ShimmerHomeLoading(
     modifier: Modifier = Modifier,
-    times: Int = 4,
 ) {
     Column(
         modifier = modifier,
     ) {
-        repeat(times) { _ ->
-            ShimmerHomeHeader(
-                modifier = Modifier.padding(horizontal = 16.dp),
-            )
-            ShimmerHomeItem()
-        }
+        ShimmerHomeHeader(
+            modifier = Modifier.padding(horizontal = 16.dp),
+        )
+        ShimmerHomeItem()
     }
 }
 
