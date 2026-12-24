@@ -2,10 +2,12 @@ package com.dezdeqness.feature.home
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.PreviewLightDark
+import com.dezdeqness.feature.home.presentation.HomePageAnilistContentPreview
 import com.dezdeqness.feature.home.presentation.HomePageEmptyPreview
-import com.dezdeqness.feature.home.presentation.HomePageErrorPreview
 import com.dezdeqness.feature.home.presentation.HomePageLoadingPreview
 import com.dezdeqness.feature.home.presentation.HomePagePreview
+import com.dezdeqness.feature.home.presentation.HomePageSectionLoadingPreview
+import com.dezdeqness.feature.home.presentation.composables.HomeSpotlightPreview
 
 @PreviewLightDark
 @Composable
@@ -21,12 +23,24 @@ fun HomePageLoadingTest() {
 
 @PreviewLightDark
 @Composable
-fun HomePageErrorTest() {
-    HomePageErrorPreview()
+fun HomePageEmptyTest() {
+    HomePageEmptyPreview()
 }
 
 @PreviewLightDark
 @Composable
-fun HomePageEmptyTest() {
-    HomePageEmptyPreview()
+fun HomePageSectionLoadingTest() {
+    HomePageSectionLoadingPreview()
+}
+
+@PreviewLightDark
+@Composable
+fun HomePageAnilistContentTest() {
+    HomePageAnilistContentPreview()
+}
+
+@PreviewLightDark
+@Composable
+fun HomeSpotlightTest() {
+    HomeSpotlightPreview()
 }

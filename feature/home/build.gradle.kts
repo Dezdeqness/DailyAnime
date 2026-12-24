@@ -46,6 +46,8 @@ dependencies {
 
     // Lifecycle
     implementation(libs.androidx.lifecycle.viewmodel)
+    implementation(libs.androidx.lifecycle.compose)
+    implementation(libs.elmslie.core)
 
     // Unit Testing
     testImplementation(libs.junit.api)
@@ -59,19 +61,22 @@ dependencies {
 
     // Mock
     testImplementation(libs.mockk.mockk)
+    testImplementation(project(":common:foundation-test"))
 
     // Common
     implementation(project(":common:foundation-ui"))
     implementation(project(":common:foundation"))
+    implementation(project(":common:architecture"))
 
     implementation(project(":contract:anime"))
     implementation(project(":contract:auth"))
     implementation(project(":contract:history"))
-    implementation(project(":contract:settings"))
     implementation(project(":contract:home"))
-
-    implementation(project(":feature:history"))
+    implementation(project(":contract:settings"))
+    implementation(project(":contract:source"))
 
     implementation(project(":data:core"))
-    implementation(project(":domain:history"))
+
+    implementation(project(":feature:details:common"))
+    implementation(project(":feature:history"))
 }
