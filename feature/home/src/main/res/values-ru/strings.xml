@@ -2,9 +2,15 @@
 <resources>
     <string name="home_title">Добро пожаловать</string>
     <string name="home_title_authorized">Добро пожаловать,\n%s</string>
-    <string name="home_calendar_title">Новое на этой неделе</string>
-    <string name="section_history_title">Последнее в истории</string>
     <string name="home_empty_title">Найдите, что посмотреть</string>
     <string name="home_empty_description">Здесь пока нечего показать. Поищите аниме по названию, жанру или сезону.</string>
     <string name="home_empty_search">Перейти к поиску</string>
+    <string name="home_section_spotlight">№ 1 в тренде</string>
+    <string name="home_section_new_this_week">Новое на этой неделе</string>
+    <string name="home_section_airing">Сейчас выходит</string>
+    <string name="home_section_latest_history">Последнее в истории</string>
+    <string name="home_section_trending">Сейчас в тренде</string>
+    <string name="home_section_season">Популярное в этом сезоне</string>
+    <string name="home_section_upcoming">Анонсы следующего сезона</string>
+    <string name="home_section_top">Лучшее за всё время</string>
 </resources>
