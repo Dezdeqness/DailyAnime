@@ -1,35 +1,14 @@
 package com.dezdeqness.feature.home.presentation.models
 
-data class SectionUiModel(
-    val id: String,
-    val numericId: String,
-    val title: String,
-    val items: List<SectionAnimeUiModel> = listOf(),
-    val status: SectionStatus = SectionStatus.Initial,
+data class AuthorizedState(
+    val isAuthorized: Boolean = false,
+    val userName: String = "",
+    val avatarUrl: String = "",
 )
 
-data class SectionAnimeUiModel(
+data class HomeItemUiModel(
     val id: Long,
     val title: String,
-    val logoUrl: String,
-)
-
-data class HomeCalendarSectionUiModel(
-    val items: List<HomeCalendarUiModel> = listOf(),
-    val status: SectionStatus = SectionStatus.Initial,
-    val isCalendarActionVisible: Boolean = false,
-)
-
-data class HomeCalendarUiModel(
-    val id: Long,
-    val title: String,
-    val description: String,
     val imageUrl: String,
+    val description: String = "",
 )
-
-enum class SectionStatus {
-    Initial,
-    Loading,
-    Error,
-    Loaded,
-}

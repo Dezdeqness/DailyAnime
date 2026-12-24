@@ -1,103 +1,117 @@
 package com.dezdeqness.feature.home.presentation.preview
 
 import com.dezdeqness.feature.history.presentation.models.HistoryModel
-import com.dezdeqness.feature.home.presentation.AuthorizedState
-import com.dezdeqness.feature.home.presentation.HomeActions
-import com.dezdeqness.feature.home.presentation.HomeState
-import com.dezdeqness.feature.home.presentation.LatestHistoryItemSection
-import com.dezdeqness.feature.home.presentation.SectionsState
-import com.dezdeqness.feature.home.presentation.models.HomeCalendarSectionUiModel
-import com.dezdeqness.feature.home.presentation.models.HomeCalendarUiModel
-import com.dezdeqness.feature.home.presentation.models.SectionAnimeUiModel
-import com.dezdeqness.feature.home.presentation.models.SectionStatus
-import com.dezdeqness.feature.home.presentation.models.SectionUiModel
+import com.dezdeqness.feature.home.presentation.models.AuthorizedState
+import com.dezdeqness.feature.home.presentation.models.HomeItemUiModel
+import com.dezdeqness.feature.home.presentation.models.HomeSlot
+import com.dezdeqness.feature.home.presentation.models.HomeUiSection
+import com.dezdeqness.feature.home.presentation.store.HomeNamespace.Load
+import com.dezdeqness.feature.home.presentation.store.HomeNamespace.LoadStatus
+import com.dezdeqness.feature.home.presentation.store.HomeNamespace.State
 
 object HomePreviewData {
 
-    private val sectionItems = listOf(
-        SectionAnimeUiModel(id = 1L, title = "Стальной алхимик", logoUrl = ""),
-        SectionAnimeUiModel(id = 2L, title = "Наруто", logoUrl = ""),
-        SectionAnimeUiModel(id = 3L, title = "Атака титанов", logoUrl = ""),
+    private val authorizedHeader =
+        HomeUiSection.Header(AuthorizedState(isAuthorized = true, userName = "Astaroth", avatarUrl = ""))
+    private val guestHeader = HomeUiSection.Header(AuthorizedState())
+
+    private val animeItems = listOf(
+        HomeItemUiModel(id = 1L, title = "Стальной алхимик", imageUrl = ""),
+        HomeItemUiModel(id = 2L, title = "Наруто", imageUrl = ""),
+        HomeItemUiModel(id = 3L, title = "Атака титанов", imageUrl = ""),
     )
 
-    private val calendarItems = listOf(
-        HomeCalendarUiModel(
-            id = 4L,
-            title = "Ван-Пис",
-            description = "Эпизод 1122 выйдет в воскресенье",
-            imageUrl = "",
+    private val newThisWeek = HomeUiSection.Carousel(
+        title = "New this week",
+        items = listOf(
+            HomeItemUiModel(4L, "Ван-Пис", imageUrl = "", description = "Эпизод 1122 выйдет в воскресенье"),
+            HomeItemUiModel(5L, "Блич", imageUrl = "", description = "Эпизод 14 выйдет в субботу"),
         ),
-        HomeCalendarUiModel(
-            id = 5L,
-            title = "Блич",
-            description = "Эпизод 14 выйдет в субботу",
-            imageUrl = "",
-        ),
+        isHeaderClickable = true,
+    )
+    private val latestHistory = HomeUiSection.LatestHistory(
+        title = "Latest history",
+        item = HistoryModel.HistoryUiModel(name = "Стальной алхимик", action = "Просмотрен 51 эпизод", imageUrl = ""),
+    )
+    private val shounen = HomeUiSection.AnimeRow(title = "Сёнен", items = animeItems, genreId = "27-Shounen")
+    private val drama = HomeUiSection.AnimeRow(title = "Драма", items = animeItems.reversed(), genreId = "8-Drama")
+
+    private val newThisWeekSlot = HomeSlot.Section("new_this_week")
+    private val historySlot = HomeSlot.History
+    private val shounenSlot = HomeSlot.Section("genre_27-Shounen")
+    private val dramaSlot = HomeSlot.Section("genre_8-Drama")
+
+    val loadedState = State(
+        header = authorizedHeader,
+        slots = listOf(newThisWeekSlot, historySlot, shounenSlot, dramaSlot),
+        historyLoad = Load(LoadStatus.Loading),
     )
 
-    val loadedState = HomeState(
-        authorizedState = AuthorizedState(
-            isAuthorized = true,
-            userName = "Astaroth",
-            avatarUrl = "",
+    val loadedSections = mapOf(
+        newThisWeekSlot.id to newThisWeek,
+        historySlot.id to latestHistory,
+        shounenSlot.id to shounen,
+        dramaSlot.id to drama,
+    )
+
+    val partlyLoadedSections = mapOf(
+        newThisWeekSlot.id to newThisWeek,
+        historySlot.id to latestHistory,
+        shounenSlot.id to shounen,
+        dramaSlot.id to drama.copy(items = null),
+    )
+
+    val loadingSections = mapOf(
+        newThisWeekSlot.id to newThisWeek.copy(items = null),
+        historySlot.id to latestHistory.copy(item = null),
+        shounenSlot.id to shounen.copy(items = null),
+        dramaSlot.id to drama.copy(items = null),
+    )
+
+    val emptyState = State(header = guestHeader, sectionsLoad = Load(LoadStatus.Idle))
+
+    val anilistLoadedState = State(
+        header = guestHeader,
+        slots = listOf("spotlight", "airing", "trending", "season").map(HomeSlot::Section),
+        sectionsLoad = Load(LoadStatus.Idle, hasContent = true),
+    )
+
+    val anilistSections = mapOf(
+        "spotlight" to HomeUiSection.Spotlight(
+            label = "#1 in trending",
+            item = HomeItemUiModel(id = 154587L, title = "Sousou no Frieren", imageUrl = ""),
         ),
-        sectionsState = SectionsState(
-            genreSections = listOf(
-                SectionUiModel(
-                    id = "shounen",
-                    numericId = "27",
-                    title = "Сёнен",
-                    items = sectionItems,
-                    status = SectionStatus.Loaded,
+        "airing" to HomeUiSection.Carousel(
+            title = "Airing now",
+            items = listOf(
+                HomeItemUiModel(
+                    id = 21L,
+                    title = "ONE PIECE",
+                    imageUrl = "",
+                    description = "Gold Roger was known as the Pirate King, the strongest and most infamous " +
+                        "being to have sailed the Grand Line.",
                 ),
             ),
-            calendarSection = HomeCalendarSectionUiModel(
-                items = calendarItems,
-                status = SectionStatus.Loaded,
-                isCalendarActionVisible = true,
+            isHeaderClickable = false,
+        ),
+        "trending" to HomeUiSection.AnimeRow(
+            title = "Trending now",
+            items = listOf(
+                HomeItemUiModel(id = 221347L, title = "Dandadan Movie", imageUrl = ""),
+                HomeItemUiModel(id = 195604L, title = "Black Clover 2nd Season", imageUrl = ""),
+                HomeItemUiModel(id = 16498L, title = "Shingeki no Kyojin", imageUrl = ""),
             ),
-            latestHistoryItem = LatestHistoryItemSection(
-                historyUiModel = HistoryModel.HistoryUiModel(
-                    name = "Стальной алхимик",
-                    action = "Просмотрен 51 эпизод",
+        ),
+        "season" to HomeUiSection.AnimeRow(
+            title = "Popular this season",
+            items = listOf(
+                HomeItemUiModel(id = 189323L, title = "Shangri-La Frontier 3rd Season", imageUrl = ""),
+                HomeItemUiModel(
+                    id = 177704L,
+                    title = "MASHLE: Sanma Taisou Shinkakusha Saishuu Shiken-hen",
                     imageUrl = "",
                 ),
-                status = SectionStatus.Loaded,
             ),
         ),
     )
-
-    val loadingState = HomeState(
-        authorizedState = AuthorizedState(),
-        sectionsState = SectionsState(
-            genreSections = listOf(
-                SectionUiModel(
-                    id = "shounen",
-                    numericId = "27",
-                    title = "Сёнен",
-                    status = SectionStatus.Loading,
-                ),
-            ),
-        ),
-    )
-
-    val errorState = stateWithoutContent(SectionStatus.Error)
-
-    val emptyState = stateWithoutContent(SectionStatus.Loaded)
-
-    private fun stateWithoutContent(status: SectionStatus) = HomeState(
-        authorizedState = loadedState.authorizedState,
-        sectionsState = SectionsState(
-            calendarSection = HomeCalendarSectionUiModel(status = status),
-        ),
-    )
-
-    val emptyActions = object : HomeActions {
-        override fun onInitialLoad() = Unit
-        override fun onRetryClicked() = Unit
-        override fun onAnimeClicked(animeId: Long, title: String) = Unit
-        override fun onCalendarHeaderClicked() = Unit
-        override fun onHistoryHeaderClicked() = Unit
-        override fun onSearchClicked() = Unit
-    }
 }

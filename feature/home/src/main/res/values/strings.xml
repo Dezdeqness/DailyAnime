@@ -2,9 +2,15 @@
 <resources>
     <string name="home_title">Welcome back</string>
     <string name="home_title_authorized">Welcome back,\n%s</string>
-    <string name="home_calendar_title">New this week</string>
-    <string name="section_history_title">Latest history</string>
     <string name="home_empty_title">Find something to watch</string>
     <string name="home_empty_description">There is nothing to show here yet. Look for anime by title, genre or season.</string>
     <string name="home_empty_search">Go to search</string>
+    <string name="home_section_spotlight">#1 in trending</string>
+    <string name="home_section_new_this_week">New this week</string>
+    <string name="home_section_airing">Airing now</string>
+    <string name="home_section_latest_history">Latest history</string>
+    <string name="home_section_trending">Trending now</string>
+    <string name="home_section_season">Popular this season</string>
+    <string name="home_section_upcoming">Upcoming next season</string>
+    <string name="home_section_top">All-time top</string>
 </resources>

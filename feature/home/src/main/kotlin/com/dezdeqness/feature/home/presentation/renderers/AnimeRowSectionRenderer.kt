@@ -22,8 +22,8 @@ object AnimeRowSectionRenderer : DetailsSectionRenderer<HomeUiSection.AnimeRow, 
             title = section.title,
             items = items,
             onAnimeClicked = { id, title -> onEvent(HomeUiEvent.AnimeClicked(id, title)) },
-            onHeaderClicked = section.genre?.let { genre ->
-                { onEvent(HomeUiEvent.GenreClicked(genre.id, genre.name)) }
+            onHeaderClicked = section.genreId?.let { genreId ->
+                { onEvent(HomeUiEvent.GenreClicked(id = genreId, name = section.title)) }
             },
         )
     }
