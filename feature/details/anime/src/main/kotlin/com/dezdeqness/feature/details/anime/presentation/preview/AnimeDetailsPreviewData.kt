@@ -75,7 +75,7 @@ object AnimeDetailsPreviewData {
     )
 
     val sections: List<DetailsSection> = listOf(
-        HeaderSection(imageUrl = "", rating = 8.7f),
+        HeaderSection(imageUrl = "", rating = "8.7"),
         TitleSection(
             text = "Клинок, рассекающий демонов",
             originalTitle = "Kimetsu no Yaiba / 鬼滅の刃",
@@ -96,7 +96,7 @@ object AnimeDetailsPreviewData {
     )
 
     val anilistSections: List<DetailsSection> = listOf(
-        HeaderSection(imageUrl = "", rating = 8.3f),
+        HeaderSection(imageUrl = "", rating = "83"),
         TitleSection(text = "Kimetsu no Yaiba", originalTitle = "鬼滅の刃"),
         BriefInfoSection(
             items = listOf(

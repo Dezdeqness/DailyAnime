@@ -72,5 +72,4 @@ dependencies {
 
     // Datastore
     implementation(libs.androidx.datastore.preferences)
-
 }

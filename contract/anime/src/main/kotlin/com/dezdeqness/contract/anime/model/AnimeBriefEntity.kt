@@ -7,7 +7,7 @@ open class AnimeBriefEntity(
     open val image: ImageEntity,
     open val url: String,
     open val kind: AnimeKind,
-    open val score: Float,
+    open val score: Score,
     open val status: AnimeStatus,
     open val episodes: Int,
     open val episodesAired: Int,

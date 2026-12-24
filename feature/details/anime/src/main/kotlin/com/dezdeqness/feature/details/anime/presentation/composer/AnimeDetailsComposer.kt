@@ -55,7 +55,7 @@ class AnimeDetailsComposer @Inject constructor(
 
         sections += HeaderSection(
             imageUrl = urlNormalizer.normalize(details.image.original),
-            rating = details.score,
+            rating = details.score.toString(),
         )
 
         val title = details.russian.ifEmpty { details.name }

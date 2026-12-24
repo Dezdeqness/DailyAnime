@@ -6,7 +6,7 @@ data class AnimeDetailsEntity(
     override val russian: String,
     val english: String,
     val japanese: String,
-    override val score: Float,
+    override val score: Score,
     override val kind: AnimeKind,
     override val url: String,
     val duration: String,
