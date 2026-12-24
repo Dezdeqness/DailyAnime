@@ -14,6 +14,7 @@ import com.dezdeqness.contract.anime.model.ImageEntity
 import com.dezdeqness.contract.anime.model.RelatedItemEntity
 import com.dezdeqness.contract.anime.model.RelationKind
 import com.dezdeqness.contract.anime.model.RoleEntity
+import com.dezdeqness.contract.anime.model.Score
 import com.dezdeqness.contract.anime.model.StudioEntity
 import com.dezdeqness.contract.anime.model.TypeEntity
 import com.dezdeqness.contract.anime.model.VideoEntity
@@ -29,6 +30,7 @@ import com.dezdeqness.contract.source.SourceType
 import com.dezdeqness.feature.details.anime.R
 import com.dezdeqness.feature.details.anime.presentation.models.AnimeDetailsSection
 import com.dezdeqness.feature.details.common.presentation.sections.BriefInfoSection
+import com.dezdeqness.feature.details.common.presentation.sections.HeaderSection
 import com.dezdeqness.feature.details.common.presentation.sections.TitleSection
 import com.dezdeqness.foundation.provider.ResourceProvider
 import com.dezdeqness.foundation.ui.views.details.BriefInfoEntry
@@ -204,6 +206,20 @@ class AnimeDetailsComposerTest {
         assertTrue(entries.contains(BriefInfoEntry(title = AGE_RATING, info = "17+")))
     }
 
+    @Test
+    fun `WHEN score is whole SHOULD show it without fraction`() {
+        val sections = composer(features = emptySet()).compose(details(score = Score.Whole(89)))
+
+        assertEquals("89", sections.filterIsInstance<HeaderSection>().single().rating)
+    }
+
+    @Test
+    fun `WHEN score is decimal SHOULD show it with fraction`() {
+        val sections = composer(features = emptySet()).compose(details(score = Score.Decimal(9f)))
+
+        assertEquals("9.0", sections.filterIsInstance<HeaderSection>().single().rating)
+    }
+
     private fun composer(features: Set<SourceFeature>) = AnimeDetailsComposer(
         resourceProvider = resourceProvider,
         animeKindUtils = animeKindUtils,
@@ -222,7 +238,7 @@ class AnimeDetailsComposerTest {
         image = ImageEntity(),
         url = "",
         kind = AnimeKind.TV,
-        score = 0f,
+        score = Score.Decimal(0f),
         status = AnimeStatus.RELEASED,
         episodes = 0,
         episodesAired = 0,
@@ -237,6 +253,7 @@ class AnimeDetailsComposerTest {
         videos: List<VideoEntity> = emptyList(),
         studios: List<StudioEntity> = emptyList(),
         japanese: String = "",
+        score: Score = Score.Decimal(8.5f),
     ) = AnimeDetailsFullEntity(
         animeDetailsEntity = AnimeDetailsEntity(
             id = 33L,
@@ -244,7 +261,7 @@ class AnimeDetailsComposerTest {
             russian = russian,
             english = "",
             japanese = japanese,
-            score = 8.5f,
+            score = score,
             kind = AnimeKind.TV,
             url = "",
             duration = "24",

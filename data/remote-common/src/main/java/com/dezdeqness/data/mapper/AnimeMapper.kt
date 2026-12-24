@@ -9,6 +9,7 @@ import com.dezdeqness.contract.anime.model.AnimeStatus
 import com.dezdeqness.contract.anime.model.GenreEntity
 import com.dezdeqness.contract.anime.model.GenreKindEntity
 import com.dezdeqness.contract.anime.model.ImageEntity
+import com.dezdeqness.contract.anime.model.Score
 import com.dezdeqness.contract.anime.model.ScoreStat
 import com.dezdeqness.contract.anime.model.StatusStat
 import com.dezdeqness.contract.anime.model.TypeEntity
@@ -48,7 +49,7 @@ class AnimeMapper @Inject constructor(
         ),
         url = item.url,
         kind = AnimeKind.fromString(item.kind?.rawValue.orEmpty()),
-        score = item.score?.toFloat() ?: 0f,
+        score = Score.Decimal(item.score?.toFloat() ?: 0f),
         status = AnimeStatus.fromString(item.status?.rawValue.orEmpty()),
         episodes = item.episodes,
         episodesAired = item.episodesAired,
@@ -66,7 +67,7 @@ class AnimeMapper @Inject constructor(
         ),
         url = item.url,
         kind = AnimeKind.fromString(item.kind?.rawValue.orEmpty()),
-        score = item.score?.toFloat() ?: 0f,
+        score = Score.Decimal(item.score?.toFloat() ?: 0f),
         status = AnimeStatus.fromString(item.status?.rawValue.orEmpty()),
         episodes = item.episodes,
         episodesAired = item.episodesAired,
@@ -85,7 +86,7 @@ class AnimeMapper @Inject constructor(
         ),
         url = item.url,
         kind = AnimeKind.fromString(item.kind?.rawValue.orEmpty()),
-        score = item.score?.toFloat() ?: 0f,
+        score = Score.Decimal(item.score?.toFloat() ?: 0f),
         status = AnimeStatus.fromString(item.status?.rawValue.orEmpty()),
         episodes = item.episodes,
         episodesAired = item.episodesAired,
@@ -103,7 +104,7 @@ class AnimeMapper @Inject constructor(
         russian = item.russian.orEmpty(),
         english = item.english.orEmpty(),
         japanese = item.japanese.orEmpty(),
-        score = item.score?.toFloat() ?: 0f,
+        score = Score.Decimal(item.score?.toFloat() ?: 0f),
         kind = AnimeKind.fromString(item.kind?.rawValue.orEmpty()),
         duration = item.duration?.toString().orEmpty(),
         rating = ageRatings[item.rating] ?: AgeRating.UNKNOWN,
@@ -191,7 +192,7 @@ class AnimeMapper @Inject constructor(
         ),
         url = item.url,
         kind = AnimeKind.fromString(item.kind?.rawValue.orEmpty()),
-        score = item.score?.toFloat() ?: 0f,
+        score = Score.Decimal(item.score?.toFloat() ?: 0f),
         status = AnimeStatus.fromString(item.status?.rawValue.orEmpty()),
         episodes = item.episodes,
         episodesAired = item.episodesAired,
@@ -213,7 +214,7 @@ class AnimeMapper @Inject constructor(
         ),
         url = item.url,
         kind = AnimeKind.fromString(item.kind?.rawValue.orEmpty()),
-        score = item.score?.toFloat() ?: 0f,
+        score = Score.Decimal(item.score?.toFloat() ?: 0f),
         status = AnimeStatus.fromString(item.status?.rawValue.orEmpty()),
         episodes = item.episodes,
         episodesAired = item.episodesAired,

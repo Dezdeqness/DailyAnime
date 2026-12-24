@@ -24,7 +24,7 @@ import com.dezdeqness.foundation.ui.views.image.AppImage
 fun PosterHeader(
     modifier: Modifier = Modifier,
     imageUrl: String,
-    rating: Float? = null,
+    rating: String? = null,
     topPadding: Int = 56,
 ) {
     Box(
@@ -69,7 +69,7 @@ fun PosterHeader(
 
                 if (rating != null) {
                     Text(
-                        rating.toString(),
+                        rating,
                         modifier = Modifier
                             .align(Alignment.BottomEnd)
                             .background(Color.Black.copy(alpha = 0.8f), RoundedCornerShape(8.dp))

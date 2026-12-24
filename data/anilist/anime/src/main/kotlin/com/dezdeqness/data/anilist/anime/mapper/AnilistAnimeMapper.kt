@@ -4,6 +4,7 @@ import com.dezdeqness.contract.anime.model.AnimeBriefEntity
 import com.dezdeqness.contract.anime.model.AnimeKind
 import com.dezdeqness.contract.anime.model.AnimeStatus
 import com.dezdeqness.contract.anime.model.ImageEntity
+import com.dezdeqness.contract.anime.model.Score
 import com.dezdeqness.data.anilist.graphql.fragment.AnimeBrief
 import com.dezdeqness.data.anilist.graphql.type.MediaFormat
 import com.dezdeqness.data.anilist.graphql.type.MediaStatus
@@ -27,7 +28,7 @@ class AnilistAnimeMapper @Inject constructor(
             image = mapImage(item.coverImage),
             url = item.siteUrl.orEmpty(),
             kind = mapKind(item.format),
-            score = item.averageScore?.toFloat() ?: 0f,
+            score = Score.Whole(item.averageScore ?: 0),
             status = status,
             episodes = episodes,
             episodesAired = mapEpisodesAired(item.nextAiringEpisode, status, episodes),

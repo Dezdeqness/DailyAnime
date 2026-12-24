@@ -4,6 +4,7 @@ import com.dezdeqness.contract.anime.model.AnimeBriefEntity
 import com.dezdeqness.contract.anime.model.AnimeKind
 import com.dezdeqness.contract.anime.model.AnimeStatus
 import com.dezdeqness.contract.anime.model.ImageEntity
+import com.dezdeqness.contract.anime.model.Score
 import com.dezdeqness.data.model.AnimeBriefRemote
 import com.dezdeqness.data.model.ImageRemote
 import com.dezdeqness.data.util.TimestampConverter
@@ -20,7 +21,7 @@ class AnimeBriefMapper @Inject constructor(
         image = fromResponse(item.image),
         url = item.url,
         kind = AnimeKind.fromString(item.kind),
-        score = item.score,
+        score = Score.Decimal(item.score),
         status = AnimeStatus.fromString(item.status),
         episodes = item.episodes,
         episodesAired = item.episodesAired,
