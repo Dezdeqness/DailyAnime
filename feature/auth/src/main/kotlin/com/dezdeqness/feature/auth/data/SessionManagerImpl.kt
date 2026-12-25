@@ -9,6 +9,7 @@ import com.dezdeqness.contract.auth.usecases.LoginUseCase
 import com.dezdeqness.contract.auth.usecases.LogoutUseCase
 import com.dezdeqness.contract.auth.usecases.RefreshTokenUseCase
 import com.dezdeqness.contract.favourite.repository.FavouriteRepository
+import com.dezdeqness.contract.history.repository.LatestHistoryRepository
 import com.dezdeqness.contract.source.SourceConfig
 import com.dezdeqness.contract.source.SourceType
 import com.dezdeqness.contract.user.repository.UserRepository
@@ -29,6 +30,7 @@ internal class SessionManagerImpl @Inject constructor(
     private val userRepository: UserRepository,
     private val accountSessionDao: AccountSessionDao,
     private val favouriteRepository: FavouriteRepository,
+    private val latestHistoryRepository: LatestHistoryRepository,
     sourceConfig: SourceConfig,
 ) : SessionManager {
 
@@ -46,7 +48,7 @@ internal class SessionManagerImpl @Inject constructor(
         val result = loginUseCase(code)
 
         if (result.isSuccess) {
-            favouriteRepository.clearCache()
+            clearUserCaches()
             val state = resolveFromLocal()
             if (state != null) {
                 val authenticated = state as SessionState.Authenticated
@@ -73,7 +75,7 @@ internal class SessionManagerImpl @Inject constructor(
             if (activeAccount != null) {
                 accountSessionDao.deleteAccount(activeAccount.id)
             }
-            favouriteRepository.clearCache()
+            clearUserCaches()
             _sessionState.value = SessionState.Unauthenticated
         }
 
@@ -119,9 +121,14 @@ internal class SessionManagerImpl @Inject constructor(
         authRepository.clearToken()
         userRepository.deleteAccountLocal()
         userRepository.clearUserCookie()
-        favouriteRepository.clearCache()
+        clearUserCaches()
         accountSessionDao.deactivateAll(accountType.name)
         _sessionState.value = SessionState.Unauthenticated
+    }
+
+    private suspend fun clearUserCaches() {
+        favouriteRepository.clearCache()
+        latestHistoryRepository.clear()
     }
 
     private fun resolveAuthenticatedState(): SessionState {
