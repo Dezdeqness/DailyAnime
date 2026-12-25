@@ -29,6 +29,20 @@ class HomeSectionsProvider @Inject constructor(
         }
         .distinctUntilChanged()
 
+    suspend fun getSections(): List<HomeSection> {
+        val genres = userInterestsProvider
+            .getInterests()
+            .map { HomeSection.Genre(id = it.id, numericId = it.numericId, name = it.name) }
+
+        return homeConfig.blocks.flatMap { block ->
+            when (block) {
+                is HomeBlock.Section -> listOf(block.section)
+                is HomeBlock.Genres -> genres.take(block.limit)
+                HomeBlock.LatestHistory -> emptyList()
+            }
+        }
+    }
+
     fun observeSection(id: String): Flow<HomeSection> = observeSections()
         .mapNotNull { sections -> sections.find { it.key == id } }
         .distinctUntilChanged()

@@ -68,5 +68,6 @@ dependencies {
     implementation(project(":contract:auth"))
     implementation(project(":contract:source"))
     implementation(project(":contract:favourite"))
+    implementation(project(":contract:history"))
     implementation(project(":contract:user"))
 }
