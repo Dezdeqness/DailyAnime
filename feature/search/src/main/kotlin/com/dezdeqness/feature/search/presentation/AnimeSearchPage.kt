@@ -38,6 +38,7 @@ import com.dezdeqness.feature.search.presentation.composables.FilterFab
 import com.dezdeqness.feature.search.presentation.composables.ShimmerSearchLoading
 import com.dezdeqness.feature.search.presentation.history.SearchHistory
 import com.dezdeqness.feature.search.presentation.preview.AnimeSearchPreviewData
+import com.dezdeqness.foundation.ui.liftAboveSnackbar
 import com.dezdeqness.foundation.ui.theme.AppTheme
 import com.dezdeqness.foundation.ui.views.GeneralError
 import com.dezdeqness.foundation.ui.views.GeneralErrorNotFound
@@ -98,6 +99,7 @@ fun AnimeSearchPage(
         floatingActionButton = {
             val filterButton = state.filterButton
             AnimatedVisibility(
+                modifier = Modifier.liftAboveSnackbar(),
                 visible = filterButton is FilterButtonState.Shown && isListScrolling.not(),
                 enter = slideInVertically(initialOffsetY = { fullHeight -> fullHeight }) + fadeIn(),
                 exit = slideOutVertically(targetOffsetY = { fullHeight -> fullHeight }) + fadeOut(),
