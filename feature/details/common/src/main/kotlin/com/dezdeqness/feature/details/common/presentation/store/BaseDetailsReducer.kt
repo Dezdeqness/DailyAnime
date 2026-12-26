@@ -35,7 +35,6 @@ abstract class BaseDetailsReducer<
 
             is BaseDetailsEvent.OnDetailsLoadError -> {
                 state { onError() }
-                effects { +wrapEffect(BaseDetailsEffect.Error) }
             }
 
             is BaseDetailsEvent.SharePressed -> {

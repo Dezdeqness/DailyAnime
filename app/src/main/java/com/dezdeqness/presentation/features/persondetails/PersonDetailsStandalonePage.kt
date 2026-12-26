@@ -75,11 +75,6 @@ fun PersonDetailsStandalonePage(
                 navController.navigate(AnimeDetails(effect.animeId))
             }
             is PersonDetailsNamespace.Effect.Base -> when (val base = effect.effect) {
-                is BaseDetailsEffect.Error -> {
-                    scope.launch(dispatcherProvider.io()) {
-                        messageConsumer.onErrorMessage(messageProvider.getGeneralErrorMessage())
-                    }
-                }
                 is BaseDetailsEffect.Share -> {
                     val absolute = if (base.url.startsWith(baseUrl)) base.url else baseUrl + base.url
                     ShareCompat.IntentBuilder(context)

@@ -6,22 +6,21 @@ import com.dezdeqness.feature.details.common.presentation.store.BaseDetailsEffec
 import com.dezdeqness.feature.details.common.presentation.store.BaseDetailsEvent
 import com.dezdeqness.feature.details.common.presentation.store.DetailsStatus
 import com.dezdeqness.feature.details.common.presentation.DetailsSection
-import com.dezdeqness.foundation.test.MainDispatcherExtension
+import com.dezdeqness.foundation.test.StoreTest
 import io.mockk.MockKAnnotations
 import io.mockk.impl.annotations.MockK
 import io.mockk.mockk
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import money.vivid.elmslie.core.store.ElmStore
 import org.junit.Before
 import org.junit.Test
 import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.extension.ExtendWith
 
-@ExtendWith(MainDispatcherExtension::class)
 @OptIn(ExperimentalCoroutinesApi::class)
-class PersonDetailsReducerTest {
+class PersonDetailsReducerTest : StoreTest() {
 
     @MockK(relaxed = true)
     private lateinit var actor: PersonDetailsActor
@@ -76,7 +75,7 @@ class PersonDetailsReducerTest {
     }
 
     @Test
-    fun `WHEN Base OnDetailsLoadError SHOULD set Error state and emit Error effect`() = runTest {
+    fun `WHEN Base OnDetailsLoadError SHOULD set Error state without effects`() = runTest {
         val store = newStore(PersonDetailsNamespace.State(id = 1L, status = DetailsStatus.Loading))
 
         store.effects.test {
@@ -86,10 +85,10 @@ class PersonDetailsReducerTest {
                 ),
             )
 
-            val effect = awaitItem()
-            assertEquals(PersonDetailsNamespace.Effect.Base(BaseDetailsEffect.Error), effect)
+            advanceUntilIdle()
 
-            cancelAndIgnoreRemainingEvents()
+            assertEquals(DetailsStatus.Error, store.states.value.status)
+            expectNoEvents()
         }
     }
 

@@ -9,28 +9,26 @@ import com.dezdeqness.contract.anime.model.StatusStat
 import com.dezdeqness.contract.anime.model.UserRateEntity
 import com.dezdeqness.contract.anime.model.UserRateStatus
 import com.dezdeqness.feature.details.anime.presentation.models.AnimeDetailsSection
-import com.dezdeqness.feature.details.common.presentation.store.BaseDetailsCommand
 import com.dezdeqness.feature.details.common.presentation.store.BaseDetailsEffect
 import com.dezdeqness.feature.details.common.presentation.store.BaseDetailsEvent
 import com.dezdeqness.feature.details.common.presentation.store.DetailsStatus
 import com.dezdeqness.feature.userrate.EditRateUiModel
-import com.dezdeqness.foundation.test.MainDispatcherExtension
+import com.dezdeqness.foundation.test.StoreTest
 import io.mockk.MockKAnnotations
 import io.mockk.every
 import io.mockk.impl.annotations.MockK
 import io.mockk.mockk
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import money.vivid.elmslie.core.store.ElmStore
 import org.junit.Before
 import org.junit.Test
 import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.extension.ExtendWith
 
-@ExtendWith(MainDispatcherExtension::class)
 @OptIn(ExperimentalCoroutinesApi::class)
-class AnimeDetailsReducerTest {
+class AnimeDetailsReducerTest : StoreTest() {
 
     @MockK(relaxed = true)
     private lateinit var actor: AnimeDetailsActor
@@ -119,7 +117,7 @@ class AnimeDetailsReducerTest {
     }
 
     @Test
-    fun `WHEN Base OnDetailsLoadError SHOULD set Error state and emit Error effect`() = runTest {
+    fun `WHEN Base OnDetailsLoadError SHOULD set Error state without effects`() = runTest {
         val store = newStore(AnimeDetailsNamespace.State(id = 1L, status = DetailsStatus.Loading))
 
         store.effects.test {
@@ -129,10 +127,10 @@ class AnimeDetailsReducerTest {
                 ),
             )
 
-            val effect = awaitItem()
-            assertEquals(AnimeDetailsNamespace.Effect.Base(BaseDetailsEffect.Error), effect)
+            advanceUntilIdle()
 
-            cancelAndIgnoreRemainingEvents()
+            assertEquals(DetailsStatus.Error, store.states.value.status)
+            expectNoEvents()
         }
     }
 

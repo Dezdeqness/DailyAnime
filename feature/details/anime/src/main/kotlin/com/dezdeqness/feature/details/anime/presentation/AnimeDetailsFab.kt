@@ -17,6 +17,7 @@ import androidx.compose.ui.unit.dp
 import com.dezdeqness.feature.details.anime.R
 import com.dezdeqness.feature.details.anime.presentation.store.AnimeDetailsNamespace
 import com.dezdeqness.feature.details.common.presentation.store.DetailsStatus
+import com.dezdeqness.foundation.ui.liftAboveSnackbar
 import com.dezdeqness.foundation.ui.theme.AppTheme
 
 @Composable
@@ -32,7 +33,8 @@ fun BoxScope.AnimeDetailsFab(
             modifier = Modifier
                 .align(Alignment.BottomEnd)
                 .padding(16.dp)
-                .windowInsetsPadding(WindowInsets.navigationBars),
+                .windowInsetsPadding(WindowInsets.navigationBars)
+                .liftAboveSnackbar(),
         ) {
             Icon(
                 imageVector = Icons.Filled.Edit,
