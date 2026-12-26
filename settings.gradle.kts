@@ -36,6 +36,7 @@ include(":data:analytics")
 include(":data:user")
 include(":data:anilist:remote")
 include(":data:anilist:anime")
+include(":data:anilist:home")
 
 // domain
 include(":domain:core")

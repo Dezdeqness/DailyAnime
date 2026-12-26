@@ -5,6 +5,7 @@ import com.dezdeqness.data.shikimori.anime.di.ShikimoriAnimeDataModule
 import com.dezdeqness.data.shikimori.calendar.di.ShikimoriCalendarDataModule
 import com.dezdeqness.data.shikimori.character.di.ShikimoriCharacterDataModule
 import com.dezdeqness.data.shikimori.forum.di.ShikimoriForumDataModule
+import com.dezdeqness.data.shikimori.history.di.ShikimoriHistoryDataModule
 import com.dezdeqness.data.shikimori.home.di.ShikimoriHomeDataModule
 import com.dezdeqness.data.shikimori.person.di.ShikimoriPersonDataModule
 import com.dezdeqness.data.shikimori.searchfilter.di.ShikimoriSearchFilterDataModule
@@ -47,6 +48,7 @@ import dagger.Subcomponent
         ShikimoriAnimeDataModule::class,
         ShikimoriSearchFilterDataModule::class,
         ShikimoriHomeDataModule::class,
+        ShikimoriHistoryDataModule::class,
         ShikimoriCalendarDataModule::class,
         ShikimoriCharacterDataModule::class,
         ShikimoriPersonDataModule::class,

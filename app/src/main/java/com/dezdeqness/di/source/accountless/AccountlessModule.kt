@@ -4,6 +4,7 @@ import com.dezdeqness.contract.auth.SessionManager
 import com.dezdeqness.contract.auth.repository.AuthRepository
 import com.dezdeqness.contract.favourite.repository.FavouriteRepository
 import com.dezdeqness.contract.favourite.usecases.ObserveFavouriteStatusUseCase
+import com.dezdeqness.contract.history.repository.LatestHistoryRepository
 import com.dezdeqness.contract.userrate.repository.UserRatesRepository
 import com.dezdeqness.domain.favourite.usecases.ObserveFavouriteStatusUseCaseImpl
 import dagger.Binds
@@ -20,6 +21,9 @@ abstract class AccountlessModule {
 
     @Binds
     abstract fun bindUserRatesRepository(impl: AccountlessUserRatesRepository): UserRatesRepository
+
+    @Binds
+    abstract fun bindLatestHistoryRepository(impl: AccountlessLatestHistoryRepository): LatestHistoryRepository
 
     @Binds
     abstract fun bindFavouriteRepository(impl: AccountlessFavouriteRepository): FavouriteRepository
