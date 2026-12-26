@@ -220,6 +220,7 @@ dependencies {
     implementation(project(":data:shikimori:anime"))
     implementation(project(":data:shikimori:searchfilter"))
     implementation(project(":data:shikimori:home"))
+    implementation(project(":data:shikimori:history"))
     implementation(project(":data:shikimori:calendar"))
     implementation(project(":data:shikimori:character"))
     implementation(project(":data:shikimori:person"))
