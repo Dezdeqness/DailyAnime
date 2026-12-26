@@ -1,33 +1,34 @@
 package com.dezdeqness.data.shikimori.home.datasource
 
 import com.apollographql.apollo.ApolloClient
-import com.dezdeqness.contract.home.model.HomeEntity
+import com.dezdeqness.contract.home.model.HomeItemEntity
+import com.dezdeqness.contract.source.HomeSection
 import com.dezdeqness.data.HomeQuery
 import com.dezdeqness.data.core.BaseDataSource
 import com.dezdeqness.data.core.createGraphqlException
-import com.dezdeqness.data.mapper.AnimeMapper
+import com.dezdeqness.data.fragment.HomeAnime
 import com.dezdeqness.data.type.OrderEnum
+import com.dezdeqness.data.util.TimestampConverter
 import javax.inject.Inject
 import javax.inject.Named
 
 internal class ShikimoriHomeRemoteDataSourceImpl @Inject constructor(
     @Named("shikimori_graphql_client") private val apolloClient: ApolloClient,
-    private val animeMapper: AnimeMapper,
+    private val timestampConverter: TimestampConverter,
 ) : ShikimoriHomeRemoteDataSource, BaseDataSource() {
 
-    override suspend fun getHomeSections(
-        genreIds: List<String>,
-        limit: Int,
-        order: OrderEnum,
+    override suspend fun getHome(
+        genres: List<HomeSection.Genre>,
         isAdultContentEnabled: Boolean,
     ) = tryWithCatchSuspend {
+        val (genre1, genre2, genre3) = genres.map { it.numericId }
         val response = apolloClient.query(
             HomeQuery(
-                genre1 = genreIds[0],
-                genre2 = genreIds[1],
-                genre3 = genreIds[2],
-                limit = limit,
-                order = order,
+                genre1 = genre1,
+                genre2 = genre2,
+                genre3 = genre3,
+                limit = ROW_LIMIT,
+                order = OrderEnum.popularity,
                 adultContent = isAdultContentEnabled,
             ),
         ).execute()
@@ -35,29 +36,36 @@ internal class ShikimoriHomeRemoteDataSourceImpl @Inject constructor(
         val data = response.data
 
         if (data != null && response.hasErrors().not()) {
-            val sectionCalendar = data
+            val newThisWeek = data
                 .c
-                .filter { it.homeAnime.nextEpisodeAt != null && it.homeAnime.description != null }
-                .map { animeMapper.fromResponseCalendar(it.homeAnime) }
-                .sortedByDescending { it.nextEpisodeTimestamp }
-                .take(5)
+                .asSequence()
+                .map { it.homeAnime }
+                .filter { it.nextEpisodeAt != null && it.descriptionHtml != null }
+                .sortedByDescending { timestampConverter.convertToTimeStamp(it.nextEpisodeAt.toString()) }
+                .take(NEW_THIS_WEEK_LIMIT)
+                .map { mapItem(it).copy(description = it.descriptionHtml.orEmpty()) }
+                .toList()
 
-            val sectionQ1 = data.q1.map { animeMapper.fromResponse(it.homeAnime) }
-            val sectionQ2 = data.q2.map { animeMapper.fromResponse(it.homeAnime) }
-            val sectionQ3 = data.q3.map { animeMapper.fromResponse(it.homeAnime) }
-
-            Result.success(
-                HomeEntity(
-                    calendarSection = sectionCalendar,
-                    genreSections = mapOf(
-                        genreIds[0] to sectionQ1,
-                        genreIds[1] to sectionQ2,
-                        genreIds[2] to sectionQ3,
-                    ),
-                ),
+            val rows = listOf(
+                data.q1.map { mapItem(it.homeAnime) },
+                data.q2.map { mapItem(it.homeAnime) },
+                data.q3.map { mapItem(it.homeAnime) },
             )
+
+            Result.success(genres.zip(rows).toMap() + (HomeSection.NewThisWeek to newThisWeek))
         } else {
             throw response.createGraphqlException()
         }
+    }
+
+    private fun mapItem(anime: HomeAnime) = HomeItemEntity(
+        id = anime.id.toLong(),
+        title = anime.russian.orEmpty().ifEmpty { anime.name },
+        imageUrl = anime.poster?.originalUrl.orEmpty(),
+    )
+
+    private companion object {
+        const val ROW_LIMIT = 10
+        const val NEW_THIS_WEEK_LIMIT = 5
     }
 }

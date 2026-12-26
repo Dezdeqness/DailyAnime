@@ -21,7 +21,6 @@ import com.dezdeqness.data.AnimeListQuery
 import com.dezdeqness.data.DetailsQuery
 import com.dezdeqness.data.UserRatesQuery
 import com.dezdeqness.data.UserRatesSearchQuery
-import com.dezdeqness.data.fragment.HomeAnime
 import com.dezdeqness.data.model.AnimeBriefRemote
 import com.dezdeqness.data.type.AnimeRatingEnum
 import com.dezdeqness.data.type.UserRateStatusEnum
@@ -55,25 +54,6 @@ class AnimeMapper @Inject constructor(
         episodesAired = item.episodesAired,
         airedOnTimestamp = timestampConverter.convertToTimeStamp((item.airedOn?.date ?: "").toString()),
         releasedOnTimestamp = timestampConverter.convertToTimeStamp((item.releasedOn?.date ?: "").toString()),
-    )
-
-    fun fromResponse(item: HomeAnime) = AnimeBriefEntity(
-        id = item.id.toLong(),
-        name = item.name,
-        russian = item.russian.orEmpty(),
-        image = ImageEntity(
-            preview = item.poster?.mainUrl.orEmpty(),
-            original = item.poster?.originalUrl.orEmpty(),
-        ),
-        url = item.url,
-        kind = AnimeKind.fromString(item.kind?.rawValue.orEmpty()),
-        score = Score.Decimal(item.score?.toFloat() ?: 0f),
-        status = AnimeStatus.fromString(item.status?.rawValue.orEmpty()),
-        episodes = item.episodes,
-        episodesAired = item.episodesAired,
-        airedOnTimestamp = timestampConverter.convertToTimeStamp((item.airedOn?.date ?: "").toString()),
-        releasedOnTimestamp = timestampConverter.convertToTimeStamp((item.releasedOn?.date ?: "").toString()),
-        nextEpisodeTimestamp = timestampConverter.convertToTimeStamp((item.nextEpisodeAt ?: "").toString()),
     )
 
     fun fromResponseGraphql(item: AnimeListQuery.Anime) = AnimeBriefEntity(
