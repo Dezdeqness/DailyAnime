@@ -231,6 +231,7 @@ dependencies {
     implementation(project(":data:user"))
     implementation(project(":data:anilist:remote"))
     implementation(project(":data:anilist:anime"))
+    implementation(project(":data:anilist:home"))
     implementation(project(":domain:core"))
     implementation(project(":domain:anime"))
     implementation(project(":domain:userrate"))

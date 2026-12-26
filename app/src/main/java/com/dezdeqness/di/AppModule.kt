@@ -6,6 +6,8 @@ import com.dezdeqness.contract.settings.repository.SettingsRepository
 import com.dezdeqness.contract.settings.repository.UserInterestsProvider
 import com.dezdeqness.core.MessageProvider
 import com.dezdeqness.data.core.AppLogger
+import com.dezdeqness.data.core.cache.FileJsonCacheStore
+import com.dezdeqness.data.core.cache.JsonCacheStore
 import com.dezdeqness.data.core.config.ConfigManager
 import com.dezdeqness.data.core.config.ConfigSettingsProvider
 import com.dezdeqness.data.core.config.local.DebugConfigProvider
@@ -49,6 +51,16 @@ class AppModule {
     @Singleton
     @Provides
     fun provideCoroutineDispatcherProvider(): CoroutineDispatcherProvider = CoroutineDispatcherProviderImpl()
+
+    @Singleton
+    @Provides
+    fun provideJsonCacheStore(
+        context: Context,
+        dispatcherProvider: CoroutineDispatcherProvider,
+    ): JsonCacheStore = FileJsonCacheStore(
+        directory = context.cacheDir.resolve("json_cache"),
+        dispatcherProvider = dispatcherProvider,
+    )
 
     @Singleton
     @Provides

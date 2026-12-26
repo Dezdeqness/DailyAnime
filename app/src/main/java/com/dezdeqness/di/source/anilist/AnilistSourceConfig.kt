@@ -11,5 +11,6 @@ object AnilistSourceConfig : SourceConfig {
         AnilistSearch,
         AnilistAnimeDetails,
         AnilistAnimeStats,
+        AnilistHome,
     )
 }

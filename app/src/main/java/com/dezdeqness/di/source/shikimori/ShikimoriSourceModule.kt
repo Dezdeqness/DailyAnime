@@ -1,6 +1,7 @@
 package com.dezdeqness.di.source.shikimori
 
 import androidx.datastore.core.DataStore
+import com.dezdeqness.contract.home.HomeConfig
 import com.dezdeqness.contract.source.SourceConfig
 import com.dezdeqness.data.TokenEntityProto
 import com.dezdeqness.data.manager.TokenManager
@@ -15,6 +16,9 @@ object ShikimoriSourceModule {
 
     @Provides
     fun provideSourceConfig(): SourceConfig = ShikimoriSourceConfig
+
+    @Provides
+    fun provideHomeConfig(): HomeConfig = ShikimoriHomeConfig
 
     @SourceScope
     @Provides
