@@ -1,0 +1,37 @@
+query HomeSections(
+    $perPage: Int!
+    $airingPerPage: Int!
+    $season: MediaSeason!
+    $seasonYear: Int!
+    $nextSeason: MediaSeason!
+    $nextSeasonYear: Int!
+    $isAdult: Boolean
+) {
+    airing: Page(perPage: $airingPerPage) {
+        media(type: ANIME, status: RELEASING, sort: POPULARITY_DESC, isAdult: $isAdult) {
+            ...AnimeBrief
+            description(asHtml: false)
+        }
+    }
+    trending: Page(perPage: $perPage) {
+        media(type: ANIME, sort: TRENDING_DESC, isAdult: $isAdult) {
+            ...AnimeBrief
+            bannerImage
+        }
+    }
+    season: Page(perPage: $perPage) {
+        media(type: ANIME, season: $season, seasonYear: $seasonYear, sort: POPULARITY_DESC, isAdult: $isAdult) {
+            ...AnimeBrief
+        }
+    }
+    upcoming: Page(perPage: $perPage) {
+        media(type: ANIME, season: $nextSeason, seasonYear: $nextSeasonYear, sort: POPULARITY_DESC, isAdult: $isAdult) {
+            ...AnimeBrief
+        }
+    }
+    top: Page(perPage: $perPage) {
+        media(type: ANIME, sort: SCORE_DESC, isAdult: $isAdult) {
+            ...AnimeBrief
+        }
+    }
+}
