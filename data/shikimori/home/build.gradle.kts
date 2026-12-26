@@ -7,7 +7,10 @@ android {
 }
 
 dependencies {
-    implementation(project(":contract:anime"))
+    implementation(libs.kotlinx.coroutines)
+
+    implementation(project(":common:foundation"))
+
     implementation(project(":contract:home"))
     implementation(project(":contract:settings"))
 

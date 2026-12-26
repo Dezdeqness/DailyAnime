@@ -1,14 +1,12 @@
 package com.dezdeqness.data.shikimori.home.datasource
 
-import com.dezdeqness.contract.home.model.HomeEntity
-import com.dezdeqness.data.type.OrderEnum
+import com.dezdeqness.contract.home.model.HomeItemEntity
+import com.dezdeqness.contract.source.HomeSection
 
 internal interface ShikimoriHomeRemoteDataSource {
 
-    suspend fun getHomeSections(
-        genreIds: List<String>,
-        limit: Int,
-        order: OrderEnum,
+    suspend fun getHome(
+        genres: List<HomeSection.Genre>,
         isAdultContentEnabled: Boolean,
-    ): Result<HomeEntity>
+    ): Result<Map<HomeSection, List<HomeItemEntity>>>
 }
