@@ -1,25 +1,25 @@
 package com.dezdeqness.architecture.util
 
-import kotlinx.coroutines.channels.SendChannel
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.callbackFlow
-import kotlinx.coroutines.flow.catch
-import kotlinx.coroutines.flow.collect
-import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.channelFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
 class Switcher {
 
-    private var currentChannel: SendChannel<*>? = null
+    private var currentJob: Job? = null
     private val lock = Mutex()
 
-    fun <T : Any> switch(action: () -> Flow<T>): Flow<T> = callbackFlow {
+    fun <T : Any> switch(action: () -> Flow<T>): Flow<T> = channelFlow {
+        val job = launch(start = CoroutineStart.LAZY) { action().collect { send(it) } }
         lock.withLock {
-            currentChannel?.close()
-            currentChannel = channel
+            currentJob?.cancelAndJoin()
+            currentJob = job
         }
-        action().onEach { send(it) }.catch { close(it) }.collect()
-        channel.close()
+        job.start()
     }
 }
