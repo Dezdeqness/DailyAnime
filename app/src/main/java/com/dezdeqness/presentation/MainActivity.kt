@@ -9,10 +9,14 @@ import androidx.activity.viewModels
 import androidx.annotation.DrawableRes
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.compose.animation.core.animateIntAsState
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
@@ -26,16 +30,25 @@ import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -62,6 +75,8 @@ import com.dezdeqness.data.core.config.ConfigManager
 import com.dezdeqness.feature.searchfilter.presentation.SearchGenre
 import com.dezdeqness.feature.stats.presentation.anime.deserializeListFromString
 import com.dezdeqness.foundation.message.MessageEvent.MessageEventStatus
+import com.dezdeqness.foundation.ui.LocalSnackbarTop
+import com.dezdeqness.foundation.ui.NO_SNACKBAR_TOP
 import com.dezdeqness.foundation.ui.theme.AppTheme
 import com.dezdeqness.foundation.utils.collectEvents
 import com.dezdeqness.presentation.event.LanguageDisclaimer
@@ -89,12 +104,12 @@ import com.dezdeqness.presentation.features.stats.StatsStandalonePage
 import com.dezdeqness.presentation.features.topicdetails.TopicDetailsStandalonePage
 import com.dezdeqness.presentation.features.useroboarding.OnboardingActivity
 import com.dezdeqness.presentation.features.useroboarding.selectgenres.SelectGenresStandalonePage
-import com.dezdeqness.presentation.routing.slideInFromBottom
-import com.dezdeqness.presentation.routing.slideInFromStart
-import com.dezdeqness.presentation.routing.slideInFromTop
-import com.dezdeqness.presentation.routing.slideOutToBottom
-import com.dezdeqness.presentation.routing.slideOutToStart
-import com.dezdeqness.presentation.routing.slideOutToTop
+import com.dezdeqness.presentation.routing.screenEnter
+import com.dezdeqness.presentation.routing.screenExit
+import com.dezdeqness.presentation.routing.screenPopEnter
+import com.dezdeqness.presentation.routing.screenPopExit
+import com.dezdeqness.presentation.routing.tabEnter
+import com.dezdeqness.presentation.routing.tabExit
 import com.dezdeqness.shared.presentation.navigation.availableSections
 import com.dezdeqness.shared.presentation.navigation.resolveInitialSection
 import com.dezdeqness.sourceComponent
@@ -185,424 +200,314 @@ class MainActivity : AppCompatActivity() {
                     availableSections(sourceConfig, configManager.isCalendarEnabled)
                 }
 
+                var bottomBarHeight by remember { mutableIntStateOf(0) }
+                val isBottomBarVisible = navBackStackEntry?.destination?.hasRoute<RootRoute>() == true
+                val systemBarHeight = WindowInsets.navigationBars.getBottom(LocalDensity.current)
+                val snackbarBottomOffset = animateIntAsState(
+                    targetValue = if (isBottomBarVisible) bottomBarHeight else systemBarHeight,
+                    label = "snackbarBottomOffset",
+                )
+                var snackbarHostTop by remember { mutableFloatStateOf(NO_SNACKBAR_TOP) }
+                val snackbarTop = remember {
+                    derivedStateOf {
+                        if (snackbarHostState.currentSnackbarData != null) snackbarHostTop else NO_SNACKBAR_TOP
+                    }
+                }
+
                 Box(modifier = Modifier.fillMaxSize()) {
-                    NavHost(
-                        navController = rootController,
-                        startDestination = RootRoute,
-                        modifier = Modifier.fillMaxSize(),
-                    ) {
-                        composable<RootRoute> {
-                            val navController = rememberNavController()
+                    CompositionLocalProvider(LocalSnackbarTop provides snackbarTop) {
+                        NavHost(
+                            navController = rootController,
+                            startDestination = RootRoute,
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .background(AppTheme.colors.onPrimary),
+                            enterTransition = { screenEnter() },
+                            exitTransition = { screenExit() },
+                            popEnterTransition = { screenPopEnter() },
+                            popExitTransition = { screenPopExit() },
+                        ) {
+                            composable<RootRoute> {
+                                val navController = rememberNavController()
 
-                            Scaffold(
-                                contentWindowInsets = WindowInsets(0.dp),
-                                bottomBar = {
-                                    NavigationBar(
-                                        containerColor = MaterialTheme.colorScheme.background,
-                                        tonalElevation = 0.dp,
-                                    ) {
-                                        val navBackStackEntry =
-                                            navController.currentBackStackEntryAsState().value
-                                        val currentDestination = navBackStackEntry?.destination
+                                Scaffold(
+                                    contentWindowInsets = WindowInsets(0.dp),
+                                    bottomBar = {
+                                        NavigationBar(
+                                            modifier = Modifier.onSizeChanged { bottomBarHeight = it.height },
+                                            containerColor = MaterialTheme.colorScheme.background,
+                                            tonalElevation = 0.dp,
+                                        ) {
+                                            val navBackStackEntry =
+                                                navController.currentBackStackEntryAsState().value
+                                            val currentDestination = navBackStackEntry?.destination
 
-                                        tabSections.forEach { tabSection ->
-                                            val route = sectionToRoute(tabSection)
-                                            val isSelected =
-                                                currentDestination?.hierarchy?.any {
-                                                    it.hasRoute(route::class)
-                                                } == true
+                                            tabSections.forEach { tabSection ->
+                                                val route = sectionToRoute(tabSection)
+                                                val isSelected =
+                                                    currentDestination?.hierarchy?.any {
+                                                        it.hasRoute(route::class)
+                                                    } == true
 
-                                            NavigationBarItem(
-                                                selected = isSelected,
-                                                colors = NavigationBarItemDefaults.colors(
-                                                    indicatorColor = AppTheme.colors.border,
-                                                ),
-                                                onClick = {
-                                                    if (currentDestination != route) {
-                                                        navController.navigate(route) {
-                                                            popUpTo(navController.graph.findStartDestination().id) {
-                                                                saveState = true
+                                                NavigationBarItem(
+                                                    selected = isSelected,
+                                                    colors = NavigationBarItemDefaults.colors(
+                                                        indicatorColor = AppTheme.colors.border,
+                                                    ),
+                                                    onClick = {
+                                                        if (currentDestination != route) {
+                                                            navController.navigate(route) {
+                                                                popUpTo(navController.graph.findStartDestination().id) {
+                                                                    saveState = true
+                                                                }
+                                                                launchSingleTop = true
+                                                                restoreState = true
                                                             }
-                                                            launchSingleTop = true
-                                                            restoreState = true
                                                         }
-                                                    }
-                                                },
-                                                icon = {
-                                                    Icon(
-                                                        painterResource(sectionIcon(tabSection)),
-                                                        contentDescription = null,
-                                                        modifier = Modifier.size(24.dp),
-                                                    )
-                                                },
+                                                    },
+                                                    icon = {
+                                                        Icon(
+                                                            painterResource(sectionIcon(tabSection)),
+                                                            contentDescription = null,
+                                                            modifier = Modifier.size(24.dp),
+                                                        )
+                                                    },
+                                                )
+                                            }
+                                        }
+                                    },
+                                    containerColor = AppTheme.colors.background,
+                                ) { padding ->
+                                    val localSection = section ?: return@Scaffold
+
+                                    NavHost(
+                                        navController = navController,
+                                        startDestination = sectionToRoute(
+                                            resolveInitialSection(localSection, tabSections),
+                                        ),
+                                        modifier = Modifier
+                                            .padding(padding)
+                                            .fillMaxSize()
+                                            .background(AppTheme.colors.onPrimary),
+                                        enterTransition = { tabEnter() },
+                                        exitTransition = { tabExit() },
+                                    ) {
+                                        composable<BottomBarNav.PersonalList> {
+                                            PersonalHostStandalonePage(
+                                                modifier = Modifier.fillMaxSize(),
+                                                navController = navController,
+                                                rootController = rootController,
                                             )
                                         }
-                                    }
-                                },
-                                containerColor = AppTheme.colors.background,
-                            ) { padding ->
-                                val localSection = section ?: return@Scaffold
-
-                                NavHost(
-                                    navController = navController,
-                                    startDestination = sectionToRoute(resolveInitialSection(localSection, tabSections)),
-                                    modifier = Modifier
-                                        .padding(padding)
-                                        .fillMaxSize(),
-                                ) {
-                                    composable<BottomBarNav.PersonalList> {
-                                        PersonalHostStandalonePage(
-                                            modifier = Modifier.fillMaxSize(),
-                                            navController = navController,
-                                            rootController = rootController,
-                                        )
-                                    }
-                                    composable<BottomBarNav.Home>(
-                                        enterTransition = {
-                                            slideInFromTop()
-                                        },
-                                        popExitTransition = {
-                                            slideOutToTop()
-                                        },
-                                    ) {
-                                        HomePageStandalone(
-                                            modifier = Modifier.fillMaxSize(),
-                                            navController = navController,
-                                            rootController = rootController,
-                                        )
-                                    }
-                                    composable<BottomBarNav.Calendar>(
-                                        enterTransition = {
-                                            slideInFromTop()
-                                        },
-                                        popExitTransition = {
-                                            slideOutToTop()
-                                        },
-                                    ) {
-                                        CalendarStandalonePage(
-                                            modifier = Modifier.fillMaxSize(),
-                                            navController = rootController,
-                                        )
-                                    }
-                                    composable<BottomBarNav.News>(
-                                        enterTransition = {
-                                            slideInFromTop()
-                                        },
-                                        popExitTransition = {
-                                            slideOutToTop()
-                                        },
-                                    ) {
-                                        ForumStandalonePage(
-                                            modifier = Modifier.fillMaxSize(),
-                                            navController = rootController,
-                                        )
-                                    }
-                                    composable<BottomBarNav.Search>(
-                                        enterTransition = {
-                                            slideInFromTop()
-                                        },
-                                        popExitTransition = {
-                                            slideOutToTop()
-                                        },
-                                    ) {
-                                        SearchPageStandalone(
-                                            modifier = Modifier.fillMaxSize(),
-                                            navController = rootController,
-                                        )
-                                    }
-                                    composable<BottomBarNav.Profile>(
-                                        enterTransition = {
-                                            slideInFromTop()
-                                        },
-                                        popExitTransition = {
-                                            slideOutToTop()
-                                        },
-                                    ) {
-                                        if (sourceConfig.hasFeature<SourceAuth>()) {
-                                            ProfilePageStandalone(
+                                        composable<BottomBarNav.Home> {
+                                            HomePageStandalone(
                                                 modifier = Modifier.fillMaxSize(),
-                                                navController = rootController,
+                                                navController = navController,
+                                                rootController = rootController,
                                             )
-                                        } else {
-                                            AccountlessProfileStandalonePage(
+                                        }
+                                        composable<BottomBarNav.Calendar> {
+                                            CalendarStandalonePage(
                                                 modifier = Modifier.fillMaxSize(),
                                                 navController = rootController,
                                             )
                                         }
+                                        composable<BottomBarNav.News> {
+                                            ForumStandalonePage(
+                                                modifier = Modifier.fillMaxSize(),
+                                                navController = rootController,
+                                            )
+                                        }
+                                        composable<BottomBarNav.Search> {
+                                            SearchPageStandalone(
+                                                modifier = Modifier.fillMaxSize(),
+                                                navController = rootController,
+                                            )
+                                        }
+                                        composable<BottomBarNav.Profile> {
+                                            if (sourceConfig.hasFeature<SourceAuth>()) {
+                                                ProfilePageStandalone(
+                                                    modifier = Modifier.fillMaxSize(),
+                                                    navController = rootController,
+                                                )
+                                            } else {
+                                                AccountlessProfileStandalonePage(
+                                                    modifier = Modifier.fillMaxSize(),
+                                                    navController = rootController,
+                                                )
+                                            }
+                                        }
+                                    }
+                                }
+
+                                mainViewModel.events.collectEvents { event ->
+                                    when (event) {
+                                        is LanguageDisclaimer -> {
+                                            showLanguageDisclaimer()
+                                        }
+
+                                        is NavigateToOnboarding -> {
+                                            startActivity(
+                                                OnboardingActivity.newIntent(this@MainActivity),
+                                            )
+                                            @Suppress("DEPRECATION")
+                                            overridePendingTransition(R.anim.onboarding_slide_in_up, 0)
+                                        }
+
+                                        else -> {}
                                     }
                                 }
                             }
 
-                            mainViewModel.events.collectEvents { event ->
-                                when (event) {
-                                    is LanguageDisclaimer -> {
-                                        showLanguageDisclaimer()
-                                    }
-
-                                    is NavigateToOnboarding -> {
-                                        startActivity(
-                                            OnboardingActivity.newIntent(this@MainActivity),
-                                        )
-                                        @Suppress("DEPRECATION")
-                                        overridePendingTransition(R.anim.onboarding_slide_in_up, 0)
-                                    }
-
-                                    else -> {}
-                                }
+                            composable<History> {
+                                HistoryStandalonePage(
+                                    modifier = Modifier.fillMaxSize(),
+                                    navController = rootController,
+                                )
                             }
-                        }
+                            composable<Settings> {
+                                SettingsPageStandalone(
+                                    modifier = Modifier.fillMaxSize(),
+                                    navController = rootController,
+                                )
+                            }
+                            composable<SelectGenres> {
+                                SelectGenresStandalonePage(
+                                    modifier = Modifier.fillMaxSize(),
+                                    navController = rootController,
+                                )
+                            }
+                            composable<Stats> {
+                                StatsStandalonePage(
+                                    modifier = Modifier.fillMaxSize(),
+                                    navController = rootController,
+                                )
+                            }
+                            composable<AnimeDetails> { backStackEntry ->
+                                val route = backStackEntry.toRoute<AnimeDetails>()
+                                AnimeDetailsStandalonePage(
+                                    modifier = Modifier.fillMaxSize(),
+                                    navController = rootController,
+                                    animeId = route.id,
+                                )
+                            }
+                            composable<GenreSearch> { backStackEntry ->
+                                val route = backStackEntry.toRoute<GenreSearch>()
 
-                        composable<History>(
-                            enterTransition = {
-                                slideInFromStart()
-                            },
-                            popExitTransition = {
-                                slideOutToStart()
-                            },
-                        ) {
-                            HistoryStandalonePage(
-                                modifier = Modifier.fillMaxSize(),
-                                navController = rootController,
-                            )
-                        }
-                        composable<Settings>(
-                            enterTransition = {
-                                slideInFromBottom()
-                            },
-                            popExitTransition = {
-                                slideOutToBottom()
-                            },
-                        ) {
-                            SettingsPageStandalone(
-                                modifier = Modifier.fillMaxSize(),
-                                navController = rootController,
-                            )
-                        }
-                        composable<SelectGenres>(
-                            enterTransition = {
-                                slideInFromBottom()
-                            },
-                            popExitTransition = {
-                                slideOutToBottom()
-                            },
-                        ) {
-                            SelectGenresStandalonePage(
-                                modifier = Modifier.fillMaxSize(),
-                                navController = rootController,
-                            )
-                        }
-                        composable<Stats>(
-                            enterTransition = {
-                                slideInFromStart()
-                            },
-                            popExitTransition = {
-                                slideOutToStart()
-                            },
-                        ) {
-                            StatsStandalonePage(
-                                modifier = Modifier.fillMaxSize(),
-                                navController = rootController,
-                            )
-                        }
-                        composable<AnimeDetails>(
-                            enterTransition = { slideInFromStart() },
-                            popExitTransition = { slideOutToStart() },
-                        ) { backStackEntry ->
-                            val route = backStackEntry.toRoute<AnimeDetails>()
-                            AnimeDetailsStandalonePage(
-                                modifier = Modifier.fillMaxSize(),
-                                navController = rootController,
-                                animeId = route.id,
-                            )
-                        }
-                        composable<GenreSearch>(
-                            enterTransition = { slideInFromStart() },
-                            popExitTransition = { slideOutToStart() },
-                        ) { backStackEntry ->
-                            val route = backStackEntry.toRoute<GenreSearch>()
+                                val searchGenre = SearchGenre(id = route.id, name = route.name)
+                                SearchPageStandalone(
+                                    navController = rootController,
+                                    genre = searchGenre,
+                                    onBackClicked = { rootController.popBackStack() },
+                                )
+                            }
+                            composable<CharacterDetails> { backStackEntry ->
+                                val route = backStackEntry.toRoute<CharacterDetails>()
+                                CharacterDetailsStandalonePage(
+                                    modifier = Modifier.fillMaxSize(),
+                                    navController = rootController,
+                                    characterId = route.id,
+                                )
+                            }
+                            composable<PersonDetails> { backStackEntry ->
+                                val route = backStackEntry.toRoute<PersonDetails>()
+                                PersonDetailsStandalonePage(
+                                    modifier = Modifier.fillMaxSize(),
+                                    navController = rootController,
+                                    personId = route.id,
+                                )
+                            }
+                            composable<TopicDetails> { backStackEntry ->
+                                val topicDetails = backStackEntry.toRoute<TopicDetails>()
 
-                            val searchGenre = SearchGenre(id = route.id, name = route.name)
-                            SearchPageStandalone(
-                                navController = rootController,
-                                genre = searchGenre,
-                                onBackClicked = { rootController.popBackStack() },
-                            )
-                        }
-                        composable<CharacterDetails>(
-                            enterTransition = { slideInFromStart() },
-                            popExitTransition = { slideOutToStart() },
-                        ) { backStackEntry ->
-                            val route = backStackEntry.toRoute<CharacterDetails>()
-                            CharacterDetailsStandalonePage(
-                                modifier = Modifier.fillMaxSize(),
-                                navController = rootController,
-                                characterId = route.id,
-                            )
-                        }
-                        composable<PersonDetails>(
-                            enterTransition = { slideInFromStart() },
-                            popExitTransition = { slideOutToStart() },
-                        ) { backStackEntry ->
-                            val route = backStackEntry.toRoute<PersonDetails>()
-                            PersonDetailsStandalonePage(
-                                modifier = Modifier.fillMaxSize(),
-                                navController = rootController,
-                                personId = route.id,
-                            )
-                        }
-                        composable<TopicDetails>(
-                            enterTransition = {
-                                slideInFromStart()
-                            },
-                            popExitTransition = {
-                                slideOutToStart()
-                            },
-                        ) { backStackEntry ->
-                            val topicDetails = backStackEntry.toRoute<TopicDetails>()
+                                TopicDetailsStandalonePage(
+                                    modifier = Modifier.fillMaxSize(),
+                                    navController = rootController,
+                                    topicId = topicDetails.id,
+                                )
+                            }
+                            composable<Achievements> { backStackEntry ->
+                                val achievements = backStackEntry.toRoute<Achievements>()
 
-                            TopicDetailsStandalonePage(
-                                modifier = Modifier.fillMaxSize(),
-                                navController = rootController,
-                                topicId = topicDetails.id,
-                            )
-                        }
-                        composable<Achievements>(
-                            enterTransition = {
-                                slideInFromStart()
-                            },
-                            popExitTransition = {
-                                slideOutToStart()
-                            },
-                        ) { backStackEntry ->
-                            val achievements = backStackEntry.toRoute<Achievements>()
+                                AchievementsStandalonePage(
+                                    modifier = Modifier.fillMaxSize(),
+                                    navController = rootController,
+                                    userId = achievements.userId,
+                                )
+                            }
+                            composable<Favourites> { backStackEntry ->
+                                val favourites = backStackEntry.toRoute<Favourites>()
 
-                            AchievementsStandalonePage(
-                                modifier = Modifier.fillMaxSize(),
-                                navController = rootController,
-                                userId = achievements.userId,
-                            )
-                        }
-                        composable<Favourites>(
-                            enterTransition = {
-                                slideInFromStart()
-                            },
-                            popExitTransition = {
-                                slideOutToStart()
-                            },
-                        ) { backStackEntry ->
-                            val favourites = backStackEntry.toRoute<Favourites>()
+                                FavouriteStandalonePage(
+                                    modifier = Modifier.fillMaxSize(),
+                                    navController = rootController,
+                                    userId = favourites.userId,
+                                )
+                            }
 
-                            FavouriteStandalonePage(
-                                modifier = Modifier.fillMaxSize(),
-                                navController = rootController,
-                                userId = favourites.userId,
-                            )
-                        }
+                            composable<Similar> { backStackEntry ->
+                                val similar = backStackEntry.toRoute<Similar>()
 
-                        composable<Similar>(
-                            enterTransition = {
-                                slideInFromStart()
-                            },
-                            popExitTransition = {
-                                slideOutToStart()
-                            },
-                        ) { backStackEntry ->
-                            val similar = backStackEntry.toRoute<Similar>()
+                                AnimeSimilarStandalonePage(
+                                    modifier = Modifier.fillMaxSize(),
+                                    navController = rootController,
+                                    animeId = similar.id,
+                                )
+                            }
 
-                            AnimeSimilarStandalonePage(
-                                modifier = Modifier.fillMaxSize(),
-                                navController = rootController,
-                                animeId = similar.id,
-                            )
-                        }
+                            composable<Chronology> { backStackEntry ->
+                                val chronology = backStackEntry.toRoute<Chronology>()
 
-                        composable<Chronology>(
-                            enterTransition = {
-                                slideInFromStart()
-                            },
-                            popExitTransition = {
-                                slideOutToStart()
-                            },
-                        ) { backStackEntry ->
-                            val chronology = backStackEntry.toRoute<Chronology>()
+                                AnimeChronologyStandalonePage(
+                                    modifier = Modifier.fillMaxSize(),
+                                    navController = rootController,
+                                    animeId = chronology.id,
+                                )
+                            }
 
-                            AnimeChronologyStandalonePage(
-                                modifier = Modifier.fillMaxSize(),
-                                navController = rootController,
-                                animeId = chronology.id,
-                            )
-                        }
+                            composable<DetailsStats> { backStackEntry ->
+                                val detailsStats = backStackEntry.toRoute<DetailsStats>()
 
-                        composable<DetailsStats>(
-                            enterTransition = {
-                                slideInFromStart()
-                            },
-                            popExitTransition = {
-                                slideOutToStart()
-                            },
-                        ) { backStackEntry ->
-                            val detailsStats = backStackEntry.toRoute<DetailsStats>()
+                                val scoreList = deserializeListFromString(detailsStats.scoreString)
+                                val statusesList =
+                                    deserializeListFromString(detailsStats.statusesString)
 
-                            val scoreList = deserializeListFromString(detailsStats.scoreString)
-                            val statusesList =
-                                deserializeListFromString(detailsStats.statusesString)
+                                AnimeStatsStandalonePage(
+                                    modifier = Modifier.fillMaxSize(),
+                                    navController = rootController,
+                                    scoreList = scoreList,
+                                    statusesList = statusesList,
+                                )
+                            }
 
-                            AnimeStatsStandalonePage(
-                                modifier = Modifier.fillMaxSize(),
-                                navController = rootController,
-                                scoreList = scoreList,
-                                statusesList = statusesList,
-                            )
-                        }
+                            composable<Screenshots> { backStackEntry ->
+                                val screenshots = backStackEntry.toRoute<Screenshots>()
 
-                        composable<Screenshots>(
-                            enterTransition = {
-                                slideInFromStart()
-                            },
-                            popExitTransition = {
-                                slideOutToStart()
-                            },
-                        ) { backStackEntry ->
-                            val screenshots = backStackEntry.toRoute<Screenshots>()
+                                ScreenshotsViewerStandalone(
+                                    modifier = Modifier.fillMaxSize(),
+                                    navController = rootController,
+                                    screenshots = screenshots.screenshots,
+                                    index = screenshots.index,
+                                )
+                            }
 
-                            ScreenshotsViewerStandalone(
-                                modifier = Modifier.fillMaxSize(),
-                                navController = rootController,
-                                screenshots = screenshots.screenshots,
-                                index = screenshots.index,
-                            )
-                        }
+                            composable<Forum> {
+                                ForumStandalonePage(
+                                    modifier = Modifier.fillMaxSize(),
+                                    navController = rootController,
+                                )
+                            }
 
-                        composable<Forum>(
-                            enterTransition = {
-                                slideInFromStart()
-                            },
-                            popExitTransition = {
-                                slideOutToStart()
-                            },
-                        ) {
-                            ForumStandalonePage(
-                                modifier = Modifier.fillMaxSize(),
-                                navController = rootController,
-                            )
-                        }
+                            composable<ForumTopics> { backStackEntry ->
+                                val forumTopics = backStackEntry.toRoute<ForumTopics>()
 
-                        composable<ForumTopics>(
-                            enterTransition = {
-                                slideInFromStart()
-                            },
-                            popExitTransition = {
-                                slideOutToStart()
-                            },
-                        ) { backStackEntry ->
-                            val forumTopics = backStackEntry.toRoute<ForumTopics>()
-
-                            ForumTopicsStandalonePage(
-                                modifier = Modifier.fillMaxSize(),
-                                navController = rootController,
-                                permalink = forumTopics.permalink,
-                                title = forumTopics.title,
-                            )
+                                ForumTopicsStandalonePage(
+                                    modifier = Modifier.fillMaxSize(),
+                                    navController = rootController,
+                                    permalink = forumTopics.permalink,
+                                    title = forumTopics.title,
+                                )
+                            }
                         }
                     }
 
@@ -610,7 +515,8 @@ class MainActivity : AppCompatActivity() {
                         hostState = snackbarHostState,
                         modifier = Modifier
                             .align(Alignment.BottomCenter)
-                            .padding(bottom = 56.dp),
+                            .offset { IntOffset(x = 0, y = -snackbarBottomOffset.value) }
+                            .onGloballyPositioned { snackbarHostTop = it.positionInRoot().y },
                         snackbar = { data ->
                             val visuals = (data.visuals as? CustomSnackbarVisuals)
                                 ?: return@SnackbarHost
